@@ -1,0 +1,45 @@
+---
+/**
+ * A QR code as inline SVG, generated at build time by src/lib/qr.ts.
+ *
+ * Inline rather than an <img>: it inherits currentColor, prints at the
+ * printer's own resolution instead of a bitmap's, and adds no request.
+ */
+import { qrMatrix, qrPath, type Ecc } from "../lib/qr";
+
+interface Props {
+  /** What the code resolves to. Shorter URLs make larger, easier modules. */
+  value: string;
+  /**
+   * Error correction. "M" recovers ~15% and is the right default for print;
+   * raise it only if the code will sit over artwork or be handled roughly.
+   */
+  ecc?: Ecc;
+  /** Light margin in modules. Four is the spec's minimum for reliable reads. */
+  quietZone?: number;
+  label?: string;
+  class?: string;
+}
+
+const {
+  value,
+  ecc = "M",
+  quietZone = 4,
+  label = `Verification code for ${value}`,
+  class: className,
+} = Astro.props;
+
+const modules = qrMatrix(value, ecc);
+const extent = modules.length + quietZone * 2;
+const path = qrPath(modules, quietZone);
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${extent} ${extent}`}
+  shape-rendering="crispEdges"
+  role="img"
+  aria-label={label}
+>
+  <path d={path} fill="currentColor" />
+</svg>

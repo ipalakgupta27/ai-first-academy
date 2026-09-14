@@ -1,0 +1,52 @@
+---
+/**
+ * The layout for documents rather than pages: same fonts and same design
+ * system as the site, but no header, no footer and nothing that only makes
+ * sense on a screen. Used by the credential artboards.
+ */
+import "../styles/brand.css";
+import "../styles/certificate.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Strips the page back to the artboard alone — for screenshot export. */
+  bare?: boolean;
+}
+
+const { title, description, bare = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {
+      /* The export page is captured at exactly 1200 × 630, so it carries no
+         page padding and no scroll of its own. */
+      bare && (
+        <style is:inline>
+          {`body { display: grid; place-items: start center; overflow: hidden; }`}
+        </style>
+      )
+    }
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>

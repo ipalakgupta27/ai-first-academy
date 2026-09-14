@@ -1,0 +1,100 @@
+---
+/**
+ * The certificate — one A4 landscape artboard, driven entirely by a
+ * Credential record. See src/data/credentials.ts for the shape and
+ * src/styles/certificate.css for how the artboard scales.
+ *
+ * It is a document, not a page: no links, no hover states, nothing that only
+ * works on a screen. What you see is what prints.
+ */
+import Logo from "./Logo.astro";
+import QrCode from "./QrCode.astro";
+import { philosophyLine } from "../data/brand";
+import {
+  presets,
+  issuer,
+  verifyUrl,
+  verifyLabel,
+  type Credential,
+} from "../data/credentials";
+
+interface Props {
+  credential: Credential;
+}
+
+const { credential } = Astro.props;
+const preset = presets[credential.kind];
+
+// Long names drop a step rather than wrapping onto a second line, which would
+// push the rule beneath them into the lead-in.
+const isLongName = credential.recipient.length > 22;
+---
+
+<article class="cert">
+  <div class="cert__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+  <div class="cert__accent" aria-hidden="true"></div>
+
+  <div class="cert__body">
+    <header class="cert__head">
+      <span class="wordmark">
+        <Logo />
+        <span class="wordmark__text">AI First <span>Academy</span></span>
+      </span>
+      <p class="eyebrow cert__kind">{preset.label}</p>
+    </header>
+
+    <div class="cert__centre">
+      <div class="cert__seal" aria-hidden="true"><Logo /></div>
+
+      <p class="cert__intro">This certifies that</p>
+
+      <h1 class:list={["cert__name", isLongName && "cert__name--long"]}>
+        {credential.recipient}
+      </h1>
+      <hr class="cert__name-rule" />
+
+      <p class="cert__lead">{preset.leadIn}</p>
+      <p class="cert__title"><span class="mark-blue">{credential.title}</span></p>
+
+      {credential.note && <p class="cert__note">{credential.note}</p>}
+    </div>
+
+    <dl class="cert__facts">
+      {
+        credential.facts.map((fact) => (
+          <div class="cert__fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <footer class="cert__foot">
+      <div class="cert__signature">
+        <span class="cert__signature-name">{issuer.signatory}</span>
+        <hr class="cert__signature-rule" />
+        <span class="cert__signature-role">{issuer.signatoryRole}</span>
+      </div>
+
+      <div class="cert__verify">
+        <div class="cert__verify-text">
+          <span class="cert__verify-label">Verify this credential</span>
+          <span class="cert__verify-id">{credential.id}</span>
+          <span class="cert__verify-url">{verifyLabel(credential.id)}</span>
+        </div>
+        <div class="cert__qr">
+          <QrCode
+            value={verifyUrl(credential.id)}
+            label={`Scan to verify credential ${credential.id}`}
+          />
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="cert__band">
+    <p class="cert__philosophy">{philosophyLine}</p>
+    <p class="cert__domain">{issuer.domain}</p>
+  </div>
+</article>

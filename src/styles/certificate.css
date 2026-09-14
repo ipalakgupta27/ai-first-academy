@@ -1,0 +1,664 @@
+/* ==========================================================================
+   AI FIRST ACADEMY — CREDENTIALS
+   The print layer. Every colour, face and radius comes from brand.css; this
+   file only adds what a certificate needs that a web page does not.
+
+   HOW THE ARTBOARDS SCALE
+   Both artboards are fixed-ratio boxes measured in `em`, and their own
+   font-size is one percent of their width (`1cqw`). So one `em` is always
+   1% of the artboard, the whole layout scales with the container, and the
+   print rules only have to restate that one font-size in millimetres.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. STAGE
+   The frame an artboard sits in on screen. Print drops it entirely.
+   -------------------------------------------------------------------------- */
+
+.stage {
+    container-type: inline-size;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.stage--cert {
+    max-width: 1122px;
+}
+
+.stage--share {
+    max-width: 1200px;
+}
+
+/* The drop shadow belongs to the preview, not the document. */
+.stage__sheet {
+    box-shadow: 0 24px 60px -28px rgba(20, 21, 26, 0.45);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   2. CERTIFICATE
+   A4 landscape: 297 × 210mm, drawn at 1122 × 794px on screen.
+   -------------------------------------------------------------------------- */
+
+.cert {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 1122 / 794;
+    font-size: 1cqw;
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+/* The drafting-table texture, as on the site's heroes. */
+.cert__texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* The mark, blown up behind the centre block. Same trick as .portrait, at the
+   same weight: present when you look for it, invisible when you read. */
+.cert__seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 31em;
+    height: 31em;
+    /* Sat low enough to fill the space under the note and clear the opening
+       line, rather than sitting behind the words. */
+    transform: translate(-50%, -38%);
+    opacity: 0.022;
+    pointer-events: none;
+}
+
+.cert__seal .logo {
+    width: 100%;
+    height: 100%;
+}
+
+/* At this size the coloured node reads as a stray disc rather than an accent,
+   so the whole mark is flattened into one tone. */
+.cert__seal .logo__node,
+.share__seal .logo__node {
+    fill: currentColor;
+}
+
+/* Two-tone rule across the top edge: the brand's accents, in the proportion
+   the site uses them — electric carries, lime punctuates. */
+.cert__accent {
+    flex: none;
+    height: 0.62em;
+    background-image: linear-gradient(to right,
+            var(--electric) 0 66%,
+            var(--lime) 66% 100%);
+}
+
+.cert__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 4.4em 5.6em 3.2em;
+}
+
+/* --- Head ----------------------------------------------------------------- */
+
+.cert__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+}
+
+/* The lockup is built from the site's own components, re-scaled to the
+   artboard's em so it grows and shrinks with everything else. Scoped to the
+   head so it cannot reach the watermark, which is the same mark at 14x. */
+.cert__head .wordmark {
+    gap: 0.62em;
+}
+
+.cert__head .logo {
+    width: 2.5em;
+    height: 2.5em;
+}
+
+.cert__head .wordmark__text {
+    font-size: 1.55em;
+}
+
+.cert__kind {
+    font-size: 1.02em;
+    gap: 0.8em;
+}
+
+.cert__kind::before {
+    width: 2.6em;
+}
+
+/* --- Centre --------------------------------------------------------------- */
+
+.cert__centre {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cert__intro {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.75em;
+    line-height: 1;
+    color: var(--ink-3);
+}
+
+.cert__name {
+    margin: 0.62em 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 4.9em;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    max-width: 22ch;
+}
+
+/* Long names step down rather than wrap into two lines that crowd the rule. */
+.cert__name--long {
+    font-size: 3.9em;
+}
+
+.cert__name-rule {
+    width: 8em;
+    height: 1px;
+    margin: 1.5em 0 0;
+    border: 0;
+    background-color: var(--rule);
+}
+
+.cert__lead {
+    margin: 1.5em 0 0;
+    font-size: 1.32em;
+    line-height: 1;
+    color: var(--ink-3);
+}
+
+.cert__title {
+    margin: 0.72em 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2.7em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    max-width: 22ch;
+}
+
+.cert__note {
+    margin: 1.5em 0 0;
+    max-width: 42em;
+    font-size: 1.22em;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
+/* --- Facts ---------------------------------------------------------------- */
+
+/* Equal columns with hairline dividers, as in the site's hero stats: the rules
+   stay the same height however long the values run. */
+.cert__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding-top: 2.1em;
+    border-top: 1px solid var(--rule);
+}
+
+.cert__fact {
+    padding-inline: 1.6em;
+    text-align: center;
+}
+
+.cert__fact+.cert__fact {
+    border-left: 1px solid var(--rule);
+}
+
+.cert__fact dt {
+    font-family: var(--font-display);
+    font-size: 0.86em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.cert__fact dd {
+    margin: 0.7em 0 0;
+    font-family: var(--font-display);
+    font-size: 1.35em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+/* --- Signature and verification ------------------------------------------- */
+
+.cert__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3em;
+    margin-top: 3em;
+}
+
+.cert__signature {
+    min-width: 20em;
+}
+
+/* Set in the editorial serif, which is the closest the brand comes to a hand —
+   and honest about being typeset rather than pretending to be ink. */
+.cert__signature-name {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 2.7em;
+    line-height: 1;
+    color: var(--ink);
+}
+
+.cert__signature-rule {
+    width: 100%;
+    height: 1px;
+    margin: 0.75em 0 0;
+    border: 0;
+    background-color: var(--ink);
+    opacity: 0.35;
+}
+
+.cert__signature-role {
+    display: block;
+    margin-top: 0.85em;
+    font-size: 1.05em;
+    color: var(--ink-3);
+}
+
+.cert__verify {
+    display: flex;
+    align-items: center;
+    gap: 1.3em;
+    text-align: right;
+}
+
+.cert__verify-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45em;
+}
+
+.cert__verify-label {
+    font-family: var(--font-display);
+    font-size: 0.86em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.cert__verify-id {
+    font-family: var(--font-mono);
+    font-size: 1.22em;
+    font-variant-numeric: tabular-nums;
+    color: var(--electric);
+}
+
+.cert__verify-url {
+    font-size: 0.95em;
+    color: var(--ink-3);
+}
+
+/* The code sits on its own paper card: a QR needs a light ground and a quiet
+   margin, and the card guarantees both wherever it lands. */
+.cert__qr {
+    flex: none;
+    width: 9.2em;
+    height: 9.2em;
+    padding: 0.45em;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background-color: #fff;
+    color: var(--ink);
+}
+
+.cert__qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Closing band ---------------------------------------------------------
+   The document darkens once, at the end, and stays dark — the same move the
+   website makes with its final CTA and footer. */
+
+.cert__band {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+    padding: 1.5em 5.6em;
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.cert__philosophy {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.12em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.cert__domain {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1em;
+    color: var(--lime);
+}
+
+/* --------------------------------------------------------------------------
+   3. SHARE CARD
+   1200 × 630 — the size LinkedIn, X and Facebook all read. Ink ground: it is
+   going into a feed, and the feed is light.
+   -------------------------------------------------------------------------- */
+
+.share {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    font-size: 1cqw;
+    font-family: var(--font-sans);
+    background-color: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+}
+
+.share__texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+/* The mark, cropped off the right edge — a graphic, not a logo placement. */
+.share__seal {
+    position: absolute;
+    top: 50%;
+    right: -6em;
+    width: 40em;
+    height: 40em;
+    transform: translateY(-50%);
+    opacity: 0.055;
+    color: var(--paper);
+    pointer-events: none;
+}
+
+.share__seal .logo {
+    width: 100%;
+    height: 100%;
+}
+
+.share__accent {
+    flex: none;
+    height: 0.55em;
+    background-image: linear-gradient(to right,
+            var(--electric) 0 66%,
+            var(--lime) 66% 100%);
+}
+
+.share__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 4.2em 5em 3.6em;
+}
+
+.share__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+}
+
+.share__head .logo {
+    width: 2.4em;
+    height: 2.4em;
+}
+
+.share__head .wordmark {
+    gap: 0.6em;
+}
+
+.share__head .wordmark__text {
+    font-size: 1.5em;
+}
+
+.share__kind {
+    font-size: 1em;
+    gap: 0.8em;
+}
+
+.share__kind::before {
+    width: 2.4em;
+}
+
+.share__centre {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    /* Wide enough for a full name on one line, short enough to clear the
+       mark on the right. */
+    max-width: 53em;
+}
+
+.share__intro {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.6em;
+    line-height: 1;
+    color: rgba(247, 244, 238, 0.6);
+}
+
+.share__name {
+    margin: 0.5em 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 4.4em;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.share__name--long {
+    font-size: 3.6em;
+}
+
+.share__title {
+    margin: 0.85em 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 2.1em;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+/* The site's highlight is a 0.34em band under dark text on paper. On ink that
+   band is both too thin to read as a ground and too pale to leave the text
+   legible over it, so on this card lime becomes the text colour instead. Same
+   accent, same job — marking the thing that was earned. */
+.share__course {
+    color: var(--lime);
+}
+
+.share__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2em;
+    margin-top: 2.6em;
+    padding-top: 1.7em;
+    border-top: 1px solid rgba(247, 244, 238, 0.14);
+}
+
+.share__meta {
+    margin: 0;
+    font-size: 1.05em;
+    color: rgba(247, 244, 238, 0.6);
+}
+
+.share__verify {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1em;
+    color: var(--lime);
+}
+
+/* --------------------------------------------------------------------------
+   4. PREVIEW PAGE
+   Screen-only chrome around the artboards. None of it prints.
+   -------------------------------------------------------------------------- */
+
+.proof {
+    padding-block: 4rem 6rem;
+}
+
+.proof__head {
+    max-width: 44rem;
+}
+
+.proof__lede {
+    margin-top: 1.25rem;
+}
+
+.proof__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.proof__item {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.proof__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.proof__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.proof__hint {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   5. PRINT
+   One certificate per sheet, edge to edge, no preview chrome.
+   -------------------------------------------------------------------------- */
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        background-color: #fff;
+    }
+
+    .proof__head,
+    .proof__actions,
+    .proof__caption,
+    .no-print {
+        display: none !important;
+    }
+
+    .proof,
+    .proof__item {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .proof .container {
+        max-width: none;
+        padding: 0;
+    }
+
+    .stage,
+    .stage--cert {
+        max-width: none;
+        width: 297mm;
+    }
+
+    .stage__sheet {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    /* One percent of 297mm — the same ratio 1cqw gives on screen, so the
+       layout is identical and only the unit changes. */
+    .cert {
+        width: 297mm;
+        height: 210mm;
+        font-size: 2.97mm;
+        break-inside: avoid;
+        break-after: page;
+    }
+
+    .proof__item:last-child .cert {
+        break-after: auto;
+    }
+
+    /* Grounds and accents are the document, not decoration — keep them. */
+    .cert,
+    .cert__accent,
+    .cert__band,
+    .cert__qr {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

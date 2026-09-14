@@ -1,0 +1,55 @@
+---
+/**
+ * The share card — the same credential at 1200 × 630, the size every feed
+ * reads. Ink ground, because it is landing in a light timeline and needs to
+ * stop the scroll rather than blend into it.
+ *
+ * Screenshot the artboard at 1200 × 630 to export it (see /credentials).
+ */
+import Logo from "./Logo.astro";
+import { presets, issuer, verifyLabel, type Credential } from "../data/credentials";
+
+interface Props {
+  credential: Credential;
+}
+
+const { credential } = Astro.props;
+const preset = presets[credential.kind];
+const isLongName = credential.recipient.length > 22;
+
+// The feed has room for one fact, not three — the issue date carries the most.
+const issued = credential.facts.find((f) => /issued/i.test(f.label))?.value;
+---
+
+<div class="share">
+  <div class="share__texture paper-grid" aria-hidden="true"></div>
+  <div class="share__seal" aria-hidden="true"><Logo /></div>
+  <div class="share__accent" aria-hidden="true"></div>
+
+  <div class="share__body">
+    <header class="share__head">
+      <span class="wordmark wordmark--paper">
+        <Logo />
+        <span class="wordmark__text">AI First <span>Academy</span></span>
+      </span>
+      <p class="eyebrow eyebrow--lime share__kind">{preset.label}</p>
+    </header>
+
+    <div class="share__centre">
+      <p class="share__intro">This certifies that</p>
+      <p class:list={["share__name", isLongName && "share__name--long"]}>
+        {credential.recipient}
+      </p>
+      <p class="share__title">
+        {preset.leadIn} <span class="share__course">{credential.title}</span>
+      </p>
+    </div>
+
+    <footer class="share__foot">
+      <p class="share__meta">
+        {issued ? `Issued ${issued}` : issuer.name} · {credential.id}
+      </p>
+      <p class="share__verify">{verifyLabel(credential.id)}</p>
+    </footer>
+  </div>
+</div>

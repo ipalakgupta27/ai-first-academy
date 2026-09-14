@@ -1,0 +1,286 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Button from "../components/Button.astro";
+import FinalCta from "../components/FinalCta.astro";
+import NodeMotif from "../components/NodeMotif.astro";
+import Portrait from "../components/Portrait.astro";
+
+/**
+ * ABOUT
+ *
+ * Not "founded in 2026…". Why the Academy exists, and then the story —
+ * in that order, because the belief is the thing that has to land.
+ */
+const beliefs = [
+  {
+    title: "The problem I saw",
+    body: "People are overwhelmed by AI information. Not short of it — buried in it, with no sense of what matters.",
+  },
+  {
+    title: "What I believe",
+    body: "AI shouldn't be limited to technical people. The professionals who benefit most from it rarely write code.",
+  },
+  {
+    title: "The mission",
+    body: "Make AI practical and accessible — for the people doing ordinary, valuable work.",
+  },
+  {
+    title: "The approach",
+    body: "Learn → Apply → Build → Lead. Every part of the Academy sits somewhere on that line.",
+  },
+  {
+    title: "The vision",
+    body: "Build the community I wish existed for people learning AI — one that keeps going after the course ends.",
+  },
+];
+
+const philosophy = [
+  {
+    title: "Practical over theoretical",
+    body: "Learn something you can use tomorrow.",
+  },
+  {
+    title: "Skills over tools",
+    body: "Tools change. Good AI thinking compounds.",
+  },
+  {
+    title: "Building over prompting",
+    body: "Don't just ask AI questions. Build systems around your work.",
+  },
+  {
+    title: "Human judgment matters",
+    body: "AI makes you faster. Your judgment makes the output valuable.",
+  },
+  {
+    title: "Continuous learning",
+    body: "There is no “finished learning AI.”",
+  },
+];
+
+/** What the brand refuses to be — it should survive its own tool list. */
+const deliberatelyNot = [
+  "Not a giant AI tools directory.",
+  "Not an AI news feed.",
+  "Not a course for engineers.",
+  "Not a site that's mostly about me.",
+  "Not synonymous with any single AI product.",
+];
+
+const credentials = [
+  "AI Product Leader",
+  "AI Educator",
+  "Builder",
+  "Product & AI practitioner",
+];
+
+const contact = [
+  { label: "LinkedIn", value: "Message me directly", href: "#" },
+  { label: "YouTube", value: "Comment on any video", href: "#" },
+  { label: "Instagram", value: "DMs are open", href: "#" },
+  { label: "Community", value: "Ask inside the community", href: "#" },
+];
+
+const description =
+  "A learning community helping non-technical professionals become AI-first — from understanding AI and using everyday AI tools to building AI-powered workflows and leading AI adoption at work.";
+---
+
+<BaseLayout
+  title="About — AI First Academy"
+  description="Why AI First Academy exists: AI education shouldn't be reserved for engineers. The story, the belief, the mission and the approach."
+>
+  <Header />
+
+  <main id="main">
+    <!-- hero -->
+    <section class="page-hero">
+      <div class="page-hero__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="page-hero__inner">
+          <p class="eyebrow">About</p>
+          <h1 class="display display-xl page-hero__title">
+            Why AI First Academy <span class="editorial">exists.</span>
+          </h1>
+          <p class="lede page-hero__lede">{description}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- founder story -->
+    <section class="section">
+      <div class="container">
+        <div class="about__story">
+          <div>
+            <Portrait name="Keyuri" role="Founder, AI First Academy" class="about__portrait" />
+
+            <dl class="about__stats">
+              <div>
+                <dt class="sr-only">professionals &amp; leaders taught</dt>
+                <dd>
+                  <span class="stat__value">2,000+</span>
+                  <span class="stat__label">professionals &amp; leaders taught</span>
+                </dd>
+              </div>
+              <div>
+                <dt class="sr-only">learners in the free series</dt>
+                <dd>
+                  <span class="stat__value">4,700+</span>
+                  <span class="stat__label">learners in the free series</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <p class="eyebrow">The story</p>
+            <h2 class="display display-lg" style="margin-top: 1.25rem">Hi, I'm Keyuri.</h2>
+
+            <div class="about__copy">
+              <p class="about__lead">
+                I believe AI education shouldn't be reserved for engineers.
+              </p>
+              <p>
+                I built AI First Academy to help non-technical professionals understand
+                AI, experiment confidently, and turn it into a real advantage in their
+                work.
+              </p>
+              <p>
+                I've spent the last several years building AI products and teaching
+                professionals how to use AI in practical, meaningful ways. The pattern I
+                kept seeing was the same: capable people, genuinely interested, with no
+                idea which of the thousand things in front of them was worth their
+                Tuesday evening.
+              </p>
+              <!-- Highlight kept on one line: Astro trims whitespace around a
+                   line break, which would glue the next word to the span. -->
+              <p>
+                So the Academy is organised around a single question — <span class="mark-lime">where are you, and what makes sense next?</span> Not which course to buy.
+              </p>
+            </div>
+
+            <ul class="about__tags">
+              {credentials.map((credential) => <li class="chip">{credential}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- beliefs -->
+    <section class="section section--paper-2 section--rule-t">
+      <div class="container">
+        <div class="about__beliefs">
+          <div class="section__head">
+            <p class="eyebrow">What it stands on</p>
+            <h2 class="display display-lg">The belief behind the whole thing.</h2>
+
+            <div class="motif-card">
+              <NodeMotif />
+              <p class="motif-card__note">AI isn't one tool. It's a system around you.</p>
+            </div>
+          </div>
+
+          <ol class="numbered">
+            {
+              beliefs.map((belief, i) => (
+                <li class="numbered__item">
+                  <span class="mono">0{i + 1}</span>
+                  <div>
+                    <h3 class="numbered__title">{belief.title}</h3>
+                    <p class="numbered__body">{belief.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- teaching philosophy -->
+    <section class="section section--rule-t">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Teaching philosophy</p>
+          <h2 class="display display-lg">
+            We don't teach AI <span class="editorial">for the sake of AI.</span>
+          </h2>
+        </div>
+
+        <ol class="numbered numbered--ruled" style="margin-top: 3rem">
+          {
+            philosophy.map((item, i) => (
+              <li class="numbered__item">
+                <span class="mono">0{i + 1}</span>
+                <div>
+                  <h3 class="numbered__title">{item.title}</h3>
+                  <p class="numbered__body">{item.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- what we're deliberately not -->
+    <section class="section section--ink">
+      <div class="section__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="about__not">
+          <div>
+            <p class="eyebrow eyebrow--lime">Deliberately not</p>
+            <h2 class="display display-lg">
+              The brand should survive even if half the tools we teach today disappear.
+            </h2>
+          </div>
+
+          <ul class="notlist">
+            {deliberatelyNot.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section class="section section--rule-t" id="contact">
+      <div class="container">
+        <div class="contact">
+          <div class="section__head">
+            <p class="eyebrow">Contact</p>
+            <h2 class="display display-lg">Say hello.</h2>
+            <p class="lede section__lede">
+              Questions about the programmes, speaking, or bringing AI First Academy to
+              your team — the fastest way to reach me is wherever you already are.
+            </p>
+          </div>
+
+          <ul class="contact__list">
+            {
+              contact.map((item) => (
+                <li>
+                  <a class="contact__link" href={item.href}>
+                    <span class="contact__label">{item.label}</span>
+                    <span class="contact__value">{item.value}</span>
+                    <span class="contact__arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="contact__ctas">
+          <Button href="#" variant="primary" arrow>Start Learning Free</Button>
+          <Button href="#" variant="secondary">Join the AI First Community</Button>
+        </div>
+      </div>
+    </section>
+
+    <FinalCta />
+  </main>
+</BaseLayout>

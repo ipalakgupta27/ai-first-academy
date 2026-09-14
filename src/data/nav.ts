@@ -13,5 +13,5 @@ export const navItems: NavItem[] = [
   { label: "Community", href: "#", blurb: "Don't learn AI alone" },
   { label: "Programs", href: "#", blurb: "Build your AI workforce" },
   { label: "Resources", href: "#", blurb: "Guides, templates & videos" },
-  { label: "About", href: "#", blurb: "Why the Academy exists" },
+  { label: "About", href: "/about", blurb: "Why the Academy exists" },
 ];

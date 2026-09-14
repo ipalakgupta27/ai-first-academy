@@ -2,17 +2,25 @@
 import { navItems } from "../data/nav";
 import Button from "./Button.astro";
 import Wordmark from "./Wordmark.astro";
+
+// Trailing slashes vary with the build output, so compare without one.
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") === path;
 ---
 
 <header class="header" id="header">
   <div class="container">
     <div class="header__bar">
-      <Wordmark href="#" />
+      <Wordmark href="/" />
 
       <nav class="nav" aria-label="Main">
         {
           navItems.map((item) => (
-            <a class="nav__link" href={item.href}>
+            <a
+              class="nav__link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+            >
               {item.label}
             </a>
           ))

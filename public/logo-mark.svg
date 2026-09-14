@@ -1,0 +1,12 @@
+<!-- AI First Academy — the mark, for light grounds. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <g stroke="#14151a" stroke-width="2.8" stroke-linecap="round">
+    <path d="M20 7 L8 33" />
+    <path d="M20 7 L32 33" />
+    <path d="M11.23 26 H28.77" />
+  </g>
+  <circle cx="20" cy="7" r="3.6" fill="#14151a" />
+  <circle cx="8" cy="33" r="3.6" fill="#14151a" />
+  <circle cx="32" cy="33" r="3.6" fill="#14151a" />
+  <circle cx="20" cy="26" r="3.6" fill="#1f3df5" />
+</svg>

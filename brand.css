@@ -264,6 +264,7 @@ img {
     font-weight: 500;
     letter-spacing: -0.01em;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition:
         background-color 0.2s var(--ease),
@@ -273,6 +274,7 @@ img {
 }
 
 .btn__arrow {
+    flex: none;
     transition: transform 0.2s var(--ease);
 }
 
@@ -440,6 +442,7 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
+    flex-shrink: 0;
     text-decoration: none;
     color: var(--ink);
 }
@@ -450,6 +453,7 @@ img {
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1;
+    white-space: nowrap;
 }
 
 .wordmark__text span {
@@ -487,7 +491,41 @@ img {
 
 @media (min-width: 1024px) {
     .header__bar {
+        /* Equal side columns keep the nav centred on the bar, not between the
+           wordmark and the actions. */
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
         height: 5rem;
+    }
+
+    .header__bar .wordmark {
+        justify-self: start;
+    }
+
+    .header__bar .header__actions {
+        justify-self: end;
+    }
+}
+
+/* Between the desktop breakpoint and a comfortable laptop width the full row
+   (wordmark + five links + two actions) is wider than the gutters allow. Tighten
+   the spacing and drop the secondary text link — it still lives in the mobile
+   sheet — rather than let anything wrap or clip. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+    .header__bar {
+        gap: 0.75rem;
+    }
+
+    .header .container {
+        padding-inline: 1.5rem;
+    }
+
+    .nav__link {
+        padding-inline: 0.625rem;
+    }
+
+    .header__text-link {
+        display: none;
     }
 }
 
@@ -504,6 +542,7 @@ img {
     font-size: 0.9375rem;
     color: var(--ink-2);
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
@@ -531,6 +570,7 @@ img {
     display: none;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
 }
 
 .header__text-link {
@@ -539,6 +579,7 @@ img {
     font-size: 0.9375rem;
     color: var(--ink-2);
     text-decoration: none;
+    white-space: nowrap;
     transition: color 0.2s var(--ease);
 }
 

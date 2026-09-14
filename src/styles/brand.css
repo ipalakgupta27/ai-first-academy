@@ -702,19 +702,19 @@ img {
     position: relative;
     max-width: 56rem;
     margin-inline: auto;
-    padding-block: 5rem;
+    padding-block: 2.5rem 5rem;
     text-align: center;
 }
 
 @media (min-width: 640px) {
     .hero__inner {
-        padding-block: 7rem;
+        padding-block: 3.5rem 7rem;
     }
 }
 
 @media (min-width: 1024px) {
     .hero__inner {
-        padding-block: 9rem;
+        padding-block: 4rem 9rem;
     }
 }
 

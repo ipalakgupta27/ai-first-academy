@@ -1,0 +1,98 @@
+---
+import { navItems } from "../data/nav";
+import Button from "./Button.astro";
+import Wordmark from "./Wordmark.astro";
+---
+
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__bar">
+      <Wordmark href="#" />
+
+      <nav class="nav" aria-label="Main">
+        {
+          navItems.map((item) => (
+            <a class="nav__link" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__text-link" href="#">Join the Community</a>
+        <Button href="#" variant="ink" size="sm" arrow>Start Learning</Button>
+      </div>
+
+      <button
+        class="header__toggle"
+        type="button"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="sr-only">Open menu</span>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path
+            id="menu-icon"
+            d="M3 7h16M3 15h16"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile sheet -->
+  <div class="sheet" id="mobile-nav" hidden>
+    <div class="container">
+      <ul class="sheet__list">
+        {
+          navItems.map((item) => (
+            <li class="sheet__item">
+              <a class="sheet__link" href={item.href}>
+                <span class="sheet__label">{item.label}</span>
+                <span class="sheet__blurb">{item.blurb}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="sheet__actions">
+        <Button href="#" variant="primary" arrow>Start Learning Free</Button>
+        <Button href="#" variant="secondary">Join the Community</Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Sticky header gets a hairline + blur once the page moves.
+  const header = document.getElementById("header") as HTMLElement;
+  function onScroll() {
+    header.dataset.scrolled = window.scrollY > 8 ? "true" : "false";
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Mobile sheet.
+  const toggle = document.getElementById("menu-toggle") as HTMLButtonElement;
+  const sheet = document.getElementById("mobile-nav") as HTMLElement;
+  const icon = document.getElementById("menu-icon") as unknown as SVGPathElement;
+
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    sheet.hidden = open;
+    icon.setAttribute("d", open ? "M3 7h16M3 15h16" : "M5 5l12 12M17 5L5 17");
+    toggle.querySelector(".sr-only")!.textContent = open ? "Open menu" : "Close menu";
+    document.body.style.overflow = open ? "" : "hidden";
+  });
+
+  // Any link inside the sheet navigates, so close it on the way out.
+  sheet.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) toggle.click();
+  });
+</script>

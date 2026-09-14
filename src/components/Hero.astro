@@ -1,0 +1,54 @@
+---
+import Button from "./Button.astro";
+
+const stats = [
+  { value: "4,700+", label: "free-series learners" },
+  { value: "2,000+", label: "professionals taught" },
+  { value: "8", label: "free live sessions" },
+];
+---
+
+<section class="hero">
+  <div class="hero__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero__inner">
+      <p class="eyebrow eyebrow--center">AI education for the real world</p>
+
+      <h1 class="display display-xl hero__title">
+        Become <span class="mark-blue">AI-first</span>,<br />
+        <span class="editorial">the hands-on way.</span>
+      </h1>
+
+      <p class="lede hero__lede">
+        Learn through practical lessons, real-world workflows, hands-on challenges, and a
+        community of people figuring out what's possible with AI.
+      </p>
+
+      <div class="hero__ctas">
+        <Button href="#" variant="primary" arrow>Start Learning Free</Button>
+        <Button href="#" variant="secondary" arrow>Explore the Academy</Button>
+      </div>
+
+      <div class="hero__proof">
+        <p class="hero__proof-claim">
+          Join thousands of professionals learning to work differently with AI.
+        </p>
+
+        <dl class="hero__stats">
+          {
+            stats.map((stat) => (
+              <div>
+                <dt>{stat.label}</dt>
+                <dd>
+                  <span class="stat__value">{stat.value}</span>
+                  <span class="stat__label">{stat.label}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

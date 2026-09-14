@@ -1,0 +1,38 @@
+---
+/**
+ * Portrait slot.
+ *
+ * The brand asks for real people rather than stock AI imagery, so this is a
+ * deliberate placeholder: pass `src` and a real photo renders in place of
+ * the monogram, with no other change needed.
+ */
+interface Props {
+  name: string;
+  role: string;
+  src?: string;
+  class?: string;
+}
+
+const { name, role, src, class: className } = Astro.props;
+const initial = name.trim().charAt(0);
+---
+
+<figure class:list={["portrait", className]}>
+  {
+    src ? (
+      <img class="portrait__image" src={src} alt={`${name}, ${role}`} />
+    ) : (
+      <>
+        <div class="portrait__texture paper-grid" aria-hidden="true" />
+        <span class="portrait__monogram" aria-hidden="true">
+          {initial}
+        </span>
+      </>
+    )
+  }
+
+  <figcaption class="portrait__caption">
+    <span class="portrait__name">{name}</span>
+    <span class="portrait__role">{role}</span>
+  </figcaption>
+</figure>

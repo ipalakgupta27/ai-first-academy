@@ -1,0 +1,61 @@
+---
+import Button from "./Button.astro";
+import Portrait from "./Portrait.astro";
+
+/**
+ * SECTION — WHY LEARN HERE
+ *
+ * The founder story, kept personal rather than corporate. Credentials stay
+ * as labels rather than statistics: the philosophy is the hero, not the CV.
+ */
+const credentials = [
+  "AI Product Leader",
+  "AI Educator",
+  "Builder",
+  "Product & AI practitioner",
+];
+---
+
+<section class="section section--rule-t" id="why-learn-here">
+  <div class="container">
+    <div class="founder">
+      <div>
+        <Portrait name="Keyuri" role="Founder, AI First Academy" />
+      </div>
+
+      <div>
+        <p class="eyebrow">Why learn here</p>
+        <h2 class="display display-lg" style="margin-top: 1.25rem">Hi, I'm Keyuri.</h2>
+
+        <div class="founder__copy">
+          <p class="founder__lead">
+            I believe AI education shouldn't be reserved for engineers.
+          </p>
+          <p>
+            I built AI First Academy to help non-technical professionals understand AI,
+            experiment confidently, and turn it into a real advantage in their work.
+          </p>
+          <p>
+            I've spent the last several years building AI products and teaching
+            professionals how to use AI in practical, meaningful ways.
+          </p>
+        </div>
+
+        <div class="founder__credentials">
+          <p class="founder__figure">
+            <span class="founder__number">2,000+</span>
+            <span class="founder__number-label">professionals &amp; leaders taught</span>
+          </p>
+
+          <ul class="founder__tags">
+            {credentials.map((credential) => <li class="chip">{credential}</li>)}
+          </ul>
+        </div>
+
+        <div class="founder__cta">
+          <Button href="#" variant="ghost">Read the full story</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

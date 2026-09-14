@@ -810,7 +810,111 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-     9. REDUCED MOTION
+     9. SECTIONS
+     Shared rhythm for every content section below the hero.
+     -------------------------------------------------------------------------- */
+
+.section {
+    padding-block: 5rem;
+}
+
+@media (min-width: 640px) {
+    .section {
+        padding-block: 7rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .section {
+        padding-block: 9rem;
+    }
+}
+
+.section--paper-2 {
+    background-color: var(--paper-2);
+}
+
+.section--rule-t {
+    border-top: 1px solid var(--rule);
+}
+
+/* Headline on the left, supporting copy on the right. */
+.section__split {
+    display: grid;
+    gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+    .section__split {
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+    }
+}
+
+.section__head {
+    max-width: 42rem;
+}
+
+.section__head .display {
+    margin-top: 1.25rem;
+}
+
+.section__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Darker body copy, for the line that carries the point. */
+.body--ink {
+    color: var(--ink);
+}
+
+/* --- Problem ------------------------------------------------------------- */
+
+.problem__cards {
+    display: grid;
+    gap: 1.25rem;
+    margin: 4rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) {
+    .problem__cards {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 5rem;
+    }
+}
+
+.problem__title {
+    margin: 1rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.problem__body {
+    margin: 0.625rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.problem__close {
+    margin: 3.5rem 0 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+     10. REDUCED MOTION
      -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

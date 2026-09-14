@@ -1,0 +1,63 @@
+---
+/**
+ * SECTION 2 — THE PROBLEM
+ *
+ * Names the reader's actual situation before offering anything. The point
+ * isn't that AI is hard; it's that there's no shortage of AI content and
+ * no sense of sequence.
+ */
+const problems = [
+  {
+    title: "Too much information",
+    body: "You don't need another list of 100 AI tools.",
+  },
+  {
+    title: "Too little application",
+    body: "Watching tutorials isn't the same as changing how you work.",
+  },
+  {
+    title: "No clear path",
+    body: "You need to know what to learn next.",
+  },
+];
+---
+
+<section class="section section--paper-2 section--rule-t" id="problem">
+  <div class="container">
+    <div class="section__split">
+      <div class="section__head">
+        <p class="eyebrow">AI is everywhere.</p>
+        <h2 class="display display-lg">
+          But knowing <span class="editorial">about</span> AI isn't the same as knowing
+          how to use it.
+        </h2>
+      </div>
+
+      <div class="section__copy">
+        <p class="body">
+          New tools appear every week. New models launch every few months. And there's
+          more AI content than anyone could possibly consume.
+        </p>
+        <!-- Text and highlight stay on one line: Astro trims the whitespace
+             around a line break, which would glue "It's" to the span. -->
+        <p class="body body--ink">
+          The real advantage isn't knowing every tool. It's <span class="mark-lime">knowing how to use AI to do better work.</span>
+        </p>
+      </div>
+    </div>
+
+    <ul class="problem__cards">
+      {
+        problems.map((problem, i) => (
+          <li class="card card--paper">
+            <span class="mono">0{i + 1}</span>
+            <h3 class="problem__title">{problem.title}</h3>
+            <p class="problem__body">{problem.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="problem__close">That's what AI First Academy is built for.</p>
+  </div>
+</section>

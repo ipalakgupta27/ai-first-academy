@@ -1,0 +1,786 @@
+/* ==========================================================================
+   AI FIRST ACADEMY — BRAND DESIGN SYSTEM
+   Plain CSS. No build step, no framework.
+
+   This file IS the system: every token, type style and component used on
+   the website is defined once here and reused by every page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS
+   -------------------------------------------------------------------------- */
+
+:root {
+    /* Surfaces — warm off-white, never pure white */
+    --paper: #f7f4ee;
+    --paper-2: #f1ede4;
+    --paper-3: #e8e3d7;
+
+    /* Ink — deep near-black with a hint of warmth */
+    --ink: #14151a;
+    --ink-2: #3d4048;
+    --ink-3: #6b6e78;
+    --rule: #d9d3c6;
+
+    /* Accents */
+    --electric: #1f3df5;
+    --electric-dark: #1730c4;
+    --electric-tint: #e6e9ff;
+    --lime: #d8f24b;
+    --amber: #f5b73d;
+
+    /* Type */
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Spacing rhythm */
+    --gutter: 1.5rem;
+    --max-width: 78rem;
+
+    /* Radii */
+    --radius-sm: 0.75rem;
+    --radius: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-pill: 999px;
+
+    /* Motion */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+     2. BASE
+     -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background-color: var(--electric);
+    color: #fff;
+}
+
+:where(a, button, summary):focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+@media (min-width: 640px) {
+    .container {
+        padding-inline: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        padding-inline: 3rem;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --------------------------------------------------------------------------
+     3. TYPOGRAPHY
+     Display face carries headlines. Inter carries prose.
+     The serif is an accent — used sparingly, never for whole paragraphs.
+     -------------------------------------------------------------------------- */
+
+.display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0;
+    text-wrap: balance;
+}
+
+.display-xl {
+    font-size: clamp(2.75rem, 1.6rem + 4.6vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+}
+
+.display-lg {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+}
+
+.display-md {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+}
+
+.display-sm {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+/* The restrained editorial accent */
+.editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* Small uppercase label with a leading rule */
+.eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.4;
+    flex: none;
+}
+
+.eyebrow--center {
+    justify-content: center;
+}
+
+.eyebrow--lime {
+    color: var(--lime);
+}
+
+.eyebrow--electric {
+    color: var(--electric);
+}
+
+.lede {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0;
+}
+
+.body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+}
+
+.meta {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+    margin: 0;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--electric);
+}
+
+/* Highlighted text — sized in em, not %, so the band sits in the same
+     place on a 4.75rem headline as it does on 1rem body copy. */
+.mark-blue,
+.mark-lime {
+    background-repeat: no-repeat;
+    background-size: 100% 0.34em;
+    background-position: 0 0.7em;
+}
+
+.mark-blue {
+    background-image: linear-gradient(rgba(31, 61, 245, 0.22),
+            rgba(31, 61, 245, 0.22));
+}
+
+.mark-lime {
+    background-image: linear-gradient(rgba(216, 242, 75, 0.7),
+            rgba(216, 242, 75, 0.7));
+}
+
+/* --------------------------------------------------------------------------
+     4. BUTTONS
+     Labels are always outcome-oriented. Never "Learn More" or "Submit".
+     -------------------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s var(--ease),
+        border-color 0.2s var(--ease),
+        color 0.2s var(--ease),
+        transform 0.2s var(--ease);
+}
+
+.btn__arrow {
+    transition: transform 0.2s var(--ease);
+}
+
+.btn:hover .btn__arrow {
+    transform: translateX(0.25rem);
+}
+
+.btn--primary {
+    background-color: var(--electric);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(20, 21, 26, 0.18);
+}
+
+.btn--primary:hover {
+    background-color: var(--electric-dark);
+    transform: translateY(-1px);
+}
+
+.btn--secondary {
+    border-color: rgba(20, 21, 26, 0.2);
+    color: var(--ink);
+}
+
+.btn--secondary:hover {
+    border-color: rgba(20, 21, 26, 0.5);
+    background-color: rgba(20, 21, 26, 0.035);
+}
+
+.btn--ink {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.btn--ink:hover {
+    background-color: var(--electric);
+}
+
+.btn--inverse {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+.btn--inverse:hover {
+    background-color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn--ghost {
+    padding: 0.25rem 0;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(20, 21, 26, 0.25);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+
+.btn--ghost:hover {
+    color: var(--electric);
+    text-decoration-color: var(--electric);
+}
+
+.btn--sm {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9375rem;
+}
+
+/* --------------------------------------------------------------------------
+     5. SURFACES
+     -------------------------------------------------------------------------- */
+
+.card {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background-color: rgba(241, 237, 228, 0.6);
+    padding: 1.75rem;
+}
+
+@media (min-width: 640px) {
+    .card {
+        padding: 2rem;
+    }
+}
+
+.card--paper {
+    background-color: var(--paper);
+}
+
+.card--ink {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+.card--tint {
+    background-color: rgba(230, 233, 255, 0.6);
+    border-color: rgba(31, 61, 245, 0.25);
+}
+
+.card--dashed {
+    border-style: dashed;
+    background-color: transparent;
+}
+
+.rule-t {
+    border-top: 1px solid var(--rule);
+}
+
+.rule-b {
+    border-bottom: 1px solid var(--rule);
+}
+
+/* The drafting-table texture used behind heroes and dark sections */
+.paper-grid {
+    background-image:
+        linear-gradient(to right, rgba(217, 211, 198, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 211, 198, 0.55) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.paper-grid--fade {
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%,
+            #000 35%,
+            transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%,
+            #000 35%,
+            transparent 100%);
+}
+
+/* Tag / chip */
+.chip {
+    display: inline-block;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background-color: rgba(241, 237, 228, 0.6);
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+}
+
+/* Stat */
+.stat__value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.stat__label {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+     6. WORDMARK
+     Node glyph + type. The glyph is the core motif in miniature:
+     one human node branching into three.
+     -------------------------------------------------------------------------- */
+
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.wordmark__text {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.wordmark__text span {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+     7. HEADER / NAV
+     -------------------------------------------------------------------------- */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.header[data-scrolled="true"] {
+    background-color: rgba(247, 244, 238, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: var(--rule);
+}
+
+.header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+    .header__bar {
+        height: 5rem;
+    }
+}
+
+.nav {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.nav__link {
+    position: relative;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.nav__link:hover {
+    background-color: rgba(20, 21, 26, 0.04);
+    color: var(--ink);
+}
+
+.nav__link[aria-current="page"] {
+    color: var(--ink);
+}
+
+.nav__link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.125rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--electric);
+}
+
+.header__actions {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header__text-link {
+    padding: 0.625rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+}
+
+.header__text-link:hover {
+    color: var(--ink);
+}
+
+@media (min-width: 1024px) {
+
+    .nav,
+    .header__actions {
+        display: flex;
+    }
+}
+
+.header__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease);
+}
+
+.header__toggle:hover {
+    background-color: rgba(20, 21, 26, 0.05);
+}
+
+@media (min-width: 1024px) {
+    .header__toggle {
+        display: none;
+    }
+}
+
+/* Mobile sheet */
+.sheet {
+    border-top: 1px solid var(--rule);
+    background-color: var(--paper);
+    padding-block: 1.25rem;
+}
+
+.sheet[hidden] {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .sheet {
+        display: none;
+    }
+}
+
+.sheet__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sheet__item {
+    border-bottom: 1px solid var(--rule);
+}
+
+.sheet__item:last-child {
+    border-bottom: 0;
+}
+
+.sheet__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-block: 1rem;
+    text-decoration: none;
+}
+
+.sheet__label {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.sheet__link[aria-current="page"] .sheet__label {
+    color: var(--electric);
+}
+
+.sheet__blurb {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+}
+
+.sheet__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+     8. HERO
+     -------------------------------------------------------------------------- */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.hero__inner {
+    position: relative;
+    max-width: 56rem;
+    margin-inline: auto;
+    padding-block: 5rem;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .hero__inner {
+        padding-block: 7rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero__inner {
+        padding-block: 9rem;
+    }
+}
+
+.hero__title {
+    margin-top: 1.75rem;
+}
+
+.hero__lede {
+    max-width: 42rem;
+    margin: 2rem auto 0;
+}
+
+.hero__ctas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+@media (min-width: 640px) {
+    .hero__ctas {
+        flex-direction: row;
+        gap: 1rem;
+    }
+}
+
+.hero__proof {
+    max-width: 36rem;
+    margin: 3.5rem auto 0;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+}
+
+.hero__proof-claim {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+}
+
+/* A grid, not flex-wrap: equal columns keep the dividers the same height
+     and stop the stats reflowing into an uneven block on phones. */
+.hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 1.75rem 0 0;
+}
+
+.hero__stats>div {
+    padding-inline: 0.75rem;
+}
+
+.hero__stats>div+div {
+    border-left: 1px solid var(--rule);
+}
+
+@media (min-width: 640px) {
+    .hero__stats>div {
+        padding-inline: 1.25rem;
+    }
+}
+
+.hero__stats dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.hero__stats dd {
+    margin: 0;
+}
+
+.hero__stats .stat__value {
+    font-size: 1.25rem;
+}
+
+.hero__stats .stat__label {
+    font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .hero__stats .stat__value {
+        font-size: 1.75rem;
+    }
+
+    .hero__stats .stat__label {
+        font-size: 0.8125rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+     9. REDUCED MOTION
+     -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

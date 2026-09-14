@@ -1,0 +1,52 @@
+---
+import Button from "./Button.astro";
+
+/**
+ * SECTION — COMMUNITY
+ *
+ * Framed as a major part of the academy rather than a footnote: a course
+ * has an end date, the way you work with AI doesn't.
+ */
+const pillars = [
+  { title: "Learn", body: "Weekly lessons and discussions." },
+  { title: "Build", body: "Monthly AI challenges." },
+  { title: "Share", body: "Show your workflows and experiments." },
+  { title: "Ask", body: "Get help when you're stuck." },
+  {
+    title: "Discover",
+    body: "Find useful tools without chasing every shiny new release.",
+  },
+  { title: "Connect", body: "Meet other AI-first professionals." },
+];
+---
+
+<section class="section section--paper-2 section--rule-t" id="community">
+  <div class="container">
+    <div class="community">
+      <div class="section__head">
+        <p class="eyebrow">Community</p>
+        <h2 class="display display-lg">Don't learn AI alone.</h2>
+        <p class="lede section__lede">
+          AI changes too quickly to learn once and be done. Join a community of people
+          experimenting, building and figuring out how AI can actually improve the way
+          we work.
+        </p>
+
+        <div class="section__cta">
+          <Button href="#" variant="primary" arrow>Join the AI First Community</Button>
+        </div>
+      </div>
+
+      <ul class="pillars">
+        {
+          pillars.map((pillar) => (
+            <li>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

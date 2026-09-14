@@ -1152,6 +1152,70 @@ img {
     color: var(--ink-3);
 }
 
+/* Shared spacing for copy and a call to action under a section headline. */
+.section__lede {
+    margin-top: 1.5rem;
+}
+
+.section__cta {
+    margin-top: 2.25rem;
+}
+
+/* --- Community ----------------------------------------------------------- */
+
+.community {
+    display: grid;
+    gap: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+    .community {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 5rem;
+        align-items: start;
+    }
+}
+
+/* Hairline grid: a 1px gap over a rule-coloured bed draws every divider,
+   so no cell needs its own borders to line up. */
+.pillars {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background-color: var(--rule);
+}
+
+@media (min-width: 640px) {
+    .pillars {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.pillars li {
+    background-color: var(--paper);
+    padding: 1.75rem;
+}
+
+.pillars h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.pillars p {
+    margin: 0.375rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
 /* --------------------------------------------------------------------------
      10. REDUCED MOTION
      -------------------------------------------------------------------------- */

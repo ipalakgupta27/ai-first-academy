@@ -252,6 +252,21 @@ img {
             rgba(216, 242, 75, 0.7));
 }
 
+/* On ink the bands are tuned for paper and all but vanish, so they are
+   re-mixed against the dark ground rather than dropped. */
+.section--ink .mark-blue,
+.footer .mark-blue {
+    background-image: linear-gradient(rgba(58, 88, 255, 0.55),
+            rgba(58, 88, 255, 0.55));
+}
+
+.section--ink .mark-lime,
+.footer .mark-lime {
+    background-image: linear-gradient(rgba(216, 242, 75, 0.85),
+            rgba(216, 242, 75, 0.85));
+    color: var(--ink);
+}
+
 /* --------------------------------------------------------------------------
      4. BUTTONS
      Labels are always outcome-oriented. Never "Learn More" or "Submit".

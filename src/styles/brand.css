@@ -1779,7 +1779,145 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-     13. REDUCED MOTION
+     13. FOOTER
+     Ink ground, like the final CTA it sits under — the page darkens once at
+     the end and stays dark, rather than flickering between grounds.
+     -------------------------------------------------------------------------- */
+
+.footer {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.footer__inner {
+    padding-block: 4rem;
+}
+
+@media (min-width: 640px) {
+    .footer__inner {
+        padding-block: 5rem;
+    }
+}
+
+.footer__top {
+    display: grid;
+    gap: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+    .footer__top {
+        grid-template-columns: 1.15fr 2fr;
+        gap: 5rem;
+    }
+}
+
+.wordmark--paper {
+    color: var(--paper);
+}
+
+.footer__tagline {
+    max-width: 20rem;
+    margin: 1.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+/* Learn · Apply · Build · Lead */
+.footer__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.625rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.875rem;
+    color: rgba(247, 244, 238, 0.5);
+}
+
+.footer__dot {
+    color: rgba(247, 244, 238, 0.25);
+}
+
+.footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+/* Content-sized columns spread across the row, rather than four equal ones:
+   equal columns are narrower than "AI SuperPractitioner" and break it
+   mid-name. */
+@media (min-width: 640px) {
+    .footer__nav {
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        gap: 2rem;
+    }
+}
+
+/* The eyebrow's leading rule is drawn in currentColor, so tinting the text
+   tints the rule with it. */
+.eyebrow--paper {
+    color: rgba(247, 244, 238, 0.45);
+}
+
+.footer__list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer__link {
+    font-size: 0.9375rem;
+    color: rgba(247, 244, 238, 0.7);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+}
+
+.footer__link:hover {
+    color: var(--paper);
+}
+
+.footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(247, 244, 238, 0.12);
+}
+
+@media (min-width: 640px) {
+    .footer__bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.footer__legal {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgba(247, 244, 238, 0.45);
+}
+
+.footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+     14. REDUCED MOTION
      -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

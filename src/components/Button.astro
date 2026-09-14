@@ -1,4 +1,6 @@
 ---
+import { isExternal } from "../data/links";
+
 /**
  * Maps to the .btn family in src/styles/brand.css. Labels are always
  * outcome-oriented — never "Learn More" or "Submit".
@@ -29,9 +31,18 @@ const classes = [
 ]
   .filter(Boolean)
   .join(" ");
+
+// Off-site destinations (community, YouTube, the invite form) open in a new tab
+// so the visitor doesn't lose their place on the page.
+const external = isExternal(href);
 ---
 
-<a class={classes} href={href}>
+<a
+  class={classes}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+>
   <slot />
   {arrow && <span class="btn__arrow" aria-hidden="true">&rarr;</span>}
 </a>

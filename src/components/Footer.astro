@@ -1,5 +1,6 @@
 ---
 import { footerNav, socials } from "../data/nav";
+import { isExternal } from "../data/links";
 import { philosophyLine } from "../data/brand";
 import Wordmark from "./Wordmark.astro";
 
@@ -38,7 +39,12 @@ const year = new Date().getFullYear();
                 <ul class="footer__list">
                   {group.items.map((item) => (
                     <li>
-                      <a class="footer__link" href={item.href}>
+                      <a
+                        class="footer__link"
+                        href={item.href}
+                        target={isExternal(item.href) ? "_blank" : undefined}
+                        rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
+                      >
                         {item.label}
                       </a>
                     </li>
@@ -59,7 +65,12 @@ const year = new Date().getFullYear();
           {
             socials.map((social) => (
               <li>
-                <a class="footer__link" href={social.href}>
+                <a
+                  class="footer__link"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {social.label}
                 </a>
               </li>

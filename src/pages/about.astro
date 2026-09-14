@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import FinalCta from "../components/FinalCta.astro";
 import NodeMotif from "../components/NodeMotif.astro";
 import Portrait from "../components/Portrait.astro";
+import { links } from "../data/links";
 
 /**
  * ABOUT
@@ -74,10 +75,10 @@ const credentials = [
 ];
 
 const contact = [
-  { label: "LinkedIn", value: "Message me directly", href: "#" },
-  { label: "YouTube", value: "Comment on any video", href: "#" },
-  { label: "Instagram", value: "DMs are open", href: "#" },
-  { label: "Community", value: "Ask inside the community", href: "#" },
+  { label: "LinkedIn", value: "Message me directly", href: links.linkedin },
+  { label: "YouTube", value: "Comment on any video", href: links.youtube },
+  { label: "Substack", value: "Read and reply to the newsletter", href: links.substack },
+  { label: "Community", value: "Ask inside the community", href: links.slack },
 ];
 
 const description =
@@ -260,7 +261,12 @@ const description =
             {
               contact.map((item) => (
                 <li>
-                  <a class="contact__link" href={item.href}>
+                  <a
+                    class="contact__link"
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <span class="contact__label">{item.label}</span>
                     <span class="contact__value">{item.value}</span>
                     <span class="contact__arrow" aria-hidden="true">

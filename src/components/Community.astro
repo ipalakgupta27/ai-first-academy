@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import { links } from "../data/links";
 
 /**
  * SECTION — COMMUNITY
@@ -33,7 +34,7 @@ const pillars = [
         </p>
 
         <div class="section__cta">
-          <Button href="#" variant="primary" arrow>Join the AI First Community</Button>
+          <Button href={links.slack} variant="primary" arrow>Join the AI First Community</Button>
         </div>
       </div>
 

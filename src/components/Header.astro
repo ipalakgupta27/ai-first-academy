@@ -1,5 +1,6 @@
 ---
 import { navItems } from "../data/nav";
+import { links } from "../data/links";
 import Button from "./Button.astro";
 import Wordmark from "./Wordmark.astro";
 
@@ -28,7 +29,11 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
       </nav>
 
       <div class="header__actions">
-        <a class="header__text-link" href="#">Join the Community</a>
+        <a
+          class="header__text-link"
+          href={links.slack}
+          target="_blank"
+          rel="noopener noreferrer">Join the Community</a>
         <Button href="#" variant="ink" size="sm" arrow>Start Learning</Button>
       </div>
 
@@ -70,7 +75,7 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
 
       <div class="sheet__actions">
         <Button href="#" variant="primary" arrow>Start Learning Free</Button>
-        <Button href="#" variant="secondary">Join the Community</Button>
+        <Button href={links.slack} variant="secondary">Join the Community</Button>
       </div>
     </div>
   </div>

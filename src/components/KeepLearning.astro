@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import { links, isExternal } from "../data/links";
 
 /**
  * SECTION — NEW EVERY WEEK
@@ -18,7 +19,7 @@ const latest = [
     kind: "YouTube",
     title: "Three prompts I use every single week",
     meta: "12 min watch",
-    href: "#",
+    href: links.youtube,
   },
   {
     kind: "Tool of the week",
@@ -43,14 +44,19 @@ const latest = [
         <h2 class="display display-lg">Keep learning.</h2>
       </div>
 
-      <Button href="#" variant="ghost">Explore Free Resources</Button>
+      <Button href={links.youtube} variant="ghost">Explore Free Resources</Button>
     </div>
 
     <ul class="latest">
       {
         latest.map((item) => (
           <li>
-            <a class="card card--paper card--link" href={item.href}>
+            <a
+              class="card card--paper card--link"
+              href={item.href}
+              target={isExternal(item.href) ? "_blank" : undefined}
+              rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
+            >
               <span class="eyebrow eyebrow--plain">{item.kind}</span>
               <h3 class="latest__title">{item.title}</h3>
               <span class="latest__meta">{item.meta}</span>

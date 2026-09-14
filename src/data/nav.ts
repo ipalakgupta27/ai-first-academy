@@ -1,3 +1,5 @@
+import { links } from "./links";
+
 /**
  * Single source of truth for the primary navigation. The desktop bar uses the
  * label only; the mobile sheet also shows the blurb.
@@ -32,15 +34,16 @@ export const footerNav: { title: string; items: { label: string; href: string }[
   {
     title: "Community",
     items: [
-      { label: "Join Community", href: "#" },
+      { label: "Join Community", href: links.slack },
       { label: "Challenges", href: "#" },
-      { label: "Events", href: "#" },
+      { label: "Free Live Sessions", href: links.liveSessions },
     ],
   },
   {
     title: "Resources",
     items: [
-      { label: "YouTube", href: "#" },
+      { label: "YouTube", href: links.youtube },
+      { label: "Newsletter", href: links.substack },
       { label: "Guides", href: "#" },
       { label: "Templates", href: "#" },
     ],
@@ -55,7 +58,8 @@ export const footerNav: { title: string; items: { label: string; href: string }[
 ];
 
 export const socials: { label: string; href: string }[] = [
-  { label: "LinkedIn", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "Instagram", href: "#" },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "YouTube", href: links.youtube },
+  { label: "Substack", href: links.substack },
+  { label: "Slack", href: links.slack },
 ];

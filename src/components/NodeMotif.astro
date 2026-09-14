@@ -1,0 +1,46 @@
+---
+/**
+ * The recurring node/connection motif, used sparingly.
+ *
+ *   YOU
+ *    ├── THINK
+ *    ├── RESEARCH
+ *    ├── CREATE
+ *    ├── AUTOMATE
+ *    └── BUILD
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const branches = [
+  { label: "THINK", note: "Sharper questions, better decisions" },
+  { label: "RESEARCH", note: "Find and synthesise, fast" },
+  { label: "CREATE", note: "Draft, edit, iterate" },
+  { label: "AUTOMATE", note: "Stop redoing the same work" },
+  { label: "BUILD", note: "Systems that outlive the prompt" },
+];
+---
+
+<div class:list={[className]}>
+  <div class="motif__root">
+    <span class="motif__dot" aria-hidden="true"></span>
+    <span class="motif__root-label">YOU</span>
+  </div>
+
+  <ul class="motif__list">
+    {
+      branches.map((branch) => (
+        <li>
+          <span class="motif__tick" aria-hidden="true" />
+          <span class="motif__row">
+            <span class="motif__label">{branch.label}</span>
+            <span class="motif__note">{branch.note}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -1,0 +1,65 @@
+---
+import NodeMotif from "./NodeMotif.astro";
+
+/**
+ * SECTION — WHAT WE ARE
+ *
+ * A learning community, not a course platform and not a tools directory.
+ * The four pillars are the philosophy the whole site is organised around.
+ */
+const pillars = [
+  { key: "Learn", body: "Understand AI without the jargon." },
+  { key: "Apply", body: "Use AI on real work, not hypothetical examples." },
+  {
+    key: "Build",
+    body: "Turn one-off prompts into reusable workflows and systems.",
+  },
+  {
+    key: "Lead",
+    body: "Help your team and organization adopt AI responsibly and effectively.",
+  },
+];
+---
+
+<section class="section section--rule-t" id="what-we-are">
+  <div class="container">
+    <div class="whatweare">
+      <div class="section__head">
+        <p class="eyebrow">What we are</p>
+        <h2 class="display display-lg">
+          A place to learn AI — <span class="editorial">and actually use it.</span>
+        </h2>
+        <p class="lede section__lede">
+          AI First Academy is a learning community for non-technical professionals. Not
+          a course platform. Not a tools directory.
+        </p>
+
+        <div class="whatweare__motif-card">
+          <NodeMotif />
+          <p class="whatweare__motif-note">
+            AI isn't one tool. It's a system around you.
+          </p>
+        </div>
+      </div>
+
+      <ol class="numbered">
+        {
+          pillars.map((pillar, i) => (
+            <li class="numbered__item">
+              <span class="mono">0{i + 1}</span>
+              <div>
+                <h3 class="numbered__title">{pillar.key}</h3>
+                <p class="numbered__body">{pillar.body}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li>
+          <p class="whatweare__philosophy">
+            Learn <span>&rarr;</span> Apply <span>&rarr;</span> Build <span>&rarr;</span> Lead
+          </p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import Button from "./Button.astro";
+
+/**
+ * SECTION — NEW EVERY WEEK
+ *
+ * Gives the site a reason to be revisited. Note what's absent: an AI news
+ * feed. News is a treadmill; practical resources compound.
+ */
+const latest = [
+  {
+    kind: "Lesson",
+    title: "How to brief an AI the way you'd brief a colleague",
+    meta: "8 min read",
+    href: "#",
+  },
+  {
+    kind: "YouTube",
+    title: "Three prompts I use every single week",
+    meta: "12 min watch",
+    href: "#",
+  },
+  {
+    kind: "Tool of the week",
+    title: "The one research tool that replaced four tabs",
+    meta: "Reviewed this week",
+    href: "#",
+  },
+  {
+    kind: "Workflow of the week",
+    title: "Turn a messy meeting recording into a decision log",
+    meta: "Copy the workflow",
+    href: "#",
+  },
+];
+---
+
+<section class="section section--paper-2 section--rule-t" id="keep-learning">
+  <div class="container">
+    <div class="section__header-row">
+      <div class="section__head">
+        <p class="eyebrow">New every week</p>
+        <h2 class="display display-lg">Keep learning.</h2>
+      </div>
+
+      <Button href="#" variant="ghost">Explore Free Resources</Button>
+    </div>
+
+    <ul class="latest">
+      {
+        latest.map((item) => (
+          <li>
+            <a class="card card--paper card--link" href={item.href}>
+              <span class="eyebrow eyebrow--plain">{item.kind}</span>
+              <h3 class="latest__title">{item.title}</h3>
+              <span class="latest__meta">{item.meta}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

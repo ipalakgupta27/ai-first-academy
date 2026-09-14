@@ -1,0 +1,52 @@
+---
+import Button from "./Button.astro";
+
+/**
+ * SECTION — FINAL CTA
+ *
+ * The closing note of a page. It restates the journey rather than the offer:
+ * the question is always "where are you?", never "which course should I buy?".
+ */
+interface Props {
+  headline?: string;
+  body?: string;
+}
+
+const {
+  headline = "Your AI journey starts here.",
+  body = "Whether you're just getting started or ready to build your AI workforce, there's a place for you at AI First Academy.",
+} = Astro.props;
+
+const philosophy = ["Learn", "Apply", "Build", "Lead"];
+---
+
+<section class="section section--ink finalcta">
+  <div class="section__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="finalcta__inner">
+      <h2 class="display display-xl finalcta__title">{headline}</h2>
+      <p class="finalcta__body">{body}</p>
+
+      <p class="finalcta__path">
+        {
+          philosophy.map((word, i) => (
+            <>
+              {i > 0 && (
+                <span class="finalcta__arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              )}
+              <span>{word.toUpperCase()}</span>
+            </>
+          ))
+        }
+      </p>
+
+      <div class="finalcta__ctas">
+        <Button href="#" variant="inverse">Start Learning Free</Button>
+        <Button href="#" variant="secondary">Join the AI First Community</Button>
+      </div>
+    </div>
+  </div>
+</section>

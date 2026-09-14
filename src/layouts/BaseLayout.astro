@@ -1,5 +1,6 @@
 ---
 import "../styles/brand.css";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   title: string;
@@ -30,5 +31,8 @@ const { title, description } = Astro.props;
   <body>
     <a class="sr-only" href="#main">Skip to content</a>
     <slot />
+    <!-- Lives here rather than in each page: every page gets one, and it
+         always lands outside the page's own <main>. -->
+    <Footer />
   </body>
 </html>

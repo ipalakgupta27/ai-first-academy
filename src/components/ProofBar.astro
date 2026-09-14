@@ -1,0 +1,69 @@
+---
+/**
+ * PROOF BAR
+ *
+ * Sits directly under the hero. One claim, the numbers behind it, and the
+ * places the work has landed. Kept to a thin band so it reads as evidence
+ * in passing rather than a section of its own.
+ *
+ * The logo row is typographic: there are no brand marks in /public, and
+ * wordmarks in the display face sit better on paper than five mismatched
+ * SVGs would. Swap `label` for an `src` here when real marks arrive.
+ *
+ * That row scrolls as a marquee. The list is rendered four times so the
+ * track is always wider than the window it moves through — one copy of
+ * five short wordmarks is narrower than the 64rem band, which would leave
+ * a visible gap on each pass. The animation shifts by exactly one copy
+ * (-25%), so the loop has no seam. Copies after the first are hidden from
+ * assistive tech, and the whole thing falls back to a static centred row
+ * under prefers-reduced-motion.
+ */
+const LOGO_REPEATS = 4;
+
+/* Moved down from the hero, so every number the site claims sits in one band. */
+const stats = [
+  { value: "4,700+", label: "learners" },
+  { value: "2,000+", label: "professionals taught" },
+  { value: "10+", label: "live sessions" },
+];
+
+const logos = ["SAP", "Clio", "Guidewire", "UT Austin", "Johns Hopkins"];
+---
+
+<section class="proof-bar" aria-label="Proof">
+  <div class="container">
+    <!-- "thousands of", not "4,700+": the stats row directly below states
+         that number exactly, and the band shouldn't claim it twice. -->
+    <p class="proof-bar__claim">
+      Join <span class="mark-lime">thousands of professionals</span> learning to build with AI
+    </p>
+
+    <dl class="proof-bar__stats">
+      {
+        stats.map((stat) => (
+          <div>
+            <dt>{stat.label}</dt>
+            <dd>
+              <span class="stat__value">{stat.value}</span>
+              <span class="stat__label">{stat.label}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="proof-bar__marquee">
+      <div class="proof-bar__track">
+        {
+          Array.from({ length: LOGO_REPEATS }, (_, copy) => (
+            <ul class="proof-bar__logos" aria-hidden={copy > 0 ? "true" : undefined}>
+              {logos.map((logo) => (
+                <li>{logo}</li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

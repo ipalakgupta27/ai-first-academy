@@ -776,43 +776,65 @@ img {
     }
 }
 
-.hero__proof {
-    max-width: 36rem;
-    margin: 3.5rem auto 0;
-    padding-top: 2.25rem;
-    border-top: 1px solid var(--rule);
-}
+/* --------------------------------------------------------------------------
+     8b. PROOF BAR
+     A thin band under the hero. Deliberately not a `.section` — it belongs
+     to the hero's breath, so it keeps its own tighter padding.
+     -------------------------------------------------------------------------- */
 
-.hero__proof-claim {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    color: var(--ink-3);
-}
-
-/* A grid, not flex-wrap: equal columns keep the dividers the same height
-     and stop the stats reflowing into an uneven block on phones. */
-.hero__stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 1.75rem 0 0;
-}
-
-.hero__stats>div {
-    padding-inline: 0.75rem;
-}
-
-.hero__stats>div+div {
-    border-left: 1px solid var(--rule);
+/* The deepest surface tint, so the bar reads as its own band between the
+   hero (--paper) and the section below it (--paper-2). No border of its
+   own: the tone step marks the top, and the next section brings the rule
+   that marks the bottom. */
+.proof-bar {
+    background-color: var(--paper-3);
+    padding-block: 2.5rem;
+    text-align: center;
 }
 
 @media (min-width: 640px) {
-    .hero__stats>div {
+    .proof-bar {
+        padding-block: 3rem;
+    }
+}
+
+.proof-bar__claim {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+}
+
+/* A grid, not flex-wrap: equal columns keep the dividers the same height
+   and stop the stats reflowing into an uneven block on phones. */
+.proof-bar__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 36rem;
+    margin: 1.75rem auto 0;
+}
+
+.proof-bar__stats>div {
+    padding-inline: 0.75rem;
+}
+
+/* The bar sits on --paper-3, where the standard rule is nearly invisible. */
+.proof-bar__stats>div+div {
+    border-left: 1px solid rgba(20, 21, 26, 0.14);
+}
+
+@media (min-width: 640px) {
+    .proof-bar__stats>div {
         padding-inline: 1.25rem;
     }
 }
 
-.hero__stats dt {
+/* The visible label is the <dd>, so the <dt> would be read twice. */
+.proof-bar__stats dt {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -820,25 +842,121 @@ img {
     clip: rect(0, 0, 0, 0);
 }
 
-.hero__stats dd {
+.proof-bar__stats dd {
     margin: 0;
 }
 
-.hero__stats .stat__value {
+.proof-bar__stats .stat__value {
     font-size: 1.25rem;
 }
 
-.hero__stats .stat__label {
+.proof-bar__stats .stat__label {
     font-size: 0.75rem;
 }
 
 @media (min-width: 640px) {
-    .hero__stats .stat__value {
+    .proof-bar__stats .stat__value {
         font-size: 1.75rem;
     }
 
-    .hero__stats .stat__label {
+    .proof-bar__stats .stat__label {
         font-size: 0.8125rem;
+    }
+}
+
+/* The window the track moves through. The mask dissolves the wordmarks at
+   both edges instead of chopping them on the container line. */
+.proof-bar__marquee {
+    max-width: 64rem;
+    margin: 2rem auto 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg,
+            transparent,
+            #000 3rem,
+            #000 calc(100% - 3rem),
+            transparent);
+    mask-image: linear-gradient(90deg,
+            transparent,
+            #000 3rem,
+            #000 calc(100% - 3rem),
+            transparent);
+}
+
+.proof-bar__track {
+    display: flex;
+    width: max-content;
+    animation: proof-marquee 24s linear infinite;
+}
+
+/* Let a reader stop the row to actually read a name. */
+.proof-bar__marquee:hover .proof-bar__track,
+.proof-bar__marquee:focus-within .proof-bar__track {
+    animation-play-state: paused;
+}
+
+/* Shift by exactly one of the four copies, so the frame the loop restarts
+   on is identical to the one it ended on. */
+@keyframes proof-marquee {
+    to {
+        transform: translateX(-25%);
+    }
+}
+
+.proof-bar__logos {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex: none;
+    margin: 0;
+    /* Half the gap on each side, so the seam between two copies is spaced
+       exactly like the gaps inside one. */
+    padding: 0 1rem;
+    list-style: none;
+}
+
+.proof-bar__logos li {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink-2);
+    opacity: 0.65;
+}
+
+@media (min-width: 640px) {
+    .proof-bar__logos {
+        gap: 2.75rem;
+        padding: 0 1.375rem;
+    }
+
+    .proof-bar__logos li {
+        font-size: 1.0625rem;
+    }
+}
+
+/* Static centred row when motion is unwelcome. `animation: none` sets the
+   animation-name, which the blanket reduced-motion rule at the end of this
+   file does not touch — it only forces the duration to near-zero, which on
+   an infinite loop would strobe rather than stop. */
+@media (prefers-reduced-motion: reduce) {
+    .proof-bar__track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .proof-bar__logos {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 2rem;
+    }
+
+    .proof-bar__logos[aria-hidden="true"] {
+        display: none;
     }
 }
 
@@ -1710,7 +1828,413 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-     12. FINAL CTA
+     12. COMMUNITY PAGE
+     The membership, not the chat room. Everything here is page-scoped; the
+     homepage community *section* still uses .community / .pillars above.
+     -------------------------------------------------------------------------- */
+
+/* A hero that carries a card beside the copy rather than under it. */
+.page-hero--split .page-hero__inner {
+    max-width: none;
+    display: grid;
+    gap: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+    .page-hero--split .page-hero__inner {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4.5rem;
+        align-items: center;
+    }
+}
+
+.page-hero__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+}
+
+@media (min-width: 640px) {
+    .page-hero__ctas {
+        flex-direction: row;
+        gap: 1rem;
+    }
+}
+
+/* "Why a community" — the argument for the product in one card. */
+.whycard__claim {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.whycard__body {
+    margin: 1rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+
+/* Same hairline-bed trick as .pillars: a 1px gap draws every divider. */
+.wordgrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background-color: var(--rule);
+}
+
+.wordgrid li {
+    background-color: var(--paper);
+    padding: 0.875rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Inside the membership — nine cards, three up. */
+.membership {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) {
+    .membership {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .membership {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Two cards are link targets from elsewhere, so clear the sticky header. */
+.membership__item {
+    scroll-margin-top: 7rem;
+}
+
+.membership__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.membership__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.membership__cadence {
+    flex: none;
+    border-radius: var(--radius-pill);
+    background-color: rgba(232, 227, 215, 0.7);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+}
+
+.membership__body {
+    margin: 0.75rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+/* The rhythm — a ruled cadence list. */
+.rhythm {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rhythm__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 640px) {
+    .rhythm__item {
+        grid-template-columns: 8rem 1fr;
+        gap: 0 1.5rem;
+        align-items: baseline;
+    }
+}
+
+.rhythm__when {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--electric);
+}
+
+.rhythm__what {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+/* Monthly challenge — numbered steps on the ink ground. */
+.challenge__title {
+    margin-top: 1.25rem;
+}
+
+.challenge__body {
+    max-width: 32rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: rgba(247, 244, 238, 0.7);
+}
+
+.steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps__item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0 1.25rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgba(247, 244, 238, 0.12);
+}
+
+.steps__num {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--lime);
+}
+
+.steps__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+}
+
+.steps__body {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(247, 244, 238, 0.6);
+}
+
+/* Hall of fame — the showcase that closes each monthly challenge. */
+.halloffame {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) {
+    .halloffame {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .halloffame {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.honoree {
+    display: flex;
+    flex-direction: column;
+}
+
+.honoree__top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+/* The lime is the academy's "you made something" colour — it marks the
+   challenge on ink, and it marks the winners here. */
+.honoree__month {
+    border-radius: var(--radius-pill);
+    background-color: rgba(216, 242, 75, 0.55);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.honoree__challenge {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+}
+
+.honoree__build {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.honoree__body {
+    /* The bottom margin is the minimum gap; the auto margin below eats any
+       slack, so it can't collapse when a card runs long. */
+    margin: 0.625rem 0 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+/* Pushed to the bottom so the attribution lines up across cards of
+   different heights. */
+.honoree__member {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: auto 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+}
+
+.honoree__name {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.honoree__role {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+}
+
+.halloffame__note {
+    margin: 2.5rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+}
+
+.halloffame__note+.section__cta {
+    margin-top: 1.25rem;
+}
+
+/* Testimonials — the serif carries the quotes, which keeps them from
+   reading as more body copy in a page that already has a lot of it. */
+.testimonials {
+    display: grid;
+    gap: 1.25rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) {
+    .testimonials {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .testimonials {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.testimonial {
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial__quote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3125rem;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+
+.testimonial__attr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: auto 0 0;
+    padding-top: 1.5rem;
+}
+
+.testimonial__name {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.testimonial__role {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+}
+
+/* Who's here */
+.section__head--center {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.tagcloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+     13. FINAL CTA
      The closing note on every page: the journey, then the two ways in.
      -------------------------------------------------------------------------- */
 
@@ -1783,7 +2307,7 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-     13. FOOTER
+     14. FOOTER
      Ink ground, like the final CTA it sits under — the page darkens once at
      the end and stays dark, rather than flickering between grounds.
      -------------------------------------------------------------------------- */
@@ -1915,7 +2439,7 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-     14. REDUCED MOTION
+     15. REDUCED MOTION
      -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

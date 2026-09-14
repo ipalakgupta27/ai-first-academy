@@ -1,11 +1,13 @@
 ---
 import Button from "./Button.astro";
 
-const stats = [
-  { value: "4,700+", label: "learners" },
-  { value: "2,000+", label: "professionals taught" },
-  { value: "10+", label: "live sessions" },
-];
+/**
+ * SECTION — HERO
+ *
+ * Claim and two ways in, nothing else. The numbers and credentials that
+ * used to sit under this now live in the ProofBar directly below, so the
+ * proof is stated once, in one place.
+ */
 ---
 
 <section class="hero">
@@ -30,25 +32,6 @@ const stats = [
         <Button href="#community" variant="secondary" arrow>Explore the Academy</Button>
       </div>
 
-      <div class="hero__proof">
-        <p class="hero__proof-claim">
-          Join thousands of professionals learning to work differently with AI.
-        </p>
-
-        <dl class="hero__stats">
-          {
-            stats.map((stat) => (
-              <div>
-                <dt>{stat.label}</dt>
-                <dd>
-                  <span class="stat__value">{stat.value}</span>
-                  <span class="stat__label">{stat.label}</span>
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
     </div>
   </div>
 </section>

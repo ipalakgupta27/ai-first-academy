@@ -33,8 +33,6 @@ export const footerNav: { title: string; items: { label: string; href: string }[
     title: "Community",
     items: [
       { label: "Join Community", href: links.slack },
-      { label: "Challenges", href: "/community#challenges" },
-      { label: "Hall of Fame", href: "/community#hall-of-fame" },
       { label: "Free Live Sessions", href: links.liveSessions },
     ],
   },

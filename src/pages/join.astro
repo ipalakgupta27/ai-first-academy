@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Button from "../components/Button.astro";
+import { links } from "../data/links";
 ---
 
 <BaseLayout
@@ -19,9 +20,7 @@ import Button from "../components/Button.astro";
           <h1 class="display display-lg join-title">
             Free resources, practical AI sessions, and a community to help you actually <span class="editorial">use AI in your work.</span>
           </h1>
-          <p class="lede join-lede">
-            Tell us a little about where you are with AI and what you’re hoping to achieve. We’ll help you find the resources, sessions and community that make the most sense for you.
-          </p>
+
         </div>
 
         <div class="join-card card" id="join-card">
@@ -119,8 +118,8 @@ import Button from "../components/Button.astro";
 
             <!-- Step 3 -->
             <div class="form-step" id="step-3">
-              <fieldset class="form-group">
-                <legend class="form-label" style="margin-bottom: 1rem;">Where would you like to start?</legend>
+              <fieldset class="form-group" data-required-group="interests">
+                <legend class="form-label" style="margin-bottom: 1rem;">Where would you like to start? *</legend>
                 <div class="options-grid">
                   {[
                     { title: 'Practical AI resources', desc: 'Guides, templates, prompts and tools you can use right away.' },
@@ -144,6 +143,7 @@ import Button from "../components/Button.astro";
                     </label>
                   ))}
                 </div>
+                <span class="form-error">Pick at least one to continue.</span>
               </fieldset>
 
               <div class="form-group" style="margin-top: 3rem;">
@@ -191,34 +191,24 @@ import Button from "../components/Button.astro";
 
           <div class="form-success" id="form-success" style="display: none;">
             <div class="success-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </div>
-            <h2 class="display display-md">You're in.</h2>
-            <p class="lede" style="margin-top: 0.5rem; margin-bottom: 1.5rem">Your AI journey starts here.</p>
-            <p class="body" style="margin-bottom: 2.5rem; color: var(--ink-2)">We'll send you the resources, sessions and ideas that match what you're looking for.</p>
-            <p class="body" style="margin-bottom: 1rem; color: var(--ink-2); font-weight: 500;">Then:</p>
-            <Button href="/" variant="primary">Join the community &rarr;</Button>
+            <h2 class="display display-md success-title">You're in.</h2>
+            <p class="success-sub">Your AI journey starts here.</p>
+            <p class="success-body">We'll send you the resources, sessions and ideas that match what you're looking for.</p>
+            <div class="success-divider"><span>Then</span></div>
+            <div class="success-actions">
+              <Button href={links.slack} variant="primary">Join the community &rarr;</Button>
+              <Button href={links.maven} variant="secondary">Explore flagship program &rarr;</Button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 </BaseLayout>
-
-<style is:global>
-  /* 
-   * Ensure body matches header dynamically.
-   * Reverting to var(--paper) to keep the premium cream aesthetic.
-   */
-  body, 
-  .header, 
-  .header[data-scrolled="true"] {
-    background-color: var(--paper) !important;
-  }
-</style>
 
 <style>
   .join-section {
@@ -247,12 +237,16 @@ import Button from "../components/Button.astro";
 
   /* Form Container */
   .join-card {
-    /* Removing the white card background entirely gives a much more native, premium feel 
-       where the white option cards pop out beautifully against the page background. */
     background: transparent;
     box-shadow: none;
     border: none;
     padding: 0;
+  }
+
+  @media (max-width: 639px) {
+    .join-card {
+      padding: 0;
+    }
   }
 
   .join-progress {
@@ -457,9 +451,7 @@ import Button from "../components/Button.astro";
   .option-card input:checked + .option-card__inner {
     border-color: var(--lime);
     background-color: var(--ink);
-    color: var(--paper);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgba(20, 21, 26, 0.12);
+    box-shadow: 0 0 0 1px var(--lime);
   }
   
   .option-card__radio-ui {
@@ -516,7 +508,7 @@ import Button from "../components/Button.astro";
   .option-card__checkbox-ui .check-icon {
     width: 12px;
     height: 12px;
-    color: var(--ink);
+    color: #fff;
     opacity: 0;
     transform: scale(0.5);
     transition: all 0.2s var(--ease);
@@ -525,14 +517,15 @@ import Button from "../components/Button.astro";
   .option-card input:checked + .option-card__inner .option-card__checkbox-ui .check-icon {
     opacity: 1;
     transform: scale(1);
+    color: var(--ink);
   }
-  
+
   .option-card input:checked + .option-card__inner .option-card__title {
     color: var(--lime);
   }
-  
+
   .option-card input:checked + .option-card__inner .option-card__desc {
-    color: var(--paper-3);
+    color: var(--paper-2);
   }
 
   .option-card input:focus-visible + .option-card__inner {
@@ -590,24 +583,79 @@ import Button from "../components/Button.astro";
     font-weight: 400;
   }
 
+  .success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
   /* Success */
   .form-success {
     text-align: center;
-    padding: 3rem 1rem;
-    animation: fadeIn 0.5s var(--ease) forwards;
-    max-width: 44rem;
-    margin-inline: auto;
+    padding: 3.5rem 2rem 3rem;
+    animation: successIn 0.6s var(--ease) forwards;
+    max-width: 36rem;
+    margin: 1rem auto 0;
+  }
+
+  @keyframes successIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
   }
 
   .success-icon {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: var(--ink);
+    background-color: var(--electric);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto 1.75rem;
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--electric) 12%, transparent);
+    animation: iconPop 0.5s 0.15s var(--ease) both;
+  }
+
+  @keyframes iconPop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-title { margin: 0; }
+
+  .success-sub {
+    margin: 0.5rem 0 0;
+    font-size: 1.125rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .success-body {
+    margin: 1rem auto 0;
+    max-width: 26rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .success-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2rem auto 1.5rem;
+    max-width: 16rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .success-divider::before,
+  .success-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line, #e5e5e5);
   }
 
   @media (max-width: 640px) {
@@ -788,6 +836,16 @@ import Button from "../components/Button.astro";
         }
       });
 
+      stepEl.querySelectorAll<HTMLElement>('[data-required-group]').forEach(group => {
+        const name = group.dataset.requiredGroup;
+        if (!group.querySelector(`input[name="${name}"]:checked`)) {
+          isValid = false;
+          group.classList.add('has-error');
+        } else {
+          group.classList.remove('has-error');
+        }
+      });
+
       return isValid;
     }
 
@@ -858,6 +916,8 @@ import Button from "../components/Button.astro";
         form.style.display = 'none';
         if (progressContainer) progressContainer.style.display = 'none';
         if (successState) successState.style.display = 'block';
+        const joinHeader = document.querySelector('.join-header') as HTMLElement | null;
+        if (joinHeader) joinHeader.style.display = 'none';
         
         const card = document.getElementById('join-card');
         if (card) {

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+import { links } from "../data/links";
 
 ---
 
@@ -16,24 +17,46 @@ import Header from "../components/Header.astro";
       
       <div class="editorial">
         <p><em>Last updated: October 2026</em></p>
-        
+
         <h2>1. Introduction</h2>
-        <p>Welcome to AI First Academy. We respect your privacy and are committed to protecting your personal data.</p>
-        
+        <p>AI First Academy ("we", "us") runs this website and the AI First Academy programs, community and newsletter. This policy explains what personal data we collect, how we use it, and the choices you have. By using the site you agree to this policy.</p>
+
         <h2>2. Data We Collect</h2>
-        <p>[Placeholder: Describe the types of data you collect from users, such as email addresses, payment info, etc.]</p>
-        
+        <ul>
+          <li><strong>Information you give us.</strong> Your email address when you subscribe to the newsletter, and any details you submit through our live-session sign-up form or send us directly.</li>
+          <li><strong>Browser storage.</strong> The newsletter pop-up uses your browser's storage to remember that you dismissed it (for the current session) or subscribed (until you clear your browser data). This stays on your device.</li>
+          <li><strong>Technical data.</strong> Our hosting provider may log standard request data such as IP address, browser type and pages requested, for security and reliability.</li>
+        </ul>
+        <p>We do not collect payment details on this site. Enrolment and payment for cohorts are handled by Maven, under Maven's own terms and privacy policy.</p>
+
         <h2>3. How We Use Your Data</h2>
-        <p>[Placeholder: Explain how you use the collected data, e.g., to provide services, send newsletters, etc.]</p>
-        
+        <ul>
+          <li>To send the newsletter and updates about programs, sessions and community events.</li>
+          <li>To run free live sessions and respond to your questions.</li>
+          <li>To keep the site secure, understand how it is used, and improve it.</li>
+        </ul>
+        <p>We do not sell your personal data.</p>
+
         <h2>4. Data Sharing</h2>
-        <p>[Placeholder: Detail if and how you share data with third parties.]</p>
-        
-        <h2>5. Your Rights</h2>
-        <p>[Placeholder: Outline the rights users have regarding their data, like the right to access, update, or delete it.]</p>
-        
-        <h2>6. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy, please contact us.</p>
+        <p>We share data only with service providers that help us operate, such as website hosting, form and email tools, and the community platform, and only as needed for them to do so. We may also disclose data where required by law. Links on this site to third-party services (Maven, Slack, YouTube, LinkedIn, Substack, Google Forms) are governed by those services' own privacy policies.</p>
+
+        <h2>5. Cookies and Local Storage</h2>
+        <p>We use browser storage only for the functions described above. You can clear it at any time in your browser settings, after which the newsletter pop-up may appear again.</p>
+
+        <h2>6. Retention and Security</h2>
+        <p>We keep personal data only as long as needed for the purposes above, or as required by law. We use reasonable technical and organisational measures to protect it, but no method of transmission or storage is completely secure.</p>
+
+        <h2>7. Your Rights</h2>
+        <p>Depending on where you live, you may have the right to access, correct or delete your personal data, to object to or restrict its use, and to withdraw consent at any time. You can unsubscribe from the newsletter using the link in any email. To exercise any other right, contact us using the details below.</p>
+
+        <h2>8. Children</h2>
+        <p>This site is not directed at children under 16, and we do not knowingly collect their data.</p>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this policy from time to time. The "Last updated" date above shows when it last changed.</p>
+
+        <h2>10. Contact Us</h2>
+        <p>Questions about this policy or your data? Reach us via <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
       </div>
     </div>
   </main>
@@ -45,6 +68,18 @@ import Header from "../components/Header.astro";
     margin-bottom: 1rem;
     font-size: 1.5rem;
     font-weight: 600;
+  }
+  .editorial ul {
+    margin: 0 0 1.5rem 1.25rem;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--color-ink-lighter);
+  }
+  .editorial li {
+    margin-bottom: 0.5rem;
+  }
+  .editorial a {
+    text-decoration: underline;
   }
   .editorial p {
     margin-bottom: 1.5rem;

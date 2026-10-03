@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+import { links } from "../data/links";
 
 ---
 
@@ -16,27 +17,47 @@ import Header from "../components/Header.astro";
       
       <div class="editorial">
         <p><em>Last updated: October 2026</em></p>
-        
+
         <h2>1. Introduction</h2>
-        <p>These terms and conditions outline the rules and regulations for the use of AI First Academy's Website and Services.</p>
-        
-        <h2>2. Intellectual Property Rights</h2>
-        <p>[Placeholder: State that you own the intellectual property rights for all material on the site.]</p>
-        
-        <h2>3. Restrictions</h2>
-        <p>[Placeholder: List restrictions on what users can do with your content and services.]</p>
-        
-        <h2>4. User Content</h2>
-        <p>[Placeholder: Define rules around any content users might submit or post.]</p>
-        
-        <h2>5. Limitation of Liability</h2>
-        <p>[Placeholder: Include standard limitation of liability clauses.]</p>
-        
-        <h2>6. Governing Law</h2>
-        <p>[Placeholder: Specify the jurisdiction that governs these terms.]</p>
-        
-        <h2>7. Contact Us</h2>
-        <p>If you have any questions about these Terms & Conditions, please contact us.</p>
+        <p>These terms govern your use of the AI First Academy website and related services, including our newsletter, community and free live sessions. By using the site you agree to them. If you do not agree, please do not use the site.</p>
+
+        <h2>2. Our Services</h2>
+        <p>AI First Academy provides education about building AI-powered workflows. Paid programs, including the AI SuperPractitioner cohort, are sold and delivered through Maven. Enrolment, payment, refunds and cohort rules are governed by Maven's terms and any terms shown at checkout, which take precedence for those purchases.</p>
+
+        <h2>3. Intellectual Property Rights</h2>
+        <p>Unless stated otherwise, we own or license all content on this site, including text, graphics, logos, course materials and designs. You may view and share links to it for personal, non-commercial use, but may not copy, republish, sell or create derivative works from it without our written permission.</p>
+
+        <h2>4. Acceptable Use</h2>
+        <p>You agree not to:</p>
+        <ul>
+          <li>use the site in any unlawful way or to harm others;</li>
+          <li>attempt to disrupt, scrape at scale, or gain unauthorised access to the site or its systems;</li>
+          <li>reproduce or redistribute paid program materials outside the purposes they were provided for.</li>
+        </ul>
+
+        <h2>5. User Content and Community</h2>
+        <p>If you post or submit content (for example in our community or via forms), you remain its owner but grant us a non-exclusive licence to use it to operate and promote the academy. You are responsible for what you submit and must not post unlawful, abusive or infringing material. We may remove content or access at our discretion.</p>
+
+        <h2>6. Educational Content Disclaimer</h2>
+        <p>Our content is for general education and information. It is not professional, legal, financial or business advice, and we do not guarantee any particular result from applying it. AI tools change quickly, so information may become out of date.</p>
+
+        <h2>7. Third-Party Links and Services</h2>
+        <p>The site links to third-party services such as Maven, Slack, YouTube, LinkedIn and Substack. We do not control them and are not responsible for their content or practices.</p>
+
+        <h2>8. Limitation of Liability</h2>
+        <p>The site and its content are provided "as is" without warranties of any kind. To the fullest extent permitted by law, AI First Academy is not liable for any indirect, incidental or consequential loss arising from your use of the site. Nothing in these terms excludes liability that cannot be excluded by law.</p>
+
+        <h2>9. Privacy</h2>
+        <p>How we handle personal data is described in our <a href="/privacy">Privacy Policy</a>.</p>
+
+        <h2>10. Changes to These Terms</h2>
+        <p>We may update these terms from time to time. Continued use of the site after changes means you accept the updated terms.</p>
+
+        <h2>11. Governing Law</h2>
+        <p>These terms are governed by the laws of the jurisdiction in which AI First Academy is established, and disputes will be subject to the courts of that jurisdiction.</p>
+
+        <h2>12. Contact Us</h2>
+        <p>Questions about these terms? Reach us via <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
       </div>
     </div>
   </main>
@@ -48,6 +69,18 @@ import Header from "../components/Header.astro";
     margin-bottom: 1rem;
     font-size: 1.5rem;
     font-weight: 600;
+  }
+  .editorial ul {
+    margin: 0 0 1.5rem 1.25rem;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--color-ink-lighter);
+  }
+  .editorial li {
+    margin-bottom: 0.5rem;
+  }
+  .editorial a {
+    text-decoration: underline;
   }
   .editorial p {
     margin-bottom: 1.5rem;

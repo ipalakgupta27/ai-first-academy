@@ -126,7 +126,6 @@ import Button from "../components/Button.astro";
                     { title: 'Practical AI resources', desc: 'Guides, templates, prompts and tools you can use right away.' },
                     { title: 'Live AI sessions', desc: 'Learn with others, ask questions and see AI in action.' },
                     { title: 'AI newsletter', desc: 'Useful ideas and practical lessons — without the AI noise.' },
-                    { title: 'AI community', desc: 'Meet people who are figuring out how to work with AI too.' },
                     { title: '1:1 AI strategy session', desc: 'Talk through where AI could make a difference in your work.' }
                   ].map(item => (
                     <label class="option-card checkbox-card">
@@ -153,15 +152,15 @@ import Button from "../components/Button.astro";
               </div>
 
               <fieldset class="form-group" style="margin-top: 3rem;">
-                <legend class="form-label" style="margin-bottom: 1rem;">How did you find us? <span class="form-optional">(optional)</span></legend>
+                <legend class="form-label" style="margin-bottom: 1rem;">How did you find AI First Academy? <span class="form-optional">(optional)</span></legend>
                 <div class="options-grid options-grid--compact">
                   {[
                     'LinkedIn',
                     'YouTube',
-                    'Substack',
-                    'Maven',
-                    'Friend',
+                    'Newsletter',
+                    'Friend or colleague',
                     'Search',
+                    'Community',
                     'Other'
                   ].map(item => (
                     <label class="option-card radio-card">
@@ -197,10 +196,11 @@ import Button from "../components/Button.astro";
                 <polyline points="22 4 12 14.01 9 11.01"></polyline>
               </svg>
             </div>
-            <h2 class="display display-md">You’re in.</h2>
+            <h2 class="display display-md">You're in.</h2>
             <p class="lede" style="margin-top: 0.5rem; margin-bottom: 1.5rem">Your AI journey starts here.</p>
-            <p class="body" style="margin-bottom: 2.5rem; color: var(--ink-2)">We’ll be in touch with resources and sessions that match what you’re looking for.</p>
-            <Button href="/" variant="primary">Explore AI First Academy &rarr;</Button>
+            <p class="body" style="margin-bottom: 2.5rem; color: var(--ink-2)">We'll send you the resources, sessions and ideas that match what you're looking for.</p>
+            <p class="body" style="margin-bottom: 1rem; color: var(--ink-2); font-weight: 500;">Then:</p>
+            <Button href="/" variant="primary">Join the community &rarr;</Button>
           </div>
         </div>
       </div>

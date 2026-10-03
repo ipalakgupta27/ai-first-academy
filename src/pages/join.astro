@@ -1,0 +1,886 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout
+  title="Start your AI journey · AI First Academy"
+  description="Tell us a little about where you are with AI and what you’re hoping to achieve."
+>
+  <Header />
+
+  <main id="main">
+    <section class="section join-section">
+      <div class="container join-container">
+        <!-- Form Header -->
+        <div class="join-header">
+          <p class="eyebrow eyebrow--center" style="color: var(--ink-2); font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">START HERE</p>
+          <h1 class="display display-lg join-title">
+            Free resources, practical AI sessions, and a community to help you actually <span class="editorial">use AI in your work.</span>
+          </h1>
+          <p class="lede join-lede">
+            Tell us a little about where you are with AI and what you’re hoping to achieve. We’ll help you find the resources, sessions and community that make the most sense for you.
+          </p>
+        </div>
+
+        <div class="join-card card" id="join-card">
+          <!-- Progress -->
+          <div class="join-progress" id="join-progress">
+            <div class="progress-item active" data-step="1">
+              <span class="progress-step-circle">01</span>
+              <span class="progress-step-text">About you</span>
+            </div>
+            <div class="progress-divider"></div>
+            <div class="progress-item" data-step="2">
+              <span class="progress-step-circle">02</span>
+              <span class="progress-step-text">Your AI journey</span>
+            </div>
+            <div class="progress-divider"></div>
+            <div class="progress-item" data-step="3">
+              <span class="progress-step-circle">03</span>
+              <span class="progress-step-text">What you're looking for</span>
+            </div>
+          </div>
+
+          <form id="join-form" class="join-form" novalidate>
+            <!-- Step 1 -->
+            <div class="form-step active" id="step-1">
+              <div class="form-group">
+                <label for="name" class="form-label">Full name *</label>
+                <input type="text" id="name" name="name" required class="form-input" placeholder="Your full name" />
+                <span class="form-error">This one’s required.</span>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email address *</label>
+                <input type="email" id="email" name="email" required pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]+" class="form-input" placeholder="you@example.com" />
+                <span class="form-error">Please enter a valid email.</span>
+              </div>
+              <div class="form-group">
+                <label for="linkedin" class="form-label">LinkedIn profile <span class="form-optional">(optional)</span></label>
+                <input type="url" id="linkedin" name="linkedin" class="form-input" placeholder="https://linkedin.com/in/..." />
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="form-step" id="step-2">
+              <fieldset class="form-group">
+                <legend class="form-label" style="margin-bottom: 1rem;">Where are you with AI?</legend>
+                <div class="options-grid">
+                  <label class="option-card radio-card">
+                    <input type="radio" name="experience" value="getting-started" required />
+                    <span class="option-card__inner">
+                      <span class="option-card__radio-ui"></span>
+                      <span class="option-card__text">
+                        <span class="option-card__title">Just getting started</span>
+                        <span class="option-card__desc">I’ve tried ChatGPT or other AI tools, but I’m still figuring things out.</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="option-card radio-card">
+                    <input type="radio" name="experience" value="comfortable" />
+                    <span class="option-card__inner">
+                      <span class="option-card__radio-ui"></span>
+                      <span class="option-card__text">
+                        <span class="option-card__title">Comfortable</span>
+                        <span class="option-card__desc">I use AI occasionally, but I know I could be getting more out of it.</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="option-card radio-card">
+                    <input type="radio" name="experience" value="regular" />
+                    <span class="option-card__inner">
+                      <span class="option-card__radio-ui"></span>
+                      <span class="option-card__text">
+                        <span class="option-card__title">Regular user</span>
+                        <span class="option-card__desc">AI is already part of how I work.</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="option-card radio-card">
+                    <input type="radio" name="experience" value="advanced" />
+                    <span class="option-card__inner">
+                      <span class="option-card__radio-ui"></span>
+                      <span class="option-card__text">
+                        <span class="option-card__title">Advanced</span>
+                        <span class="option-card__desc">I’m experimenting with workflows, automation, agents and more.</span>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <span class="form-error">This one’s required.</span>
+              </fieldset>
+
+              <div class="form-group" style="margin-top: 3rem;">
+                <label for="goals" class="form-label">What are you hoping AI can help you with? <span class="form-optional">(optional)</span></label>
+                <textarea id="goals" name="goals" class="form-input form-textarea" placeholder="Save time, automate tasks, build something..."></textarea>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="form-step" id="step-3">
+              <fieldset class="form-group">
+                <legend class="form-label" style="margin-bottom: 1rem;">What would you like to explore first?</legend>
+                <div class="options-grid">
+                  {[
+                    { title: 'Practical AI resources', desc: 'Guides, templates, prompts & tools' },
+                    { title: 'Live AI sessions', desc: 'Learn and ask questions in real time' },
+                    { title: 'AI newsletter', desc: 'Useful ideas without the AI noise' }
+                  ].map(item => (
+                    <label class="option-card checkbox-card">
+                      <input type="checkbox" name="interests" value={item.title} />
+                      <span class="option-card__inner">
+                        <span class="option-card__checkbox-ui">
+                          <svg viewBox="0 0 14 14" fill="none" class="check-icon">
+                            <path d="M3 7.5L5.5 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                        <span class="option-card__text">
+                          <span class="option-card__title">{item.title}</span>
+                          <span class="option-card__desc">{item.desc}</span>
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset class="form-group" style="margin-top: 3rem;">
+                <legend class="form-label">Want help figuring out where AI fits into your work?</legend>
+                <p class="form-optional" style="margin-bottom: 1rem; line-height: 1.5;">You can optionally request a free 1:1 AI strategy session.</p>
+                <label class="option-card checkbox-card">
+                  <input type="checkbox" name="strategy_session" value="yes" />
+                  <span class="option-card__inner">
+                    <span class="option-card__checkbox-ui">
+                      <svg viewBox="0 0 14 14" fill="none" class="check-icon">
+                        <path d="M3 7.5L5.5 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="option-card__text">
+                      <span class="option-card__title" style="margin-bottom: 0;">Yes, I'd like to hear more about the strategy session</span>
+                    </span>
+                  </span>
+                </label>
+              </fieldset>
+
+              <div class="form-group" style="margin-top: 3rem;">
+                <label for="wish" class="form-label">What’s one thing you wish AI could help you do better?</label>
+                <textarea id="wish" name="wish" class="form-input form-textarea" placeholder="No need to overthink it…"></textarea>
+              </div>
+
+              <fieldset class="form-group" style="margin-top: 3rem;">
+                <legend class="form-label" style="margin-bottom: 1rem;">How did you find us? <span class="form-optional">(optional)</span></legend>
+                <div class="options-grid options-grid--compact">
+                  {[
+                    'LinkedIn',
+                    'YouTube',
+                    'Substack',
+                    'Maven',
+                    'Friend / colleague',
+                    'Search',
+                    'Other'
+                  ].map(item => (
+                    <label class="option-card radio-card">
+                      <input type="radio" name="source" value={item} />
+                      <span class="option-card__inner">
+                        <span class="option-card__radio-ui"></span>
+                        <span class="option-card__text">
+                          <span class="option-card__title">{item}</span>
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn--secondary" id="btn-back" style="display: none;">Back</button>
+              <div class="form-actions__right">
+                <button type="button" class="btn btn--primary" id="btn-next">
+                  Continue
+                  <span class="btn__shortcut">Enter ↵</span>
+                </button>
+                <button type="submit" class="btn btn--primary" id="btn-submit" style="display: none;">Get Started &rarr;</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-success" id="form-success" style="display: none;">
+            <div class="success-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h2 class="display display-md">You’re in.</h2>
+            <p class="lede" style="margin-top: 0.5rem; margin-bottom: 1.5rem">Your AI journey starts here.</p>
+            <p class="body" style="margin-bottom: 2.5rem; color: var(--ink-2)">We’ll be in touch with resources and sessions that match what you’re looking for.</p>
+            <Button href="/" variant="primary">Explore AI First Academy &rarr;</Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  /* 
+   * Ensure body matches header dynamically.
+   * Reverting to var(--paper) to keep the premium cream aesthetic.
+   */
+  body, 
+  .header, 
+  .header[data-scrolled="true"] {
+    background-color: var(--paper) !important;
+  }
+</style>
+
+<style>
+  .join-section {
+    padding-top: 4rem;
+    padding-bottom: 8rem;
+  }
+
+  .join-container {
+    max-width: 60rem;
+  }
+
+  .join-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .join-title {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .join-lede {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  /* Form Container */
+  .join-card {
+    /* Removing the white card background entirely gives a much more native, premium feel 
+       where the white option cards pop out beautifully against the page background. */
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .join-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .progress-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s var(--ease);
+  }
+
+  .progress-step-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--paper-3);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.3s var(--ease);
+  }
+
+  .progress-step-text {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--ink-3);
+    font-weight: 500;
+    transition: color 0.3s var(--ease);
+  }
+
+  .progress-item.active .progress-step-circle {
+    background-color: #065F46;
+    color: #fff;
+  }
+
+  .progress-item.active .progress-step-text {
+    color: #065F46;
+    font-weight: 600;
+  }
+
+  .progress-divider {
+    height: 1px;
+    width: 2.5rem;
+    background-color: var(--rule);
+  }
+
+  /* Form Steps */
+  .form-step {
+    display: none;
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .form-step.active {
+    display: block;
+  }
+
+  /* Staggered Animations */
+  .form-step.active .form-group {
+    animation: slideUp 0.4s var(--ease) forwards;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  
+  .form-step.active .form-group:nth-child(1) { animation-delay: 0.05s; }
+  .form-step.active .form-group:nth-child(2) { animation-delay: 0.1s; }
+  .form-step.active .form-group:nth-child(3) { animation-delay: 0.15s; }
+  .form-step.active .form-group:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Inputs */
+  .form-group {
+    margin-bottom: 2.5rem;
+    border: none;
+    padding: 0;
+  }
+  
+  .form-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .form-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .form-optional {
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 1.25rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  
+  .form-input::placeholder {
+    color: var(--ink-3);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--electric);
+    box-shadow: 0 0 0 3px var(--electric-tint);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-error {
+    display: none;
+    color: #e53e3e;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-group.has-error .form-input {
+    border-color: #e53e3e;
+  }
+
+  .form-group.has-error .form-error {
+    display: block;
+  }
+
+  /* Custom Cards */
+  .options-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .options-grid--compact {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .option-card {
+    display: block;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+
+  .option-card input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .option-card__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    transition: all 0.2s var(--ease);
+  }
+  
+  .option-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: -0.125rem; /* Optical alignment */
+  }
+
+  .option-card:hover .option-card__inner {
+    border-color: var(--ink-3);
+  }
+
+  .option-card input:checked + .option-card__inner {
+    border-color: var(--lime);
+    background-color: var(--ink);
+    color: var(--paper);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(20, 21, 26, 0.12);
+  }
+  
+  .option-card__radio-ui {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s var(--ease);
+    flex-shrink: 0;
+    margin-top: 0.125rem; /* Align with first line of text */
+  }
+  
+  .option-card input:checked + .option-card__inner .option-card__radio-ui {
+    border-color: var(--lime);
+  }
+  
+  .option-card__radio-ui::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s var(--ease);
+  }
+  
+  .option-card input:checked + .option-card__inner .option-card__radio-ui::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .option-card__checkbox-ui {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s var(--ease);
+    flex-shrink: 0;
+    margin-top: 0.125rem; /* Align with first line of text */
+  }
+  
+  .option-card input:checked + .option-card__inner .option-card__checkbox-ui {
+    border-color: var(--lime);
+    background: var(--lime);
+  }
+  
+  .option-card__checkbox-ui .check-icon {
+    width: 12px;
+    height: 12px;
+    color: var(--ink);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s var(--ease);
+  }
+  
+  .option-card input:checked + .option-card__inner .option-card__checkbox-ui .check-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .option-card input:checked + .option-card__inner .option-card__title {
+    color: var(--lime);
+  }
+  
+  .option-card input:checked + .option-card__inner .option-card__desc {
+    color: var(--paper-3);
+  }
+
+  .option-card input:focus-visible + .option-card__inner {
+    outline: 2px solid var(--electric);
+    outline-offset: 2px;
+  }
+
+  .option-card__title {
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+
+  .option-card__desc {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.5;
+    transition: color 0.2s var(--ease);
+  }
+
+  /* Actions */
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .form-actions__right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+
+  .form-final-text {
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .form-final-text .subtext {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  
+  .btn__shortcut {
+    opacity: 0.6;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    font-weight: 400;
+  }
+
+  /* Success */
+  .form-success {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: fadeIn 0.5s var(--ease) forwards;
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .join-progress {
+      flex-direction: column;
+      gap: 0.5rem;
+      border-bottom: none;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    
+    .progress-item,
+    .progress-divider {
+      display: none;
+    }
+    .progress-item.active {
+      display: flex;
+    }
+
+    .form-actions {
+      flex-direction: column-reverse;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .form-actions__right {
+      flex-direction: column-reverse;
+      width: 100%;
+      gap: 1.5rem;
+    }
+
+    .form-actions__right .btn {
+      width: 100%;
+    }
+
+    .form-final-text {
+      text-align: center;
+    }
+    
+    .btn__shortcut {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('join-form') as HTMLFormElement;
+    const steps = document.querySelectorAll('.form-step');
+    const progressSteps = document.querySelectorAll('.progress-item');
+    const btnNext = document.getElementById('btn-next') as HTMLButtonElement;
+    const btnBack = document.getElementById('btn-back') as HTMLButtonElement;
+    const btnSubmit = document.getElementById('btn-submit') as HTMLButtonElement;
+    const finalText = document.getElementById('final-text');
+    const successState = document.getElementById('form-success');
+    const progressContainer = document.getElementById('join-progress');
+
+    let currentStep = 1;
+    const totalSteps = steps.length;
+
+    // Load auto-saved progress
+    loadProgress();
+
+    function saveProgress() {
+      const data = new FormData(form);
+      const obj: Record<string, string | string[]> = {};
+      data.forEach((value, key) => {
+        if (!obj[key]) {
+          obj[key] = value as string;
+        } else {
+          if (!Array.isArray(obj[key])) obj[key] = [obj[key] as string];
+          (obj[key] as string[]).push(value as string);
+        }
+      });
+      localStorage.setItem('join_form_progress', JSON.stringify(obj));
+      localStorage.setItem('join_form_step', currentStep.toString());
+    }
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem('join_form_progress');
+        if (saved) {
+          const obj = JSON.parse(saved);
+          Object.entries(obj).forEach(([key, value]) => {
+            const inputs = form.querySelectorAll(`[name="${key}"]`);
+            if (!inputs.length) return;
+            if ((inputs[0] as HTMLInputElement).type === 'checkbox' || (inputs[0] as HTMLInputElement).type === 'radio') {
+              inputs.forEach(input => {
+                const i = input as HTMLInputElement;
+                if (Array.isArray(value)) {
+                  if (value.includes(i.value)) i.checked = true;
+                } else {
+                  if (i.value === value) i.checked = true;
+                }
+              });
+            } else {
+              (inputs[0] as HTMLInputElement).value = value as string;
+            }
+          });
+        }
+        const savedStep = localStorage.getItem('join_form_step');
+        if (savedStep) {
+           const parsedStep = parseInt(savedStep, 10);
+           if (parsedStep >= 1 && parsedStep <= totalSteps) {
+             currentStep = parsedStep;
+           }
+        }
+      } catch (e) {
+        console.error('Could not load form progress', e);
+      }
+      
+      updateUI(); // run once immediately
+    }
+
+    function updateUI() {
+      steps.forEach((step, index) => {
+        if (index + 1 === currentStep) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+
+      progressSteps.forEach((step, index) => {
+        if (index + 1 === currentStep) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+
+      if (currentStep === 1) {
+        btnBack.style.display = 'none';
+      } else {
+        btnBack.style.display = 'inline-flex';
+      }
+
+      if (currentStep === totalSteps) {
+        btnNext.style.display = 'none';
+        btnSubmit.style.display = 'inline-flex';
+        if (finalText) finalText.style.display = 'block';
+      } else {
+        btnNext.style.display = 'inline-flex';
+        btnSubmit.style.display = 'none';
+        if (finalText) finalText.style.display = 'none';
+      }
+    }
+
+    function validateStep(step: number) {
+      const stepEl = document.getElementById(`step-${step}`);
+      if (!stepEl) return false;
+
+      let isValid = true;
+      
+      const formGroups = stepEl.querySelectorAll('.form-group');
+
+      formGroups.forEach(group => {
+        const requiredInput = group.querySelector('input[required], textarea[required]') as HTMLInputElement | HTMLTextAreaElement;
+        
+        if (requiredInput) {
+          if (requiredInput.type === 'radio') {
+            const name = requiredInput.name;
+            const checked = stepEl.querySelector(`input[name="${name}"]:checked`);
+            if (!checked) {
+              isValid = false;
+              group.classList.add('has-error');
+            } else {
+              group.classList.remove('has-error');
+            }
+          } else {
+            if (!requiredInput.value.trim() || !requiredInput.checkValidity()) {
+              isValid = false;
+              group.classList.add('has-error');
+            } else {
+              group.classList.remove('has-error');
+            }
+          }
+        }
+      });
+
+      return isValid;
+    }
+
+    form?.addEventListener('input', (e) => {
+      saveProgress(); // Auto-save on every change
+      
+      const target = e.target as HTMLInputElement;
+      const group = target.closest('.form-group');
+      if (group && group.classList.contains('has-error')) {
+        if (target.type === 'radio' || target.type === 'checkbox') {
+          group.classList.remove('has-error');
+        } else if (target.checkValidity() && target.value.trim() !== '') {
+          group.classList.remove('has-error');
+        }
+      }
+    });
+
+    // Keyboard Navigation
+    form?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const target = e.target as HTMLElement;
+        // Don't intercept Enter on textareas, allow line breaks
+        if (target.tagName.toLowerCase() === 'textarea') return;
+        
+        e.preventDefault();
+        
+        if (currentStep < totalSteps) {
+          btnNext.click();
+        } else {
+          btnSubmit.click();
+        }
+      }
+    });
+
+    btnNext?.addEventListener('click', () => {
+      if (validateStep(currentStep)) {
+        currentStep++;
+        saveProgress();
+        updateUI();
+        const card = document.getElementById('join-card');
+        if (card) {
+          const y = card.getBoundingClientRect().top + window.scrollY - 30;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    });
+
+    btnBack?.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        saveProgress();
+        updateUI();
+        const card = document.getElementById('join-card');
+        if (card) {
+          const y = card.getBoundingClientRect().top + window.scrollY - 30;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (validateStep(currentStep)) {
+        // Clear saved progress on successful submission
+        localStorage.removeItem('join_form_progress');
+        localStorage.removeItem('join_form_step');
+        
+        form.style.display = 'none';
+        if (progressContainer) progressContainer.style.display = 'none';
+        if (successState) successState.style.display = 'block';
+        
+        const card = document.getElementById('join-card');
+        if (card) {
+          const y = card.getBoundingClientRect().top + window.scrollY - 30;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>

@@ -39,10 +39,14 @@ export const footerNav: { title: string; items: { label: string; href: string }[
     ],
   },
   {
+    /* The channels live here now rather than in a separate social row along
+       the bottom: one list of places to find the Academy, not two. */
     title: "Resources",
     items: [
       { label: "YouTube", href: links.youtube },
       { label: "Newsletter", href: links.substack },
+      { label: "LinkedIn", href: links.linkedin },
+      { label: "Slack", href: links.slack },
     ],
   },
   {
@@ -54,9 +58,5 @@ export const footerNav: { title: string; items: { label: string; href: string }[
   },
 ];
 
-export const socials: { label: string; href: string }[] = [
-  { label: "LinkedIn", href: links.linkedin },
-  { label: "YouTube", href: links.youtube },
-  { label: "Substack", href: links.substack },
-  { label: "Slack", href: links.slack },
-];
+/* The social row that used to sit along the footer's bottom edge is gone —
+   those channels are rows in the Resources column above. */

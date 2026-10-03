@@ -54,6 +54,13 @@ export const footerNav: { title: string; items: { label: string; href: string }[
       { label: "Contact", href: "/about#contact" },
     ],
   },
+  {
+    title: "Legal",
+    items: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms & Conditions", href: "/terms" },
+    ],
+  },
 ];
 
 /* The social row that used to sit along the footer's bottom edge is gone —

@@ -1,26 +1,92 @@
 ---
 import Button from "./Button.astro";
+import { links } from "../data/links";
 
 /**
  * SECTION — FLAGSHIP COURSE
  *
- * Dedicated section with the course name, a one-line outcome, the next cohort date, and an "Enroll on Maven" button.
+ * The one section on the home page whose job is a click to Maven. The left
+ * column makes the case and carries the button; the right column answers what
+ * stops people enrolling — what it costs, how long it runs, and who teaches it.
+ *
+ * Every fact here is taken from the Maven listing, which is the source of
+ * truth. Dates and price change with each cohort: update them here when the
+ * next one opens.
  */
+const cohort = {
+  dates: "31 Oct – 7 Dec 2026",
+  length: "4 weeks",
+  price: "$1,800",
+  rating: "4.9",
+  reviews: "14",
+};
+
+/* What the four weeks produce, in the listing's own order. */
+const builds = [
+  "Your blueprint — where AI actually pays off in your work",
+  "Your Analyst, Writer and Executive Assistant, trained on real work",
+  "A full workflow, plus the ROI case that gets it noticed",
+];
 ---
 
-<section class="section section--ink section--rule-t" id="flagship">
+<section class="section section--ink section--rule-t flagship" id="flagship">
+  <div class="section__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+
   <div class="container">
-    <div class="section__head" style="max-width: 48rem;">
-      <p class="eyebrow eyebrow--lime">Flagship Program</p>
-      <h2 class="display display-lg" style="margin-bottom: 1.5rem;">AI First Bootcamp</h2>
-      <p class="lede section__lede" style="margin-bottom: 1.5rem;">
-        Build custom AI workflows and systems to do your best work, faster.
-      </p>
-      <p class="mono" style="margin-bottom: 2.5rem; opacity: 0.9;">Next cohort: Fall 2026</p>
-      
+    <div class="flagship__split">
       <div>
-        <Button href="https://maven.com" variant="primary" arrow target="_blank">Enroll on Maven</Button>
+        <p class="eyebrow eyebrow--lime">Flagship program</p>
+
+        <h2 class="display display-lg flagship__title">AI SuperPractitioner</h2>
+
+        <p class="lede flagship__lede">
+          Build your personal AI workforce in four weeks with Claude. No code. Each week
+          you build and train one team member on your real work.
+        </p>
+
+        <ul class="flagship__builds">
+          {builds.map((build) => <li>{build}</li>)}
+        </ul>
+
+        <div class="flagship__ctas">
+          <Button href={links.maven} variant="inverse" arrow>Enroll on Maven</Button>
+          <p class="flagship__note">
+            The cohort runs on Maven. Enrolment, schedule and payment are handled there.
+          </p>
+        </div>
       </div>
+
+      <aside class="flagship__card">
+        <p class="flagship__cohort">
+          <span class="flagship__dot" aria-hidden="true"></span>
+          Next cohort
+        </p>
+        <p class="flagship__dates">{cohort.dates}</p>
+
+        <dl class="flagship__facts">
+          <div>
+            <dt>Length</dt>
+            <dd>{cohort.length}</dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd>{cohort.price}</dd>
+          </div>
+          <div>
+            <dt>Rating</dt>
+            <dd>{cohort.rating} <span>({cohort.reviews} reviews)</span></dd>
+          </div>
+        </dl>
+
+        <div class="flagship__teacher">
+          <p class="eyebrow eyebrow--plain eyebrow--paper">Taught by</p>
+          <p class="flagship__name">Keyuri Anand</p>
+          <p class="flagship__role">
+            Director of AI Products at Applied Systems. 2,000+ professionals taught, with
+            lectures at UT Austin and Johns Hopkins.
+          </p>
+        </div>
+      </aside>
     </div>
   </div>
 </section>

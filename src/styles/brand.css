@@ -1109,7 +1109,7 @@ img {
     .founder {
         grid-template-columns: 0.85fr 1.15fr;
         gap: 5rem;
-        align-items: start;
+        align-items: center;
     }
 }
 
@@ -1446,6 +1446,207 @@ img {
 
 .whatweare__philosophy span {
     color: var(--electric);
+}
+
+/* --- Flagship ------------------------------------------------------------
+     The home page's one enrolment block. The case and the button on the left,
+     the cohort's facts on the right, so the section reads as an offer rather
+     than an announcement. */
+
+.flagship__split {
+    display: grid;
+    gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+    .flagship__split {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 5rem;
+        align-items: center;
+    }
+}
+
+.flagship__title {
+    margin-top: 1.25rem;
+}
+
+.flagship__lede {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    color: rgba(247, 244, 238, 0.72);
+}
+
+.flagship__builds {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 34rem;
+}
+
+.flagship__builds li {
+    position: relative;
+    padding-left: 1.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(247, 244, 238, 0.8);
+}
+
+.flagship__builds li::before {
+    content: "\2192";
+    position: absolute;
+    left: 0;
+    color: var(--lime);
+}
+
+.flagship__ctas {
+    margin-top: 2.5rem;
+}
+
+.flagship__note {
+    max-width: 24rem;
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgba(247, 244, 238, 0.55);
+}
+
+.flagship__card {
+    border: 1px solid rgba(247, 244, 238, 0.16);
+    border-radius: var(--radius-lg);
+    background-color: rgba(247, 244, 238, 0.04);
+    padding: 1.75rem;
+}
+
+@media (min-width: 640px) {
+    .flagship__card {
+        padding: 2rem;
+    }
+}
+
+/* The date is the reason to act now, so it opens the card. */
+.flagship__cohort {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lime);
+}
+
+.flagship__dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background-color: var(--lime);
+    flex: none;
+}
+
+.flagship__dates {
+    margin: 0.875rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--paper);
+}
+
+.flagship__facts {
+    display: grid;
+    gap: 0.875rem;
+    margin: 1.75rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(247, 244, 238, 0.14);
+}
+
+.flagship__facts > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.flagship__facts dt {
+    font-size: 0.9375rem;
+    color: rgba(247, 244, 238, 0.55);
+}
+
+.flagship__facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+}
+
+.flagship__facts dd span {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: rgba(247, 244, 238, 0.5);
+}
+
+.flagship__teacher {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(247, 244, 238, 0.14);
+}
+
+.flagship__name {
+    margin: 0.875rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+}
+
+.flagship__role {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(247, 244, 238, 0.6);
+}
+
+/* --- Why a community (home) ----------------------------------------------
+     The community page's split opener, reused as a home-page section. The
+     card and word grid come from the community page unchanged. */
+
+.whyintro__split {
+    display: grid;
+    gap: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+    .whyintro__split {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 4.5rem;
+        align-items: center;
+    }
+}
+
+.whyintro__title {
+    margin-top: 1.25rem;
+}
+
+.whyintro__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+}
+
+@media (min-width: 640px) {
+    .whyintro__ctas {
+        gap: 1rem;
+    }
 }
 
 /* --- Numbered list ------------------------------------------------------- */

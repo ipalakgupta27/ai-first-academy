@@ -1,0 +1,53 @@
+---
+import Button from "./Button.astro";
+import { links } from "../data/links";
+
+/**
+ * SECTION — WHY A COMMUNITY
+ *
+ * The community page's opening block, brought onto the home page in place of
+ * "What we are". Same copy and same card, set as a section rather than a page
+ * hero: the home page already has its h1, so this leads with an h2 and takes
+ * the standard section rhythm.
+ */
+---
+
+<section class="section section--rule-t whyintro" id="community-intro">
+  <div class="container">
+    <div class="whyintro__split">
+      <div>
+        <p class="eyebrow">Community</p>
+        <!-- Kept on one line: Astro trims whitespace around a line break,
+             which would glue "becoming" to the word before it. -->
+        <h2 class="display display-lg whyintro__title">
+          A community for people <span class="editorial">becoming AI-first.</span>
+        </h2>
+        <p class="lede section__lede">
+          Learn with people who are experimenting with the same tools, asking the same
+          questions and figuring out what AI actually means for their work.
+        </p>
+
+        <div class="whyintro__ctas">
+          <Button href={links.slack} arrow>Join the AI First Community</Button>
+          <Button href="/community" variant="secondary">See what's inside</Button>
+        </div>
+      </div>
+
+      <div class="card card--paper whycard">
+        <p class="eyebrow eyebrow--plain">Why a community</p>
+        <p class="whycard__claim">AI changes too quickly to learn once and be done.</p>
+        <p class="whycard__body">
+          A course has an end date. The way you work with AI doesn't. This is the part
+          that keeps going.
+        </p>
+
+        <ul class="wordgrid">
+          <li>Learn</li>
+          <li>Build</li>
+          <li>Share</li>
+          <li>Connect</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

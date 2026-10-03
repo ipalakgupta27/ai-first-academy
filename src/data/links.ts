@@ -12,6 +12,8 @@ export const links = {
   liveSessions:
     "https://docs.google.com/forms/d/e/1FAIpQLSfwfxKQgf4ZxogFJjfycos63YSqcObPNMfpp-O7rQTY4mPI1Q/viewform",
   substack: "https://keyurianand.substack.com",
+  /** The flagship cohort, hosted on Maven: enrolment, schedule and payment. */
+  maven: "https://maven.com/keyuri-anand/ai-powered-leaders",
 } as const;
 
 /** True for anything that leaves the site, so links can be opened in a new tab. */

@@ -1,6 +1,7 @@
 ---
 import "../styles/brand.css";
 import Footer from "../components/Footer.astro";
+import LeadModal from "../components/LeadModal.astro";
 
 interface Props {
   title: string;
@@ -26,6 +27,19 @@ const { title, description } = Astro.props;
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <!-- Replace this with your actual sharing image URL -->
+    <meta property="og:image" content={new URL('/og-image.jpg', Astro.site || Astro.url)} />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/og-image.jpg', Astro.site || Astro.url)} />
   </head>
 
   <body>
@@ -34,6 +48,7 @@ const { title, description } = Astro.props;
     <!-- Lives here rather than in each page: every page gets one, and it
          always lands outside the page's own <main>. -->
     <Footer />
+    <LeadModal />
 
     <script>
       // Intersection Observer for scroll animations

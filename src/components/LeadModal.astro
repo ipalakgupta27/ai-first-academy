@@ -1,0 +1,126 @@
+---
+---
+<dialog id="lead-modal" class="lead-modal">
+  <div class="lead-modal__inner card card--paper">
+    <button id="lead-modal-close" class="lead-modal__close" aria-label="Close dialog">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <p class="eyebrow eyebrow--electric">Newsletter</p>
+    <h2 class="display display-sm" style="margin-top: 1rem">Join the Newsletter</h2>
+    <p class="body" style="margin-top: 0.5rem; margin-bottom: 1.5rem">
+      Drop your email below to get our weekly insights on building AI-powered workflows without writing code.
+    </p>
+    
+    <form id="lead-modal-form" class="lead-modal__form">
+      <label for="lead-email" class="sr-only">Email address</label>
+      <input type="email" id="lead-email" required placeholder="Your email address" class="lead-modal__input" />
+      <button type="submit" class="btn btn--primary">Subscribe</button>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  .lead-modal {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 90vw;
+    width: 28rem;
+    border-radius: var(--radius-lg);
+  }
+  
+  .lead-modal::backdrop {
+    background: rgba(20, 21, 26, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  .lead-modal__inner {
+    position: relative;
+  }
+
+  .lead-modal__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color 0.2s var(--ease);
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lead-modal__close:hover {
+    color: var(--ink);
+  }
+
+  .lead-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .lead-modal__input {
+    padding: 0.875rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    outline: none;
+    transition: border-color 0.2s var(--ease);
+    width: 100%;
+  }
+
+  .lead-modal__input:focus {
+    border-color: var(--electric);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("lead-modal") as HTMLDialogElement;
+    const closeBtn = document.getElementById("lead-modal-close");
+    const form = document.getElementById("lead-modal-form");
+    
+    if (!modal || !closeBtn || !form) return;
+    
+    // Check if user has already seen or submitted
+    const hasSeenModal = localStorage.getItem("ai_first_lead_modal");
+    
+    if (!hasSeenModal) {
+      setTimeout(() => {
+        modal.showModal();
+      }, 10000); // 10 seconds
+    }
+    
+    closeBtn.addEventListener("click", () => {
+      modal.close();
+      localStorage.setItem("ai_first_lead_modal", "dismissed");
+    });
+    
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      modal.close();
+      localStorage.setItem("ai_first_lead_modal", "submitted");
+    });
+    
+    // Close on backdrop click
+    modal.addEventListener("click", (e) => {
+      const dialogDimensions = modal.getBoundingClientRect();
+      if (
+        e.clientX < dialogDimensions.left ||
+        e.clientX > dialogDimensions.right ||
+        e.clientY < dialogDimensions.top ||
+        e.clientY > dialogDimensions.bottom
+      ) {
+        modal.close();
+        localStorage.setItem("ai_first_lead_modal", "dismissed");
+      }
+    });
+  });
+</script>

@@ -35,43 +35,27 @@ const beliefs = [
   },
 ];
 
-const philosophy = [
-  {
-    title: "Practical over theoretical",
-    body: "Learn something you can use tomorrow.",
-  },
-  {
-    title: "Skills over tools",
-    body: "Tools change. Good AI thinking compounds.",
-  },
-  {
-    title: "Building over prompting",
-    body: "Don't just ask AI questions. Build systems around your work.",
-  },
-  {
-    title: "Human judgment matters",
-    body: "AI makes you faster. Your judgment makes the output valuable.",
-  },
-  {
-    title: "Continuous learning",
-    body: "There is no “finished learning AI.”",
-  },
-];
-
-/** What the brand refuses to be — it should survive its own tool list. */
-const deliberatelyNot = [
-  "Not a giant AI tools directory.",
-  "Not an AI news feed.",
-  "Not a course for engineers.",
-  "Not a site that's mostly about me.",
-  "Not synonymous with any single AI product.",
-];
 
 const credentials = [
   "AI Product Leader",
   "AI Educator",
   "Builder",
   "Product & AI practitioner",
+];
+
+const whosHere = [
+  "Marketing",
+  "Product",
+  "Operations",
+  "Consulting",
+  "Finance",
+  "HR & People",
+  "Founders",
+  "Sales",
+  "Design",
+  "Research",
+  "Education",
+  "Legal",
 ];
 
 const contact = [
@@ -81,8 +65,6 @@ const contact = [
   { label: "Community", value: "Ask inside the community", href: links.slack },
 ];
 
-const description =
-  "A learning community helping non-technical professionals become AI-first: from understanding AI and using everyday AI tools to building AI-powered workflows and leading AI adoption at work.";
 ---
 
 <BaseLayout
@@ -92,21 +74,6 @@ const description =
   <Header />
 
   <main id="main">
-    <!-- hero -->
-    <section class="page-hero">
-      <div class="page-hero__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="page-hero__inner">
-          <p class="eyebrow">About</p>
-          <h1 class="display display-xl page-hero__title">
-            Why AI First Academy <span class="editorial">exists.</span>
-          </h1>
-          <p class="lede page-hero__lede">{description}</p>
-        </div>
-      </div>
-    </section>
-
     <!-- founder story -->
     <section class="section">
       <div class="container">
@@ -138,8 +105,7 @@ const description =
           </div>
 
           <div>
-            <p class="eyebrow">The story</p>
-            <h2 class="display display-lg" style="margin-top: 1.25rem">Hi, I'm Keyuri.</h2>
+            <h1 class="display display-lg" style="margin-top: 1.25rem">Hi, I'm Keyuri.</h1>
 
             <div class="about__copy">
               <p class="about__lead">
@@ -192,49 +158,22 @@ const description =
       </div>
     </section>
 
-    <!-- teaching philosophy -->
+    <!-- who's here -->
     <section class="section section--rule-t">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Teaching philosophy</p>
+        <div class="section__head section__head--center">
+          <p class="eyebrow eyebrow--center">Who's here</p>
           <h2 class="display display-lg">
-            We don't teach AI <span class="editorial">for the sake of AI.</span>
+            Marketers, founders,<br />PMs, consultants,<br />operators, analysts.
           </h2>
+          <p class="lede section__lede">
+            Almost nobody here writes code. Everybody here has work they'd like to do faster and better.
+          </p>
         </div>
 
-        <ol class="numbered numbered--ruled" style="margin-top: 3rem">
-          {
-            philosophy.map((item, i) => (
-              <li class="numbered__item">
-                <span class="mono">0{i + 1}</span>
-                <div>
-                  <h3 class="numbered__title">{item.title}</h3>
-                  <p class="numbered__body">{item.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
-    <!-- what we're deliberately not -->
-    <section class="section section--ink">
-      <div class="section__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="about__not">
-          <div>
-            <p class="eyebrow eyebrow--lime">Deliberately not</p>
-            <h2 class="display display-lg">
-              The brand should survive even if half the tools we teach today disappear.
-            </h2>
-          </div>
-
-          <ul class="notlist">
-            {deliberatelyNot.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
+        <ul class="tagcloud">
+          {whosHere.map((role) => <li class="chip">{role}</li>)}
+        </ul>
       </div>
     </section>
 
@@ -275,6 +214,9 @@ const description =
       </div>
     </section>
 
-    <FinalCta />
+    <FinalCta
+      primaryCta={{ label: "Explore Flagship Program", href: links.maven }}
+      secondaryCta={{ label: "Join the Community", href: links.slack }}
+    />
   </main>
 </BaseLayout>

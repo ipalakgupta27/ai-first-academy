@@ -12,11 +12,15 @@ import { links } from "../data/links";
 interface Props {
   headline?: string;
   body?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
 }
 
 const {
   headline = "Your AI journey starts here.",
   body = "Whether you're just getting started or ready to build your AI workforce, there's a place for you at AI First Academy.",
+  primaryCta = { label: "Start Learning!", href: "#newsletter" },
+  secondaryCta = { label: "Join the AI First Community", href: links.slack },
 } = Astro.props;
 
 ---
@@ -32,8 +36,8 @@ const {
       <p class="finalcta__path">{philosophyLine.toUpperCase()}</p>
 
       <div class="finalcta__ctas">
-        <Button href="#newsletter" variant="inverse">Start Learning!</Button>
-        <Button href={links.slack} variant="secondary">Join the AI First Community</Button>
+        <Button href={primaryCta.href} variant="inverse">{primaryCta.label}</Button>
+        <Button href={secondaryCta.href} variant="secondary">{secondaryCta.label}</Button>
       </div>
     </div>
   </div>

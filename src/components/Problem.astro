@@ -11,15 +11,15 @@
 const problems = [
   {
     title: "“I use ChatGPT… but am I actually using it well?”",
-    body: "You ask it questions, rewrite a few things, maybe brainstorm. But you know there's probably a lot more you could be doing with it.",
+    body: "You ask, you rewrite, you brainstorm. There's probably far more in there.",
   },
   {
     title: "“I keep learning about AI. I just don't use it enough.”",
-    body: "You watch videos. Save posts. Try new tools. Then Monday comes around and you go back to working the old way.",
+    body: "You watch, save, try. Then Monday comes and the old way wins.",
   },
   {
     title: "“I don't know what I should learn next.”",
-    body: "There are too many tools, tutorials, and opinions. You don't need another list. You need a path that makes sense.",
+    body: "Too many tools, too many opinions. You need a path, not another list.",
   },
 ];
 ---
@@ -29,22 +29,20 @@ const problems = [
     <div class="section__split">
       <div class="section__head problem__head">
         <p class="eyebrow">AI is everywhere. But most of us are still figuring it out.</p>
+        <!-- Text and the serif phrase stay on one line: Astro trims the
+             whitespace around a line break, which would glue "just" to the span. -->
         <h2 class="display display-lg">
-          You don't need to know everything about AI.<br />
-          <!-- Text and the serif phrase stay on one line: Astro trims the
-               whitespace around a line break, which would glue "to" to the span. -->
-          You just need to know how to <span class="editorial">make it work for you.</span>
+          You don't need to know everything about AI &mdash; just <span class="editorial">how to make it work for you.</span>
         </h2>
       </div>
 
       <div class="section__copy problem__copy">
         <p class="body">
-          New AI tools show up every week. New models launch every few months. It's easy
-          to feel like you're always behind.
+          New tools every week, new models every few months. It's easy to feel behind.
         </p>
         <p class="body body--ink">
-          AI First Academy helps you go from &ldquo;I've heard about it&rdquo; to
-          &ldquo;I actually use it.&rdquo;
+          We help you go from &ldquo;I've heard about it&rdquo; to &ldquo;I actually use
+          it.&rdquo;
         </p>
       </div>
     </div>
@@ -61,11 +59,8 @@ const problems = [
       }
     </ul>
 
+    <!-- The close is the line on its own: the sentence that used to sit under
+         it repeated the supporting copy two blocks above. -->
     <p class="problem__close">Less keeping up. More putting AI to work.</p>
-
-    <p class="problem__close-note">
-      AI First Academy helps you build practical AI skills you can actually use in your
-      work and everyday life.
-    </p>
   </div>
 </section>

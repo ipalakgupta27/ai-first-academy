@@ -13,10 +13,12 @@ import { links } from "../data/links";
  * truth. Dates and price change with each cohort: update them here when the
  * next one opens.
  */
+/* Price is deliberately not here: it belongs on the Maven page, where the
+   full offer sits. The card leads with the start date rather than the range —
+   what matters on the way in is when it begins. */
 const cohort = {
-  dates: "31 Oct – 7 Dec 2026",
+  starts: "Starts 31 Oct 2026",
   length: "4 weeks",
-  price: "$1,800",
   rating: "4.9",
   reviews: "14",
 };
@@ -61,16 +63,12 @@ const builds = [
           <span class="flagship__dot" aria-hidden="true"></span>
           Next cohort
         </p>
-        <p class="flagship__dates">{cohort.dates}</p>
+        <p class="flagship__dates">{cohort.starts}</p>
 
         <dl class="flagship__facts">
           <div>
             <dt>Length</dt>
             <dd>{cohort.length}</dd>
-          </div>
-          <div>
-            <dt>Price</dt>
-            <dd>{cohort.price}</dd>
           </div>
           <div>
             <dt>Rating</dt>

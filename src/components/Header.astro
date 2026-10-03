@@ -14,23 +14,31 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
     <div class="header__bar">
       <Wordmark href="/" />
 
-      <nav class="nav" aria-label="Main">
-        {
-          navItems.map((item) => (
-            <a
-              class="nav__link"
-              href={item.href}
-              aria-current={isCurrent(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
+      {
+        /* Rendered only while there are links: an empty nav would still take
+           its column and push the actions off the right edge. */
+        navItems.length > 0 && (
+          <nav class="nav" aria-label="Main">
+            {navItems.map((item) => (
+              <a
+                class="nav__link"
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )
+      }
 
       <div class="header__actions">
         <a
           class="header__text-link"
+          href="/about"
+          aria-current={isCurrent("/about") ? "page" : undefined}>About</a>
+        <a
+          class="header__text-link header__text-link--community"
           href={links.slack}
           target="_blank"
           rel="noopener noreferrer">Join the Community</a>
@@ -71,6 +79,12 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
             </li>
           ))
         }
+        <li class="sheet__item">
+          <a class="sheet__link" href="/about">
+            <span class="sheet__label">About</span>
+            <span class="sheet__blurb">Why the Academy exists</span>
+          </a>
+        </li>
       </ul>
 
       <div class="sheet__actions">

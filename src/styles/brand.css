@@ -524,15 +524,21 @@ img {
 
 @media (min-width: 1024px) {
     .header__bar {
-        /* Equal side columns keep the nav centred on the bar, not between the
-           wordmark and the actions. */
+        /* The nav sits beside the wordmark rather than centred on the bar:
+           centring only reads as deliberate with a full row of links, and
+           leaves a single link stranded in the middle of the header. */
         display: grid;
-        grid-template-columns: 1fr auto 1fr;
+        grid-template-columns: auto 1fr auto;
         height: 5rem;
     }
 
     .header__bar .wordmark {
         justify-self: start;
+    }
+
+    .header__bar .nav {
+        justify-self: start;
+        margin-left: 1.25rem;
     }
 
     .header__bar .header__actions {
@@ -557,7 +563,9 @@ img {
         padding-inline: 0.625rem;
     }
 
-    .header__text-link {
+    /* Only the long secondary link goes — it still lives in the mobile sheet.
+       About stays: it is the bar's one navigation link. */
+    .header__text-link--community {
         display: none;
     }
 }
@@ -614,6 +622,11 @@ img {
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.2s var(--ease);
+}
+
+/* Same signal the nav links carry: the page you are on reads in full ink. */
+.header__text-link[aria-current="page"] {
+    color: var(--ink);
 }
 
 .header__text-link:hover {

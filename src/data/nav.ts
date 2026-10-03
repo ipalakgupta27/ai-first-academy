@@ -13,23 +13,21 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   // { label: "Learn", href: "#", blurb: "Find where you are, and what's next" },
   // { label: "Community", href: "/community", blurb: "Don't learn AI alone" },
-  { label: "Programs", href: "#", blurb: "Build your AI workforce" },
-  { label: "Resources", href: "#", blurb: "Guides, templates & videos" },
-  { label: "About", href: "/about", blurb: "Why the Academy exists" },
+  // { label: "Programs", href: "#", blurb: "Build your AI workforce" },
+  // { label: "Resources", href: "#", blurb: "Guides, templates & videos" },
+  // About now sits with the actions on the right of the bar, not in the nav.
 ];
 
 /**
- * The footer sitemap. Wider than the header on purpose: the header carries the
- * five destinations that matter, the footer carries everything else.
+ * The footer sitemap. Trimmed to destinations that exist: the pages that ship,
+ * the Maven cohort, and the channels in links.ts. Anything that was still a
+ * "#" placeholder is gone rather than linking nowhere — add a row back here
+ * when the page behind it is live.
  */
 export const footerNav: { title: string; items: { label: string; href: string }[] }[] = [
   {
-    title: "Learn",
-    items: [
-      { label: "Free Lessons", href: "#" },
-      { label: "AI First Foundations", href: "#" },
-      { label: "AI SuperPractitioner", href: "#" },
-    ],
+    title: "Program",
+    items: [{ label: "AI SuperPractitioner", href: links.maven }],
   },
   {
     title: "Community",
@@ -45,8 +43,6 @@ export const footerNav: { title: string; items: { label: string; href: string }[
     items: [
       { label: "YouTube", href: links.youtube },
       { label: "Newsletter", href: links.substack },
-      { label: "Guides", href: "#" },
-      { label: "Templates", href: "#" },
     ],
   },
   {

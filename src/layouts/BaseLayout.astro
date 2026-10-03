@@ -2,6 +2,7 @@
 import "../styles/brand.css";
 import Footer from "../components/Footer.astro";
 import LeadModal from "../components/LeadModal.astro";
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -50,6 +51,7 @@ const { title, description, hideLeadModal = false } = Astro.props;
          always lands outside the page's own <main>. -->
     <Footer />
     {!hideLeadModal && <LeadModal />}
+    <Analytics />
 
     <script>
       // Intersection Observer for scroll animations

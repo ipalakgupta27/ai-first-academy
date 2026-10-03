@@ -1,24 +1,31 @@
 ---
 /**
- * SECTION — TESTIMONIALS
+ * SECTION — LEARNER STORIES
  *
- * 3 learner quotes, each with a role and what that person built.
+ * Real alumni reviews from the Maven listing, quoted and attributed as they
+ * appear there. Quotes are trimmed, never reworded. Add a new one by copying
+ * the review across verbatim rather than paraphrasing it.
+ *
+ * Source: maven.com/keyuri-anand/ai-powered-leaders, July 2026 live cohort.
  */
 const testimonials = [
   {
-    quote: "This changed how I work. Instead of just chatting, I'm actually building systems that save me hours.",
-    role: "Marketing Director",
-    built: "Built an automated content pipeline",
+    quote:
+      "You can walk in knowing nothing about building agents and walk out having built three of your own.",
+    name: "Kryste",
+    role: "Senior Data Governance Consultant",
   },
   {
-    quote: "The hands-on approach is exactly what I needed. It's not just theory, it's real application.",
-    role: "Operations Manager",
-    built: "Built a vendor research assistant",
+    quote:
+      "This hands-on class was helpful from A-Z: how to identify the best use cases, creating skills, agents, and connected workflows.",
+    name: "Lisa",
+    role: "Director, Product Marketing",
   },
   {
-    quote: "I finally understand how to integrate AI into my daily workflows. Highly recommended.",
-    role: "Product Manager",
-    built: "Built a customer feedback synthesizer",
+    quote:
+      "The course's value is in the presentation style, which is designed for individuals without technical backgrounds or expertise.",
+    name: "Millicent",
+    role: "Founder & President, Integrative Eye & Wellness Center",
   },
 ];
 ---
@@ -26,20 +33,36 @@ const testimonials = [
 <section class="section section--rule-t" id="testimonials">
   <div class="container">
     <div class="section__head">
-      <p class="eyebrow">Learner Stories</p>
+      <p class="eyebrow">Learner stories</p>
       <h2 class="display display-lg">Real professionals. Real builds.</h2>
     </div>
 
-    <ul class="problem__cards" style="margin-top: 4rem;">
-      {
-        testimonials.map((t) => (
-          <li class="card card--paper">
-            <h3 class="problem__title" style="font-size: 1.125rem; font-weight: normal; font-style: italic;">"{t.quote}"</h3>
-            <p class="problem__body" style="margin-top: 1.5rem;">&mdash; {t.role}</p>
-            <p class="problem__body" style="font-weight: 500; color: var(--color-ink); margin-top: 0.5rem;">{t.built}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <!-- Same marquee as the proof bar: the list is repeated so the track is
+         always wider than the window it moves through, and the animation
+         shifts by exactly one copy so the loop has no seam. Copies after the
+         first are hidden from assistive tech, and the whole thing falls back
+         to a static grid under prefers-reduced-motion. -->
+    <div class="stories__marquee">
+      <div class="stories__track">
+        {
+          Array.from({ length: COPIES }, (_, copy) => (
+            <ul class="stories" aria-hidden={copy > 0 ? "true" : undefined}>
+              {testimonials.map((t) => (
+                <li class="card card--paper story">
+                  <blockquote class="story__quote">{t.quote}</blockquote>
+                  <figcaption class="story__who">
+                    <span class="story__name">{t.name}</span>
+                    <span class="story__role">{t.role}</span>
+                    <span class="story__cohort">
+                      AI SuperPractitioner &middot; Jul 2026 cohort
+                    </span>
+                  </figcaption>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>

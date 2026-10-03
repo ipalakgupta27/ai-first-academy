@@ -6,42 +6,45 @@
  * isn't that AI is hard; it's that there's no shortage of AI content and
  * no sense of sequence.
  */
+/* Written as thoughts the reader has already had, in their words rather
+   than ours — the card titles are quotes for that reason. */
 const problems = [
   {
-    title: "You use chat with AI every day",
-    body: "It still feels like a fancy search bar.",
+    title: "“I use ChatGPT… but am I actually using it well?”",
+    body: "You ask it questions, rewrite a few things, maybe brainstorm. But you know there's probably a lot more you could be doing with it.",
   },
   {
-    title: "Too little application",
-    body: "Watching tutorials isn't the same as changing how you work.",
+    title: "“I keep learning about AI. I just don't use it enough.”",
+    body: "You watch videos. Save posts. Try new tools. Then Monday comes around and you go back to working the old way.",
   },
   {
-    title: "No clear path",
-    body: "You need to know what to learn next.",
+    title: "“I don't know what I should learn next.”",
+    body: "There are too many tools, tutorials, and opinions. You don't need another list. You need a path that makes sense.",
   },
 ];
 ---
 
-<section class="section section--paper-2 section--rule-t" id="problem">
+<section class="section section--paper-2 section--rule-t problem" id="problem">
   <div class="container">
     <div class="section__split">
-      <div class="section__head">
-        <p class="eyebrow">AI is everywhere.</p>
+      <div class="section__head problem__head">
+        <p class="eyebrow">AI is everywhere. But most of us are still figuring it out.</p>
         <h2 class="display display-lg">
-          But knowing <span class="editorial">about</span> AI isn't the same as knowing
-          how to use it.
+          You don't need to know everything about AI.<br />
+          <!-- Text and the serif phrase stay on one line: Astro trims the
+               whitespace around a line break, which would glue "to" to the span. -->
+          You just need to know how to <span class="editorial">make it work for you.</span>
         </h2>
       </div>
 
-      <div class="section__copy">
+      <div class="section__copy problem__copy">
         <p class="body">
-          New tools appear every week. New models launch every few months. And there's
-          more AI content than anyone could possibly consume.
+          New AI tools show up every week. New models launch every few months. It's easy
+          to feel like you're always behind.
         </p>
-        <!-- Text and highlight stay on one line: Astro trims the whitespace
-             around a line break, which would glue "It's" to the span. -->
         <p class="body body--ink">
-          The real advantage isn't knowing every tool. It's <span class="mark-lime">knowing how to use AI to do better work.</span>
+          AI First Academy helps you go from &ldquo;I've heard about it&rdquo; to
+          &ldquo;I actually use it.&rdquo;
         </p>
       </div>
     </div>
@@ -58,6 +61,11 @@ const problems = [
       }
     </ul>
 
-    <p class="problem__close">That's what AI First Academy is built for.</p>
+    <p class="problem__close">Less keeping up. More putting AI to work.</p>
+
+    <p class="problem__close-note">
+      AI First Academy helps you build practical AI skills you can actually use in your
+      work and everyday life.
+    </p>
   </div>
 </section>

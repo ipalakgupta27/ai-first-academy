@@ -1024,10 +1024,32 @@ img {
 
 /* --- Problem ------------------------------------------------------------- */
 
+/* The headline here is two whole sentences rather than a phrase, so it is set
+   a step below display-lg: at the larger size it ran to five lines in a
+   half-width column and swamped everything under it. */
+.problem__head .display {
+    font-size: clamp(1.75rem, 1.15rem + 2.1vw, 2.5rem);
+    line-height: 1.12;
+}
+
+@media (min-width: 1024px) {
+    /* The headline earns the wider column; the copy sits on its last line
+       rather than floating halfway up a column of its own. */
+    .problem .section__split {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: end;
+    }
+
+    .problem__copy {
+        justify-content: flex-end;
+        padding-bottom: 0.4rem;
+    }
+}
+
 .problem__cards {
     display: grid;
     gap: 1.25rem;
-    margin: 4rem 0 0;
+    margin: 3rem 0 0;
     padding: 0;
     list-style: none;
 }
@@ -1035,7 +1057,7 @@ img {
 @media (min-width: 640px) {
     .problem__cards {
         grid-template-columns: repeat(3, 1fr);
-        margin-top: 5rem;
+        margin-top: 3.5rem;
     }
 }
 
@@ -1062,6 +1084,18 @@ img {
     font-weight: 500;
     letter-spacing: -0.025em;
     text-wrap: balance;
+}
+
+/* The line under the close: the claim in prose, so the display line above it
+   stays the thing that lands. */
+.problem__close-note {
+    max-width: 36rem;
+    margin: 1rem auto 0;
+    text-align: center;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    text-wrap: pretty;
 }
 
 /* --- Founder ------------------------------------------------------------- */

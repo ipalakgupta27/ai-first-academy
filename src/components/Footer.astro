@@ -1,5 +1,5 @@
 ---
-import { footerNav, socialLinks } from "../data/nav";
+import { footerNav, legalLinks } from "../data/nav";
 import { isExternal } from "../data/links";
 import { philosophyLine } from "../data/brand";
 import Wordmark from "./Wordmark.astro";
@@ -57,12 +57,15 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="footer__bottom">
-        <ul class="footer__social">
+        <p class="footer__legal">
+          &copy; {year} AI First Academy. All rights reserved.
+        </p>
+        <ul class="footer__bottom-list">
           {
-            socialLinks.map((item) => (
+            legalLinks.map((item) => (
               <li>
                 <a
-                  class="footer__social-link"
+                  class="footer__bottom-link"
                   href={item.href}
                   target={isExternal(item.href) ? "_blank" : undefined}
                   rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
@@ -73,9 +76,6 @@ const year = new Date().getFullYear();
             ))
           }
         </ul>
-        <p class="footer__legal">
-          &copy; {year} AI First Academy. All rights reserved.
-        </p>
       </div>
     </div>
   </div>

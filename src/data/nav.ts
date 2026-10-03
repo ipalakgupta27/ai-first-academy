@@ -35,8 +35,7 @@ export const footerNav: { title: string; items: { label: string; href: string }[
       { label: "Join Community", href: links.slack },
       { label: "Free Live Sessions", href: links.liveSessions },
     ],
-  },
-  {
+  }, {
     title: "About",
     items: [
       { label: "About", href: "/about" },
@@ -44,17 +43,18 @@ export const footerNav: { title: string; items: { label: string; href: string }[
     ],
   },
   {
-    title: "Legal",
+    title: "Resources",
     items: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "/terms" },
+      { label: "YouTube", href: links.youtube },
+      { label: "Newsletter", href: links.substack },
+      { label: "LinkedIn", href: links.linkedin },
+      { label: "Slack", href: links.slack },
     ],
   },
+
 ];
 
-export const socialLinks = [
-  { label: "YouTube", href: links.youtube },
-  { label: "Newsletter", href: links.substack },
-  { label: "LinkedIn", href: links.linkedin },
-  { label: "Slack", href: links.slack },
+export const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
 ];

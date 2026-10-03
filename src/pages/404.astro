@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+---
+
+<BaseLayout
+  title="Page Not Found · AI First Academy"
+  description="The page you're looking for couldn't be found."
+>
+  <Header />
+
+  <main id="main">
+    <section class="section" style="min-height: 60vh; display: flex; align-items: center; justify-content: center;">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="eyebrow eyebrow--center">404 Error</p>
+          <h1 class="display display-lg">Page not found.</h1>
+          <p class="lede section__lede" style="max-width: 500px; margin-inline: auto;">
+            The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+          </p>
+          <div style="margin-top: 2rem;">
+            <a href="/" class="button">Go back home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

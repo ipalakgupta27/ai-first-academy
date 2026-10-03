@@ -89,10 +89,11 @@
     
     if (!modal || !closeBtn || !form) return;
     
-    // Check if user has already seen or submitted
-    const hasSeenModal = localStorage.getItem("ai_first_lead_modal");
+    // Check if user has already submitted (persistent) or dismissed (this session)
+    const isSubmitted = localStorage.getItem("ai_first_lead_modal_submitted");
+    const isDismissed = sessionStorage.getItem("ai_first_lead_modal_dismissed");
     
-    if (!hasSeenModal) {
+    if (!isSubmitted && !isDismissed) {
       setTimeout(() => {
         modal.showModal();
       }, 10000); // 10 seconds
@@ -100,13 +101,13 @@
     
     closeBtn.addEventListener("click", () => {
       modal.close();
-      localStorage.setItem("ai_first_lead_modal", "dismissed");
+      sessionStorage.setItem("ai_first_lead_modal_dismissed", "true");
     });
     
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       modal.close();
-      localStorage.setItem("ai_first_lead_modal", "submitted");
+      localStorage.setItem("ai_first_lead_modal_submitted", "true");
     });
     
     // Close on backdrop click
@@ -119,7 +120,7 @@
         e.clientY > dialogDimensions.bottom
       ) {
         modal.close();
-        localStorage.setItem("ai_first_lead_modal", "dismissed");
+        sessionStorage.setItem("ai_first_lead_modal_dismissed", "true");
       }
     });
   });

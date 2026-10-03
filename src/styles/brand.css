@@ -508,9 +508,7 @@ img {
 }
 
 .header[data-scrolled="true"] {
-    background-color: rgba(247, 244, 238, 0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: var(--paper);
     border-bottom-color: var(--rule);
 }
 

@@ -191,14 +191,14 @@ import { links } from "../data/links";
 
           <div class="form-success" id="form-success" style="display: none;">
             <div class="success-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
               </svg>
             </div>
             <h2 class="display display-md success-title">You're in.</h2>
             <p class="success-sub">Your AI journey starts here.</p>
             <p class="success-body">We'll send you the resources, sessions and ideas that match what you're looking for.</p>
-            <div class="success-divider"><span>Then</span></div>
             <div class="success-actions">
               <Button href={links.slack} variant="primary">Join the community &rarr;</Button>
               <Button href={links.maven} variant="secondary">Explore flagship program &rarr;</Button>
@@ -588,6 +588,7 @@ import { links } from "../data/links";
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
+    margin-top: 2rem;
   }
 
   /* Success */
@@ -608,13 +609,13 @@ import { links } from "../data/links";
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: var(--electric);
-    color: #fff;
+    background-color: var(--ink);
+    color: var(--lime);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 1.75rem;
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--electric) 12%, transparent);
+    box-shadow: none;
     animation: iconPop 0.5s 0.15s var(--ease) both;
   }
 
@@ -637,25 +638,6 @@ import { links } from "../data/links";
     max-width: 26rem;
     color: var(--ink-2);
     line-height: 1.6;
-  }
-
-  .success-divider {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 2rem auto 1.5rem;
-    max-width: 16rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-  }
-  .success-divider::before,
-  .success-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line, #e5e5e5);
   }
 
   @media (max-width: 640px) {

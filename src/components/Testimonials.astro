@@ -1,0 +1,45 @@
+---
+/**
+ * SECTION — TESTIMONIALS
+ *
+ * 3 learner quotes, each with a role and what that person built.
+ */
+const testimonials = [
+  {
+    quote: "This changed how I work. Instead of just chatting, I'm actually building systems that save me hours.",
+    role: "Marketing Director",
+    built: "Built an automated content pipeline",
+  },
+  {
+    quote: "The hands-on approach is exactly what I needed. It's not just theory, it's real application.",
+    role: "Operations Manager",
+    built: "Built a vendor research assistant",
+  },
+  {
+    quote: "I finally understand how to integrate AI into my daily workflows. Highly recommended.",
+    role: "Product Manager",
+    built: "Built a customer feedback synthesizer",
+  },
+];
+---
+
+<section class="section section--rule-t" id="testimonials">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Learner Stories</p>
+      <h2 class="display display-lg">Real professionals. Real builds.</h2>
+    </div>
+
+    <ul class="problem__cards" style="margin-top: 4rem;">
+      {
+        testimonials.map((t) => (
+          <li class="card card--paper">
+            <h3 class="problem__title" style="font-size: 1.125rem; font-weight: normal; font-style: italic;">"{t.quote}"</h3>
+            <p class="problem__body" style="margin-top: 1.5rem;">&mdash; {t.role}</p>
+            <p class="problem__body" style="font-weight: 500; color: var(--color-ink); margin-top: 0.5rem;">{t.built}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

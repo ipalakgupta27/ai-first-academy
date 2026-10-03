@@ -53,7 +53,7 @@ import Button from "../components/Button.astro";
               </div>
               <div class="form-group">
                 <label for="email" class="form-label">Email address *</label>
-                <input type="email" id="email" name="email" required pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]+" class="form-input" placeholder="you@example.com" />
+                <input type="email" id="email" name="email" required class="form-input" placeholder="you@example.com" />
                 <span class="form-error">Please enter a valid email.</span>
               </div>
               <div class="form-group">
@@ -120,12 +120,14 @@ import Button from "../components/Button.astro";
             <!-- Step 3 -->
             <div class="form-step" id="step-3">
               <fieldset class="form-group">
-                <legend class="form-label" style="margin-bottom: 1rem;">What would you like to explore first?</legend>
+                <legend class="form-label" style="margin-bottom: 1rem;">Where would you like to start?</legend>
                 <div class="options-grid">
                   {[
-                    { title: 'Practical AI resources', desc: 'Guides, templates, prompts & tools' },
-                    { title: 'Live AI sessions', desc: 'Learn and ask questions in real time' },
-                    { title: 'AI newsletter', desc: 'Useful ideas without the AI noise' }
+                    { title: 'Practical AI resources', desc: 'Guides, templates, prompts and tools you can use right away.' },
+                    { title: 'Live AI sessions', desc: 'Learn with others, ask questions and see AI in action.' },
+                    { title: 'AI newsletter', desc: 'Useful ideas and practical lessons — without the AI noise.' },
+                    { title: 'AI community', desc: 'Meet people who are figuring out how to work with AI too.' },
+                    { title: '1:1 AI strategy session', desc: 'Talk through where AI could make a difference in your work.' }
                   ].map(item => (
                     <label class="option-card checkbox-card">
                       <input type="checkbox" name="interests" value={item.title} />
@@ -145,24 +147,6 @@ import Button from "../components/Button.astro";
                 </div>
               </fieldset>
 
-              <fieldset class="form-group" style="margin-top: 3rem;">
-                <legend class="form-label">Want help figuring out where AI fits into your work?</legend>
-                <p class="form-optional" style="margin-bottom: 1rem; line-height: 1.5;">You can optionally request a free 1:1 AI strategy session.</p>
-                <label class="option-card checkbox-card">
-                  <input type="checkbox" name="strategy_session" value="yes" />
-                  <span class="option-card__inner">
-                    <span class="option-card__checkbox-ui">
-                      <svg viewBox="0 0 14 14" fill="none" class="check-icon">
-                        <path d="M3 7.5L5.5 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </span>
-                    <span class="option-card__text">
-                      <span class="option-card__title" style="margin-bottom: 0;">Yes, I'd like to hear more about the strategy session</span>
-                    </span>
-                  </span>
-                </label>
-              </fieldset>
-
               <div class="form-group" style="margin-top: 3rem;">
                 <label for="wish" class="form-label">What’s one thing you wish AI could help you do better?</label>
                 <textarea id="wish" name="wish" class="form-input form-textarea" placeholder="No need to overthink it…"></textarea>
@@ -176,7 +160,7 @@ import Button from "../components/Button.astro";
                     'YouTube',
                     'Substack',
                     'Maven',
-                    'Friend / colleague',
+                    'Friend',
                     'Search',
                     'Other'
                   ].map(item => (
@@ -312,12 +296,12 @@ import Button from "../components/Button.astro";
   }
 
   .progress-item.active .progress-step-circle {
-    background-color: #065F46;
+    background-color: var(--electric);
     color: #fff;
   }
 
   .progress-item.active .progress-step-text {
-    color: #065F46;
+    color: var(--electric);
     font-weight: 600;
   }
 

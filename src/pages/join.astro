@@ -8,6 +8,7 @@ import { links } from "../data/links";
 <BaseLayout
   title="Start your AI journey · AI First Academy"
   description="Tell us a little about where you are with AI and what you’re hoping to achieve."
+  hideLeadModal={true}
 >
   <Header />
 
@@ -145,11 +146,6 @@ import { links } from "../data/links";
                 </div>
                 <span class="form-error">Pick at least one to continue.</span>
               </fieldset>
-
-              <div class="form-group" style="margin-top: 3rem;">
-                <label for="wish" class="form-label">What’s one thing you wish AI could help you do better?</label>
-                <textarea id="wish" name="wish" class="form-input form-textarea" placeholder="No need to overthink it…"></textarea>
-              </div>
 
               <fieldset class="form-group" style="margin-top: 3rem;">
                 <legend class="form-label" style="margin-bottom: 1rem;">How did you find AI First Academy? <span class="form-optional">(optional)</span></legend>
@@ -888,9 +884,47 @@ import { links } from "../data/links";
       }
     });
 
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (validateStep(currentStep)) {
+        const formData = new FormData(form);
+        const data: Record<string, string | string[]> = {};
+        
+        formData.forEach((value, key) => {
+          if (!data[key]) {
+            data[key] = value as string;
+          } else {
+            if (!Array.isArray(data[key])) data[key] = [data[key] as string];
+            (data[key] as string[]).push(value as string);
+          }
+        });
+
+        const originalText = btnSubmit.innerHTML;
+        btnSubmit.innerHTML = 'Submitting...';
+        btnSubmit.disabled = true;
+
+        try {
+          const WEBHOOK_URL = import.meta.env.PUBLIC_GOOGLE_SHEETS_WEBHOOK || 'YOUR_WEBHOOK_URL_HERE';
+          
+          if (WEBHOOK_URL !== 'YOUR_WEBHOOK_URL_HERE') {
+            await fetch(WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: JSON.stringify(data),
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8',
+              }
+            });
+          } else {
+            console.warn("No webhook URL configured. Add PUBLIC_GOOGLE_SHEETS_WEBHOOK to your .env file.", data);
+          }
+        } catch (error) {
+          console.error('Error submitting form:', error);
+        } finally {
+          btnSubmit.innerHTML = originalText;
+          btnSubmit.disabled = false;
+        }
+
         // Clear saved progress on successful submission
         localStorage.removeItem('join_form_progress');
         localStorage.removeItem('join_form_step');

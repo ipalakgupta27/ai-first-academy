@@ -1465,23 +1465,52 @@ img {
      Quotes from the Maven reviews. The quote leads and the attribution sits
      under a rule, so the card reads as evidence rather than a card of copy. */
 
-.stories {
-    display: grid;
-    gap: 1.25rem;
-    margin: 3.5rem 0 0;
-    padding: 0;
-    list-style: none;
+.stories__marquee {
+    margin-top: 3.5rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg,
+            transparent,
+            #000 3rem,
+            #000 calc(100% - 3rem),
+            transparent);
+    mask-image: linear-gradient(90deg,
+            transparent,
+            #000 3rem,
+            #000 calc(100% - 3rem),
+            transparent);
 }
 
-@media (min-width: 768px) {
-    .stories {
-        grid-template-columns: repeat(3, 1fr);
+.stories__track {
+    display: flex;
+    width: max-content;
+    animation: stories-marquee 46s linear infinite;
+}
+
+/* Stop it while someone is reading a card or tabbing through one. */
+.stories__marquee:hover .stories__track,
+.stories__marquee:focus-within .stories__track {
+    animation-play-state: paused;
+}
+
+@keyframes stories-marquee {
+    to {
+        transform: translateX(-50%);
     }
+}
+
+.stories {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
 }
 
 .story {
     display: flex;
     flex-direction: column;
+    width: 23rem;
+    flex: none;
 }
 
 .story__quote {
@@ -1529,6 +1558,35 @@ img {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--electric);
+}
+
+/* Must sit after the rules above: the marquee's own declarations come later
+   in the file than the proof bar's, so an override placed up there would be
+   beaten on source order and the row would still scroll. */
+@media (prefers-reduced-motion: reduce) {
+    .stories__marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .stories__track {
+        animation: none;
+        width: 100%;
+    }
+
+    .stories {
+        flex-wrap: wrap;
+        margin-right: 0;
+    }
+
+    .stories[aria-hidden="true"] {
+        display: none;
+    }
+
+    .story {
+        width: auto;
+        flex: 1 1 18rem;
+    }
 }
 
 /* --- Flagship ------------------------------------------------------------
@@ -2761,5 +2819,25 @@ img {
     *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+}
+/* --- Scroll Animations ---------------------------------------------------- */
+
+[data-animate] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+[data-animate].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-animate] {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }

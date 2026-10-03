@@ -34,5 +34,49 @@ const { title, description } = Astro.props;
     <!-- Lives here rather than in each page: every page gets one, and it
          always lands outside the page's own <main>. -->
     <Footer />
+
+    <script>
+      // Intersection Observer for scroll animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      // Find all elements we want to animate (by adding data-animate attribute programmatically 
+      // based on typical wrapper classes, so we don't have to touch every single component)
+      const elementsToAnimate = document.querySelectorAll(`
+        .hero__inner > *,
+        .proof-bar .container > *,
+        .section__head > *,
+        .problem__cards > *,
+        .problem__close,
+        .problem__close-note,
+        .testimonial,
+        .flagship__split > *,
+        .founder > *,
+        .pillars > *,
+        .final-cta__inner > *
+      `);
+
+      elementsToAnimate.forEach((el, index) => {
+        el.setAttribute('data-animate', '');
+        // Optional stagger if we want items to come in slightly delayed
+        const delay = (index % 5) * 100;
+        if (delay > 0) {
+          (el as HTMLElement).style.transitionDelay = `${delay}ms`;
+        }
+        observer.observe(el);
+      });
+    </script>
   </body>
 </html>

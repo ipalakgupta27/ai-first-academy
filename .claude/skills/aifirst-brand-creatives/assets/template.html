@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  AI First Academy — creative template.
+
+  Copy this next to creative.css, swap the .stage--* class for the format you
+  need, and replace the content. Then render:
+
+    render.sh post.html post.png 1080x1350
+
+  Rules this file already obeys, and that you should not break:
+  · Everything inside .canvas is sized in em. 1em = 1% of the canvas width.
+  · The mark is inline SVG, not <img>, so it inherits its ground.
+  · One ground, one accent, one editorial clause. No gradients, no shadows.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI First Academy — creative</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="creative.css" />
+  </head>
+
+  <body class="bare">
+    <!-- Formats: stage--square (1080×1080) · stage--portrait (1080×1350)
+         stage--story (1080×1920) · stage--wide (1200×630) · stage--li (1200×1500) -->
+    <div class="stage stage--portrait">
+      <!-- Grounds: default paper · canvas--paper-2 · canvas--ink · canvas--electric -->
+      <article class="canvas canvas--ink">
+        <div class="canvas__grid" aria-hidden="true"></div>
+
+        <!-- The mark as a watermark, cropped off the edge. Drop it on a busy
+             layout — it is breathing room, not a required element. -->
+        <div class="canvas__seal" aria-hidden="true">
+          <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+            <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <path d="M20 7 L8 33" />
+              <path d="M20 7 L32 33" />
+              <path d="M11.23 26 H28.77" />
+            </g>
+            <circle cx="20" cy="7" r="3.6" fill="currentColor" />
+            <circle cx="8" cy="33" r="3.6" fill="currentColor" />
+            <circle cx="32" cy="33" r="3.6" fill="currentColor" />
+            <circle class="logo__node" cx="20" cy="26" r="3.6" />
+          </svg>
+        </div>
+
+        <!-- The two-tone edge: electric carries, lime punctuates. Top or bottom,
+             not both. -->
+        <div class="canvas__accent" aria-hidden="true"></div>
+
+        <div class="pad">
+          <header class="head-row">
+            <span class="lockup">
+              <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                  <path d="M20 7 L8 33" />
+                  <path d="M20 7 L32 33" />
+                  <path d="M11.23 26 H28.77" />
+                </g>
+                <circle cx="20" cy="7" r="3.6" fill="currentColor" />
+                <circle cx="8" cy="33" r="3.6" fill="currentColor" />
+                <circle cx="32" cy="33" r="3.6" fill="currentColor" />
+                <circle class="logo__node" cx="20" cy="26" r="3.6" />
+              </svg>
+              <span class="lockup__text">AI First <span>Academy</span></span>
+            </span>
+            <p class="slideno">01 / 05</p>
+          </header>
+
+          <!-- .center-y floats the block between the header and the foot.
+               Swap for .push to bottom-weight it, or drop both to top-align. -->
+          <div class="stack stack--lg center-y">
+            <p class="kicker kicker--lime">The eyebrow, five words</p>
+
+            <h1 class="head head--lg">
+              The claim in plain words,<br />
+              <span class="editorial">with one clause in the serif.</span>
+            </h1>
+
+            <p class="sub">
+              One sentence of support. What this actually means for someone who
+              does not write code.
+            </p>
+
+            <ul class="arrows">
+              <li>The first thing they walk away able to do</li>
+              <li>The second thing, in the same grammar</li>
+              <li>The third, and stop at three</li>
+            </ul>
+          </div>
+
+          <footer class="foot mt-3">
+            <p class="foot__handle">Learn it. Try it. Build with it.</p>
+            <p class="foot__meta">aifirstacademy.com</p>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

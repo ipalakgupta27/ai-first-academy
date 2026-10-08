@@ -1,0 +1,18 @@
+<!-- AI First Academy — the mark, as an "A" drawn as a node graph: one root
+     branching into three, with the accent node in the counter.
+
+     Strokes take currentColor so the mark inherits its ground. Only the accent
+     node is coloured, and creative.css swaps electric for lime on dark grounds.
+
+     Paste this inline (not via <img>) so currentColor and .logo__node work. -->
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M20 7 L8 33" />
+    <path d="M20 7 L32 33" />
+    <path d="M11.23 26 H28.77" />
+  </g>
+  <circle cx="20" cy="7" r="3.6" fill="currentColor" />
+  <circle cx="8" cy="33" r="3.6" fill="currentColor" />
+  <circle cx="32" cy="33" r="3.6" fill="currentColor" />
+  <circle class="logo__node" cx="20" cy="26" r="3.6" />
+</svg>

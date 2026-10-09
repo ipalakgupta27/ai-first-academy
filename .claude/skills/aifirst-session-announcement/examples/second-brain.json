@@ -1,0 +1,39 @@
+{
+  "slug": "second-brain-linkedin",
+  "title": "Second Brain session",
+  "top_tag": [
+    "Hands-on with",
+    "Claude"
+  ],
+  "pill": "Claude for Dummies \u00b7 Free",
+  "headline_plain": "Build your",
+  "headline_serif": "AI second brain.",
+  "hook": "Saved isn't the same as usable.",
+  "subline": "One place Claude can work from: your notes, docs and know-how.",
+  "material_label": "Your material",
+  "material": [
+    {
+      "icon": "notes",
+      "label": "Meeting notes"
+    },
+    {
+      "icon": "doc",
+      "label": "Strategy docs"
+    },
+    {
+      "icon": "chat",
+      "label": "Chats & drafts"
+    }
+  ],
+  "core_label": "What you build",
+  "ask_label": "Ask it anything",
+  "proof": "Answers from your own work",
+  "arrows": [
+    "What an AI second brain is, in plain English",
+    "Bring your notes, docs and know-how into one place",
+    "Use it on real work, week after week"
+  ],
+  "day": "Saturday",
+  "date": "October 10",
+  "core_big": "Your second\nbrain"
+}

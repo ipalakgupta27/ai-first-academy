@@ -35,6 +35,10 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
       <div class="header__actions">
         <a
           class="header__text-link"
+          href="/resources"
+          aria-current={isCurrent("/resources") ? "page" : undefined}>Free Resources</a>
+        <a
+          class="header__text-link"
           href="/about"
           aria-current={isCurrent("/about") ? "page" : undefined}>About</a>
         <a
@@ -79,6 +83,12 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
             </li>
           ))
         }
+        <li class="sheet__item">
+          <a class="sheet__link" href="/resources">
+            <span class="sheet__label">Free Resources</span>
+            <span class="sheet__blurb">Free lessons, live and recorded</span>
+          </a>
+        </li>
         <li class="sheet__item">
           <a class="sheet__link" href="/about">
             <span class="sheet__label">About</span>

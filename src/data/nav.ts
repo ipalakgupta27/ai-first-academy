@@ -45,6 +45,7 @@ export const footerNav: { title: string; items: { label: string; href: string }[
   {
     title: "Resources",
     items: [
+      { label: "Free Lessons", href: "/resources" },
       { label: "YouTube", href: links.youtube },
       { label: "Newsletter", href: links.substack },
       { label: "LinkedIn", href: links.linkedin },

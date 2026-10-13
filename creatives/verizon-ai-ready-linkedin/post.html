@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI First Academy — Verizon $70M AI-ready</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  :root { --cream:#f1ece0; --blue:#1f3df5; --blue-2:#9db0ff; --black:#101114; }
+  .poster { background:var(--cream); color:var(--black); }
+  .abs { position:absolute; }
+  .torn { }
+  .pmono { font-family:"JetBrains Mono", var(--font-pmono); }
+
+  .corner-l { left:calc(-2 * 1cqw); top:calc(-2 * 1cqw); width:calc(20 * 1cqw); height:calc(11 * 1cqw); background:var(--black); }
+  .corner-r { right:calc(-2 * 1cqw); top:calc(-2 * 1cqw); width:calc(22 * 1cqw); height:calc(7 * 1cqw); background:var(--black); }
+
+  .lockup-w { right:calc(6 * 1cqw); top:calc(9 * 1cqw); display:flex; align-items:center; gap:calc(0.7 * 1cqw); color:var(--black); }
+  .lockup-w svg { width:calc(3.4 * 1cqw); height:calc(3.4 * 1cqw); }
+  .lockup-w span { font-family:var(--font-display); font-weight:700; font-size:2.6em; letter-spacing:-0.03em; line-height:1; }
+  .lockup-w span i { font-style:normal; font-weight:400; }
+  .search { right:calc(6 * 1cqw); top:calc(15.2 * 1cqw); width:calc(36 * 1cqw); border:0.2em solid var(--blue); border-radius:1.2em; background:#e3e8ff; display:flex; justify-content:space-between; align-items:center; padding:calc(0.7 * 1cqw) calc(1.2 * 1cqw); font-family:var(--font-display); font-weight:500; font-size:1.9em; }
+  .search b { color:var(--blue); font-weight:600; }
+
+  .h1 { left:calc(5.5 * 1cqw); top:calc(9 * 1cqw); margin:0; font-family:var(--font-serif); font-weight:400; font-size:15em; line-height:0.86; letter-spacing:-0.02em; -webkit-text-stroke:0.018em var(--black); }
+  .h1 .dia { display:inline-block; width:0.16em; height:0.16em; background:var(--blue); transform:rotate(45deg); margin-left:0.1em; -webkit-text-stroke:0; }
+
+  .blurb { left:calc(5.5 * 1cqw); top:calc(38 * 1cqw); width:calc(41 * 1cqw); background:var(--blue); color:#fff; padding:calc(3 * 1cqw); font-family:var(--font-display); font-weight:500; font-size:2.35em; line-height:1.28; z-index:2; }
+  .blurb b { font-weight:700; }
+  .when { left:calc(53 * 1cqw); top:calc(38.5 * 1cqw); width:calc(41.5 * 1cqw); }
+  .when__big { margin:0; font-family:var(--font-display); font-weight:700; font-size:5em; letter-spacing:-0.035em; line-height:1; }
+  .when__big span { color:var(--blue); }
+  .when__sub { margin:calc(0.55 * 1cqw) 0 0; font-family:var(--font-display); font-weight:400; font-size:2.35em; line-height:1.3; }
+  .when hr { border:0; border-top:calc(0.22 * 1cqw) solid var(--black); margin:calc(1.2 * 1cqw) 0 0; }
+
+  /* collage */
+  .sq1 { left:calc(2 * 1cqw); top:calc(84 * 1cqw); width:calc(14 * 1cqw); height:calc(22 * 1cqw); background:var(--blue); }
+  .sq2 { left:calc(30 * 1cqw); top:calc(57 * 1cqw); width:calc(28 * 1cqw); height:calc(8 * 1cqw); background:var(--blue); }
+  .sq3 { right:calc(3 * 1cqw); top:calc(66 * 1cqw); width:calc(12 * 1cqw); height:calc(28 * 1cqw); background:var(--blue); }
+  .sq4 { left:calc(20 * 1cqw); top:calc(99 * 1cqw); width:calc(11 * 1cqw); height:calc(11 * 1cqw); background:var(--blue-2); opacity:.85; }
+  .sq5 { left:calc(62 * 1cqw); top:calc(99 * 1cqw); width:calc(12 * 1cqw); height:calc(9 * 1cqw); background:var(--blue-2); opacity:.8; }
+  .grid-l { left:calc(3 * 1cqw); top:calc(96 * 1cqw); width:calc(26 * 1cqw); height:calc(14 * 1cqw); background-image:linear-gradient(var(--black) 0.08em, transparent 0.08em), linear-gradient(90deg, var(--black) 0.08em, transparent 0.08em); background-size:4.2em 4.2em; opacity:.55; }
+  .grid-r { right:calc(3 * 1cqw); top:calc(54 * 1cqw); width:calc(22 * 1cqw); height:calc(16 * 1cqw); background-image:linear-gradient(var(--black) 0.08em, transparent 0.08em), linear-gradient(90deg, var(--black) 0.08em, transparent 0.08em); background-size:4.2em 4.2em; opacity:.45; }
+
+  .panel { left:calc(5.5 * 1cqw); top:calc(62 * 1cqw); width:calc(60 * 1cqw); height:calc(36 * 1cqw); background:var(--black); color:#fff; z-index:3; }
+  .panel__bar { position:absolute; left:calc(4.5 * 1cqw); top:calc(3.6 * 1cqw); display:flex; gap:calc(0.7 * 1cqw); }
+  .panel__bar i { width:calc(1.2 * 1cqw); height:calc(1.2 * 1cqw); border-radius:50%; background:rgba(255,255,255,.35); display:block; }
+  .panel__bar i:first-child { background:var(--blue-2); }
+  .panel__tag { position:absolute; right:calc(5 * 1cqw); top:calc(3 * 1cqw); font-size:1.55em; color:rgba(255,255,255,.55); }
+  .panel__stat { position:absolute; left:calc(26 * 1cqw); top:calc(9 * 1cqw); margin:0; font-family:var(--font-serif); font-size:13em; line-height:0.9; letter-spacing:0; }
+  .panel__stat span { color:var(--blue-2); }
+  .panel__cap { position:absolute; left:calc(5 * 1cqw); top:calc(27 * 1cqw); font-family:var(--font-display); font-weight:500; font-size:2.2em; line-height:1.3; color:rgba(255,255,255,.85); }
+  .panel__rows { position:absolute; right:calc(5 * 1cqw); top:calc(9 * 1cqw); width:calc(22 * 1cqw); display:flex; flex-direction:column; gap:calc(1.1 * 1cqw); }
+  .panel__rows div { display:flex; align-items:center; gap:calc(0.9 * 1cqw); font-size:1.75em; color:rgba(255,255,255,.8); }
+  .panel__rows div::before { content:""; width:calc(0.6 * 1cqw); height:calc(0.6 * 1cqw); background:var(--blue-2); transform:rotate(45deg); flex:none; }
+
+  .term { left:calc(3 * 1cqw); top:calc(56 * 1cqw); width:calc(30 * 1cqw); background:var(--black); color:#fff; padding:calc(3 * 1cqw) calc(3 * 1cqw) calc(3 * 1cqw) calc(3.2 * 1cqw); font-size:1.75em; line-height:1.55; z-index:4; transform:rotate(-1.6deg); }
+  .term em { font-style:normal; color:var(--blue-2); }
+
+  .json { right:calc(3 * 1cqw); top:calc(82 * 1cqw); width:calc(27 * 1cqw); background:var(--black); color:#fff; padding:calc(2.6 * 1cqw) calc(2.8 * 1cqw); font-size:1.55em; line-height:1.55; z-index:4; transform:rotate(1.5deg); }
+  .json em { font-style:normal; color:var(--blue-2); }
+
+  .tiny { left:calc(38 * 1cqw); top:calc(98 * 1cqw); width:calc(24 * 1cqw); background:var(--black); color:#fff; padding:calc(2.2 * 1cqw) calc(2.6 * 1cqw); font-size:1.75em; line-height:1.55; z-index:4; transform:rotate(-1deg); }
+
+  .flow { right:calc(5 * 1cqw); top:calc(57 * 1cqw); width:calc(34 * 1cqw); height:calc(22 * 1cqw); z-index:4; }
+  .flow .nd { position:absolute; width:calc(6.4 * 1cqw); height:calc(6.4 * 1cqw); border:0.2em solid var(--blue); background:#e3e8ff; border-radius:1.3em; display:grid; place-items:center; }
+  .flow .nd svg { width:calc(3.4 * 1cqw); height:calc(3.4 * 1cqw); stroke:var(--black); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .flow svg.lines { position:absolute; inset:0; width:100%; height:100%; stroke:var(--black); fill:none; stroke-width:calc(0.16 * 1cqw); }
+
+  .splat { z-index:5; }
+
+  .pcta { left:calc(5.5 * 1cqw); right:calc(5.5 * 1cqw); bottom:calc(4 * 1cqw); height:calc(11 * 1cqw); background:var(--black); color:#fff; z-index:6; display:flex; align-items:center; padding:0 calc(5.5 * 1cqw) 0 calc(5 * 1cqw); justify-content:space-between; }
+  .pcta p { margin:0; font-family:var(--font-display); font-weight:600; font-size:3.2em; letter-spacing:-0.025em; line-height:1.12; }
+  .pcta p span { color:var(--lime); }
+  .pcta small { display:block; margin-top:calc(0.35 * 1cqw); font-family:var(--font-sans); font-weight:400; font-size:0.42em; letter-spacing:0; color:rgba(255,255,255,.62); }
+  .pcta__arrow { width:calc(6.2 * 1cqw); height:calc(6.2 * 1cqw); border-radius:50%; background:#fff; color:var(--black); display:grid; place-items:center; flex:none; }
+  .pcta__arrow svg { width:calc(3 * 1cqw); height:calc(3 * 1cqw); stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .src { left:calc(6 * 1cqw); bottom:calc(1.6 * 1cqw); font-size:1.15em; color:rgba(16,17,20,.5); font-family:var(--font-sans); }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--li">
+<article class="canvas poster">
+
+  <div class="abs corner-l torn" data-j="1"></div>
+  <div class="abs corner-r torn" data-j="2"></div>
+
+  <div class="abs lockup-w">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+      <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" />
+      <circle cx="20" cy="26" r="3.6" fill="#1f3df5" />
+    </svg>
+    <span>AI First <i>Academy</i></span>
+  </div>
+  <div class="abs search"><span>+</span><b>AI SuperPractitioner</b><span style="width:calc(1.2 * 1cqw)"></span></div>
+
+  <h1 class="abs h1">AI is<br />already here<span class="dia"></span></h1>
+
+  <div class="abs blurb torn" data-j="3">Verizon is spending <b>$70M</b> to make Americans AI-ready. It tells you where AI is heading.</div>
+
+  <div class="abs when">
+    <p class="when__big">Oct 31<span>.</span></p>
+    <p class="when__sub">Next cohort. Built live, in front of you, on work you already do.</p>
+    <hr />
+  </div>
+
+  <div class="abs sq1"></div><div class="abs sq2"></div><div class="abs sq3"></div>
+  <div class="abs sq4"></div><div class="abs sq5"></div>
+  <div class="abs grid-l"></div><div class="abs grid-r"></div>
+
+  <div class="abs panel torn" data-j="4">
+    <div class="panel__bar"><i></i><i></i><i></i></div>
+    <div class="panel__tag pmono">verizon / ai-ready</div>
+    <p class="panel__stat">$70<span>M</span></p>
+    <div class="panel__cap">to get Americans<br />AI-ready.</div>
+    <div class="panel__rows" style="display:none">
+      <div>Your job</div><div>Education</div><div>Government</div><div>Your home</div><div>How business runs</div>
+    </div>
+  </div>
+
+  <div class="abs term torn pmono" data-j="5">$ python ai_ready.py<br />Loading signals…<br />&gt; investment: <em>$70M</em><br />&gt; scope: <em>everywhere</em><br />&gt; prompting only: <em>false</em></div>
+
+  <div class="abs flow">
+    <svg class="lines" viewBox="0 0 340 220" preserveAspectRatio="none">
+      <path d="M82 36 H148" /><path d="M148 36 l-6 -5 M148 36 l-6 5" />
+      <path d="M50 70 V128" /><path d="M50 128 l-5 -6 M50 128 l5 -6" />
+      <path d="M96 164 C170 164 190 110 232 110" /><path d="M232 110 l-8 -2 M232 110 l-7 6" />
+    </svg>
+    <div class="nd" style="left:0;top:0;"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
+    <div class="nd" style="left:calc(14.8 * 1cqw);top:0;"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8z"/></svg></div>
+    <div class="nd" style="left:0;top:calc(13.4 * 1cqw);"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+    <div class="nd" style="left:calc(23.6 * 1cqw);top:calc(9.4 * 1cqw);"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></div>
+  </div>
+
+  <div class="abs json torn pmono" data-j="6">{<br />&nbsp;"where": "everywhere",<br />&nbsp;"jobs": <em>true</em>,<br />&nbsp;"homes": <em>true</em>,<br />&nbsp;"just_prompting": <em>false</em><br />}</div>
+
+  <div class="abs tiny torn pmono" data-j="7">&gt; learn<br />&gt; build<br />&gt; use it at work</div>
+
+  <svg class="abs splat" style="left:calc(2 * 1cqw);top:calc(78 * 1cqw);width:calc(16 * 1cqw);height:calc(26 * 1cqw);" viewBox="0 0 160 260" fill="#1f3df5">
+    <circle cx="30" cy="40" r="9"/><circle cx="62" cy="20" r="4"/><circle cx="14" cy="92" r="5"/><circle cx="50" cy="110" r="13"/><circle cx="24" cy="150" r="7"/><circle cx="78" cy="150" r="3.5"/><circle cx="40" cy="196" r="10"/><circle cx="96" cy="215" r="5"/><circle cx="10" cy="230" r="4"/><circle cx="70" cy="70" r="3"/>
+  </svg>
+  <svg class="abs splat" style="right:calc(1 * 1cqw);top:calc(93 * 1cqw);width:calc(20 * 1cqw);height:calc(20 * 1cqw);" viewBox="0 0 200 200" fill="#1f3df5">
+    <circle cx="150" cy="60" r="12"/><circle cx="120" cy="30" r="5"/><circle cx="176" cy="104" r="7"/><circle cx="130" cy="120" r="16"/><circle cx="90" cy="90" r="4"/><circle cx="160" cy="160" r="9"/><circle cx="100" cy="170" r="5"/><circle cx="60" cy="140" r="3.5"/><circle cx="184" cy="30" r="4"/>
+  </svg>
+
+  <div class="abs pcta torn" data-j="8">
+    <p>Comment <span>“AI”</span> and we'll<br />send you the details.<small>AI SuperPractitioner · cohort starts October 31</small></p>
+    <div class="pcta__arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+</article>
+</div>
+<script>
+  // Torn paper edges: deterministic jagged clip-path per element.
+  function rng(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+  document.querySelectorAll('.torn').forEach(function(el){
+    var r=rng(+el.dataset.j*7919), n=34, pts=[], a=0.9;
+    function j(){return (r()*a).toFixed(2)}
+    var W=100,H=100;
+    for(var i=0;i<=n;i++) pts.push((i/n*100).toFixed(1)+'% '+j()+'%');
+    for(var i=1;i<=n/2;i++) pts.push((100-(r()*0.5)).toFixed(1)+'% '+(i/(n/2)*100).toFixed(1)+'%');
+    for(var i=n;i>=0;i--) pts.push((i/n*100).toFixed(1)+'% '+(100-r()*a*1.4).toFixed(2)+'%');
+    for(var i=n/2-1;i>=1;i--) pts.push((r()*0.5).toFixed(1)+'% '+(i/(n/2)*100).toFixed(1)+'%');
+    el.style.clipPath='polygon('+pts.join(',')+')';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI First Academy x RoleStack — bold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  .partners { display:flex; align-items:center; gap:1.6em; }
+  .partners__x { font-family:var(--font-display); font-size:2.4em; color:var(--lime); line-height:1; }
+  .partners__rs { display:flex; align-items:center; gap:0.7em; font-family:var(--font-display); font-weight:600; font-size:2.2em; letter-spacing:-0.03em; }
+  .partners__rs img { width:1.7em; height:1.7em; object-fit:contain; }
+  .pill-row { display:inline-flex; align-self:flex-start; padding:0.8em 1.6em; border:1px solid var(--on-ink-3); border-radius:var(--radius-pill); }
+  .pill-row .pill { font-size:1.15em; color:var(--lime); }
+  .pill-row .pill__dot { background:var(--lime); }
+  .hero { margin:0; font-family:var(--font-display); font-weight:700; font-size:41em; letter-spacing:-0.07em; line-height:0.82; color:var(--lime); }
+  .hero sup { font-size:0.42em; vertical-align:top; position:relative; top:0.06em; margin-right:0.05em; letter-spacing:0; }
+  .tri { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2em; }
+  .tri > div { padding-block:2.2em !important; border:1px solid var(--on-ink-3); border-radius:1.4em; padding:1.8em 1.6em; background:rgba(255,255,255,0.05); }
+  .tri__n { margin:0 0 0.8em; font-family:var(--font-mono, ui-monospace, monospace); font-size:1.2em; letter-spacing:0.14em; color:var(--lime); }
+  .tri__t { margin:0; font-family:var(--font-display); font-weight:600; font-size:2.1em; letter-spacing:-0.02em; line-height:1.15; }
+  .banner { display:flex; align-items:center; justify-content:space-between; gap:2em; background:var(--lime); color:var(--ink); border-radius:1.8em; padding:2.8em 3.4em; }
+  .banner__title { margin:0; font-family:var(--font-display); font-size:3.4em; font-weight:700; letter-spacing:-0.03em; line-height:1.05; }
+  .banner__note { margin:0; text-align:right; font-size:1.7em; line-height:1.5; opacity:0.75; }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--li">
+<article class="canvas canvas--ink">
+  <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+  <div class="canvas__accent" aria-hidden="true"></div>
+  <div class="pad" style="padding:4.6em 6.5em 5em;">
+    <header class="head-row">
+      <span class="lockup">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+          <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" />
+          <circle class="logo__node" cx="20" cy="26" r="3.6" />
+        </svg>
+        <span class="lockup__text">AI First <span>Academy</span></span>
+      </span>
+      <div class="partners"><span class="partners__x">&times;</span><span class="partners__rs"><img src="rolestack-logo.png" alt="" />RoleStack</span></div>
+    </header>
+
+    <div class="pill-row" style="margin-top:3em;"><p class="pill"><span class="pill__dot"></span>New partner &middot; Upcoming cohort</p></div>
+
+    <p class="hero" style="margin-top:0.12em;"><sup>$</sup>100</p>
+
+    <h1 class="head" style="font-size:5.8em;margin-top:0.4em;letter-spacing:-0.035em;line-height:1.05;">
+      in free Premium credits,<br /><span class="editorial" style="color:var(--lime);font-size:1.04em;">for every learner.</span>
+    </h1>
+    <p class="sub" style="font-size:2.1em;margin-top:0.9em;">One month of RoleStack Premium, so your job search runs on AI while you learn it.</p>
+
+    <div class="tri" style="margin-top:3em;">
+      <div><p class="tri__n">01</p><p class="tri__t">Find roles and apply</p></div>
+      <div><p class="tri__n">02</p><p class="tri__t">Automate outreach</p></div>
+      <div><p class="tri__n">03</p><p class="tri__t">Prepare for interviews</p></div>
+    </div>
+
+    <div class="banner" style="margin-top:auto;">
+      <p class="banner__title">Interviews guaranteed<br />for active users.</p>
+      <p class="banner__note">During your $100<br />of Premium access.</p>
+    </div>
+  </div>
+</article>
+</div>
+</body>
+</html>

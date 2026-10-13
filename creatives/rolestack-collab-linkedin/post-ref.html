@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI First Academy x RoleStack — announcement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  .ic { width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .partners { display:flex; align-items:center; gap:1.8em; }
+  .partners__x { font-family:var(--font-display); font-weight:700; font-size:4em; line-height:1; color:var(--ink); }
+  .partners__rs { display:flex; align-items:center; gap:0.6em; font-family:var(--font-display); font-weight:600; font-size:2.7em; letter-spacing:-0.035em; }
+  .partners__rs img { width:1.5em; height:1.5em; object-fit:contain; }
+  .cols { display:grid; grid-template-columns:0.92fr 1.08fr; gap:3em; margin-top:4em; }
+  .gift { border:1px solid var(--rule); border-radius:1.8em; background:var(--electric-tint); padding:3.4em 2.8em; display:flex; flex-direction:column; gap:0.2em; }
+  .gift__get { margin:0; font-family:var(--font-display); font-weight:600; font-size:1.3em; letter-spacing:0.18em; text-transform:uppercase; color:var(--electric); }
+  .gift__num { margin:0; font-family:var(--font-display); font-weight:700; font-size:9em; letter-spacing:-0.06em; line-height:0.95; color:var(--electric); }
+  .gift__num sup { font-size:0.45em; vertical-align:top; position:relative; top:0.1em; margin-right:0.03em; }
+  .gift__t { margin:0.1em 0 0; font-family:var(--font-display); font-weight:600; font-size:2.5em; letter-spacing:-0.025em; }
+  .gift__n { margin:0.35em 0 0; font-size:1.55em; color:var(--ink-2); }
+  .can { margin:3em 0 1.3em; }
+  .can__list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1.7em; }
+  .can__list li { display:flex; align-items:center; gap:1em; font-size:2.1em; color:var(--ink); }
+  .can__ic { width:1.9em; height:1.9em; border-radius:0.6em; background:var(--electric-tint); color:var(--electric); display:grid; place-items:center; flex:none; }
+  .can__ic .ic { width:1.05em; height:1.05em; }
+  .app-wrap { position:relative; padding-top:0; display:flex; flex-direction:column; }
+  .app { flex:1; }
+  .app { border:1px solid var(--rule); border-radius:1.6em; background:var(--paper); display:grid; grid-template-columns:13.5em 1fr; overflow:hidden; }
+  .app__side { background:var(--paper-2); border-right:1px solid var(--rule); padding:1.6em 1.1em; display:flex; flex-direction:column; gap:0.35em; }
+  .app__brand { display:flex; align-items:center; gap:0.5em; font-family:var(--font-display); font-weight:600; font-size:1.55em; letter-spacing:-0.03em; margin-bottom:1em; }
+  .app__brand img { width:1.5em; height:1.5em; }
+  .app__nav { display:flex; align-items:center; gap:0.7em; padding:0.65em 0.7em; border-radius:0.7em; font-size:1.25em; color:var(--ink-2); white-space:nowrap; }
+  .app__nav .ic { font-size:1.1em; color:var(--ink-3); }
+  .app__nav--on { background:var(--electric-tint); color:var(--electric); font-weight:600; }
+  .app__nav--on .ic { color:var(--electric); }
+  .app__main { padding:3.4em 2.2em 12em; display:flex; flex-direction:column; gap:0.5em; }
+  .app__title { margin:0; font-family:var(--font-display); font-weight:600; font-size:2.1em; letter-spacing:-0.025em; }
+  .app__sub { margin:0; font-size:1.3em; color:var(--ink-3); }
+  .app__input { margin-top:1em; border:1px solid var(--rule); border-radius:0.8em; padding:1em 1.1em; font-size:1.3em; color:var(--ink-3); }
+  .app__btn { margin-top:0.6em; align-self:stretch; text-align:center; background:var(--electric); color:var(--paper); border-radius:0.8em; padding:0.95em; font-family:var(--font-display); font-weight:600; font-size:1.35em; }
+  .badge { position:absolute; top:0; right:1.2em; display:flex; align-items:center; gap:0.8em; background:var(--electric); color:var(--paper); border-radius:1.2em; padding:0.9em 1.5em; z-index:2; }
+  .badge .ic { font-size:2.4em; color:var(--lime); }
+  .badge__n { margin:0; font-family:var(--font-display); font-weight:700; font-size:2.6em; letter-spacing:-0.03em; line-height:1; }
+  .badge__t { margin:0.15em 0 0; font-family:var(--font-display); font-weight:600; font-size:1.15em; letter-spacing:0.14em; text-transform:uppercase; }
+  .guar { position:absolute; left:2em; right:1.6em; bottom:2.4em; z-index:2; display:flex; align-items:center; gap:1.2em; background:var(--ink); color:var(--paper); border-radius:1.4em; padding:1.5em 1.8em; }
+  .guar__ic { width:2.6em; height:2.6em; border-radius:50%; background:var(--lime); color:var(--ink); display:grid; place-items:center; flex:none; }
+  .guar__ic .ic { width:1.5em; height:1.5em; stroke-width:2.4; }
+  .guar p { margin:0; font-size:1.5em; line-height:1.4; color:var(--on-ink-1); }
+  .guar b { color:var(--paper); font-weight:600; }
+  .glow { position:absolute; right:0; bottom:0; width:100%; height:62%; pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 65% at 100% 100%, rgba(31,61,245,0.55) 0%, rgba(31,61,245,0) 70%),
+      radial-gradient(ellipse 80% 75% at 85% 100%, rgba(31,61,245,0.16) 0%, rgba(31,61,245,0) 70%); }
+  .pad { position:relative; z-index:1; }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--li">
+<article class="canvas">
+  <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="canvas__accent" aria-hidden="true"></div>
+  <div class="pad" style="padding:4.6em 6.5em 4.6em;">
+    <header class="head-row">
+      <div class="partners">
+        <span class="lockup" style="font-size:1.25em;">
+          <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+            <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" />
+            <circle class="logo__node" cx="20" cy="26" r="3.6" />
+          </svg>
+          <span class="lockup__text">AI First <span>Academy</span></span>
+        </span>
+        <span class="partners__x">&times;</span>
+        <span class="partners__rs"><img src="rolestack-logo.png" alt="" />RoleStack</span>
+      </div>
+    </header>
+
+    <p class="kicker" style="margin-top:4em;">New cohort partnership</p>
+    <h1 class="head" style="font-size:6.5em;margin-top:0.4em;letter-spacing:-0.04em;line-height:1.04;">
+      AI First Academy is now<br />partnering with <span class="editorial hl" style="font-size:1.04em;">RoleStack.</span>
+    </h1>
+    <p class="sub" style="font-size:2.3em;margin-top:1em;max-width:30em;">As part of our upcoming cohort, every learner gets <b style="color:var(--ink);font-weight:600;">$100 in free credits</b> for 1 month of RoleStack Premium.</p>
+
+    <div class="cols">
+      <div>
+        <div class="gift">
+          <p class="gift__get">Get</p>
+          <p class="gift__num"><sup>$</sup>100</p>
+          <p class="gift__t">in free credits</p>
+          <p class="gift__n">for 1 month of RoleStack Premium</p>
+        </div>
+        <p class="kicker kicker--plain can">What you can do with RoleStack</p>
+        <ul class="can__list">
+          <li><span class="can__ic"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></span>Automate your job search</li>
+          <li><span class="can__ic"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Streamline applications</li>
+          <li><span class="can__ic"><svg class="ic" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span>Scale your outreach</li>
+          <li><span class="can__ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Prepare for interviews</li>
+          <li><span class="can__ic"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>Refine your CV</li>
+        </ul>
+      </div>
+
+      <div class="app-wrap">
+                <div class="app">
+          <div class="app__side">
+            <div class="app__brand"><img src="rolestack-logo.png" alt="" />RoleStack</div>
+            <div class="app__nav app__nav--on"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</div>
+            <div class="app__nav"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Jobs</div>
+            <div class="app__nav"><svg class="ic" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>Outreach</div>
+            <div class="app__nav"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>Applications</div>
+            <div class="app__nav"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Interviews</div>
+            <div class="app__nav"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Resume</div>
+          </div>
+          <div class="app__main">
+            <p class="app__title">Your AI Career Copilot</p>
+            <p class="app__sub">Find jobs. Apply. Get interviews. Faster.</p>
+            <div class="app__input">What kind of role are you looking for?</div>
+            <div class="app__btn">Let's go &rarr;</div>
+          </div>
+        </div>
+        <div class="guar">
+          <span class="guar__ic"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <p><b>For active users,</b> RoleStack also guarantees interviews during your $100 of Premium access.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot" style="margin-top:auto;">
+      <p class="foot__handle">Learn it. Try it. Build with it.</p>
+      <p class="foot__meta">aifirstacademy.com</p>
+    </footer>
+  </div>
+</article>
+</div>
+</body>
+</html>

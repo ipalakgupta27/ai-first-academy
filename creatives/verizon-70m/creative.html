@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Verizon $70M · LinkedIn creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #ffffff;
+    --cream: #fbfaf6;
+    --ink: #14151a;
+    --ink-2: #3d4048;
+    --ink-3: #6b6e78;
+    --rule: #e7e5df;
+    --electric: #1f3df5;
+    --electric-tint: #e6e9ff;
+    --lime: #d8f24b;
+    --amber: #f5b73d;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { width: 1080px; height: 1350px; }
+
+  body {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 55% at 70% 18%, #000 20%, transparent 75%);
+  }
+
+  .frame { position: relative; padding: 48px 64px 0; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .brand span { font-weight: 400; color: var(--ink-3); }
+  .tag {
+    font-family: var(--mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase;
+    border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 16px;
+  }
+
+  /* headline */
+  .head { display: grid; grid-template-columns: 1fr 300px; gap: 24px; margin-top: 36px; align-items: start; }
+  .kicker { font-family: var(--display); font-size: 44px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+  .vz { display: inline-block; height: 50px; width: auto; margin-right: 10px; vertical-align: -6px; }
+  .money {
+    position: relative; display: inline-block; margin: 6px 0 4px;
+    font-family: var(--display); font-size: 116px; font-weight: 700; letter-spacing: -.06em; line-height: .95;
+  }
+  .money::before {
+    content: ""; position: absolute; left: -10px; right: -16px; bottom: 6px; height: 46px;
+    background: var(--lime); border-radius: 10px; transform: rotate(-1.5deg); z-index: -1;
+  }
+  .money small { font-size: 58px; letter-spacing: -.04em; }
+  .after { font-family: var(--display); font-size: 44px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+  .after em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 54px; color: var(--electric); letter-spacing: -.01em; }
+
+  .note {
+    position: relative; margin-top: 18px; padding: 26px 26px 24px;
+    background: var(--paper); border: 1.5px solid var(--ink); border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--ink); transform: rotate(2deg);
+  }
+  .note p { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.15; }
+  .note p + p { margin-top: 10px; }
+  .note .hi { background: linear-gradient(transparent 60%, rgba(31,61,245,.2) 60%); }
+  .note::after {
+    content: ""; position: absolute; left: 40px; bottom: -14px; width: 24px; height: 24px;
+    background: var(--paper); border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+    transform: rotate(45deg);
+  }
+
+  /* everywhere */
+  .label {
+    display: flex; align-items: center; gap: 14px; margin-top: 34px;
+    font-family: var(--mono); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+  }
+  .label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+  .h2 { margin-top: 8px; font-family: var(--display); font-size: 34px; font-weight: 600; letter-spacing: -.03em; }
+  .h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 42px; }
+
+  .places { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 16px; }
+  .place {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 12px; height: 150px;
+    padding: 20px 18px; border-radius: 20px; border: 1px solid rgba(0,0,0,.06);
+  }
+  .place svg { flex: none; width: 40px; height: 40px; }
+  .place span { font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .p1 { background: var(--electric-tint); }
+  .p2 { background: #f1f9cc; }
+  .p3 { background: #fdf0d6; }
+  .p4 { background: #ffe6e1; }
+  .p5 { background: #e8f3ef; }
+
+  /* beyond prompting */
+  .beyond { display: grid; grid-template-columns: 330px 1fr; gap: 32px; margin-top: 16px; align-items: end; }
+  .beyond__copy p { font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+  .beyond__copy p + p { margin-top: 14px; }
+  .beyond__copy strong { color: var(--ink); font-weight: 600; }
+
+  .stairs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: end; height: 270px; }
+  .step {
+    position: relative; display: flex; flex-direction: column; justify-content: flex-start;
+    padding: 14px 11px; border-radius: 14px 14px 4px 4px; background: var(--ink); color: var(--paper);
+  }
+  .step b { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .1em; color: rgba(255,255,255,.55); }
+  .step strong { margin-top: 6px; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .step span { margin-top: 4px; font-size: 12.5px; line-height: 1.3; color: rgba(255,255,255,.7); }
+  .s1 { height: 42%; background: var(--paper); color: var(--ink); border: 1.5px dashed var(--ink-3); }
+  .s1 b { color: var(--ink-3); } .s1 span { color: var(--ink-3); }
+  .s2 { height: 56%; }
+  .s3 { height: 71%; }
+  .s4 { height: 86%; }
+  .s5 { height: 100%; background: var(--electric); }
+  .stop {
+    position: absolute; left: 50%; top: -46px; transform: translateX(-50%) rotate(-4deg); white-space: nowrap;
+    font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-2);
+  }
+  .stop::after { content: "↓"; display: block; text-align: center; font-family: var(--sans); font-style: normal; font-size: 16px; }
+
+  /* cta */
+  .cta {
+    position: absolute; left: 64px; right: 64px; bottom: 76px;
+    display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;
+    padding: 28px 36px; border-radius: 28px; background: var(--ink); color: var(--paper); overflow: hidden;
+  }
+  .cta::before {
+    content: ""; position: absolute; inset: 0; opacity: .08;
+    background-image:
+      linear-gradient(to right, #fff 1px, transparent 1px),
+      linear-gradient(to bottom, #fff 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .cta > * { position: relative; }
+  .cta h3 { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+  .cta h3 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; color: var(--lime); }
+  .cta p { margin-top: 10px; max-width: 560px; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.72); }
+  .date { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+  .date::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+  .pill {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 22px 28px; border-radius: 22px; background: var(--lime); color: var(--ink); text-align: center;
+  }
+  .pill small { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .pill strong { font-family: var(--display); font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+
+  .foot {
+    position: absolute; left: 64px; right: 64px; bottom: 30px;
+    display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3);
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+
+  <div class="frame">
+    <div class="top">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <g stroke="#14151a" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+          <circle cx="20" cy="7" r="3.6" fill="#14151a" /><circle cx="8" cy="33" r="3.6" fill="#14151a" /><circle cx="32" cy="33" r="3.6" fill="#14151a" /><circle cx="20" cy="26" r="3.6" fill="#1f3df5" />
+        </svg>
+        AI First <span>Academy</span>
+      </div>
+      <div class="tag">AI in the news</div>
+    </div>
+
+    <div class="head">
+      <div>
+        <p class="kicker"><img class="vz" src="verizon-logo.svg" alt="Verizon" /> is investing</p>
+        <p class="money">$70<small> MILLION</small></p>
+        <p class="after">to make Americans <em>AI-ready.</em></p>
+      </div>
+      <div class="note">
+        <p>AI isn't coming tomorrow.</p>
+        <p><span class="hi">It's already here.</span></p>
+        <p>And it's going to be everywhere.</p>
+      </div>
+    </div>
+
+    <p class="label">Where it's heading</p>
+    <h2 class="h2">AI will be <em>everywhere</em> —</h2>
+
+    <div class="places">
+      <div class="place p1">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#14151a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="11" width="30" height="20" rx="2.5"/><path d="M4 37h40l-3-6H7z"/><path d="M19 22l3 3 6-6" stroke="#1f3df5"/></svg>
+        <span>In your jobs</span>
+      </div>
+      <div class="place p2">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#14151a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v9c0 3 5 6 12 6s12-3 12-6v-9"/><path d="M44 18v11"/></svg>
+        <span>In education</span>
+      </div>
+      <div class="place p3">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#14151a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 41h36M9 41V24M17 41V24M31 41V24M39 41V24M6 24h36"/><path d="M12 24a12 9 0 0 1 24 0"/><path d="M24 15V7l6 2-6 2"/></svg>
+        <span>In government</span>
+      </div>
+      <div class="place p4">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#14151a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22L24 8l18 14"/><path d="M11 18v22h26V18"/><path d="M20 40V29h8v11"/></svg>
+        <span>In your homes</span>
+      </div>
+      <div class="place p5">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#14151a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="18" height="33" rx="1.5"/><path d="M26 18h14v23H26"/><path d="M13 15h3M19 15h2M13 22h3M19 22h2M13 29h3M19 29h2M31 25h4M31 32h4M4 41h40"/></svg>
+        <span>In how businesses operate</span>
+      </div>
+    </div>
+
+    <p class="label">The part most people miss</p>
+    <h2 class="h2">There's a lot more to AI than <em>prompting.</em></h2>
+
+    <div class="beyond">
+      <div class="beyond__copy">
+        <p>Knowing how to prompt is step one. The real gains come from what you build on top of it.</p>
+        <p><strong>The question now:</strong> how well can you use AI in the work you already do?</p>
+      </div>
+
+      <div class="stairs">
+        <div class="step s1"><span class="stop">most people stop here</span><b>01</b><strong>Prompting</strong><span>Ask and answer</span></div>
+        <div class="step s2"><b>02</b><strong>Context</strong><span>Briefs and your own files</span></div>
+        <div class="step s3"><b>03</b><strong>Building</strong><span>Docs, decks and tools</span></div>
+        <div class="step s4"><b>04</b><strong>Workflows</strong><span>Skills that repeat the job</span></div>
+        <div class="step s5"><b>05</b><strong>Agents</strong><span>Hand off whole tasks</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>That's what we build in <em>AI SuperPractitioner.</em></h3>
+      <p>No templates and goodbye. We build live, right in front of you, so you see how AI actually fits into real work.</p>
+      <p class="date">Next cohort starts October 31</p>
+    </div>
+    <div class="pill">
+      <small>Comment</small>
+      <strong>“AI”</strong>
+      <small>for details →</small>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Source: Verizon $70M AI-readiness investment, via BELatina newswire</span>
+    <span>Keyuri Anand · AI First Academy</span>
+  </div>
+</body>
+</html>

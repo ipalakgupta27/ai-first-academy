@@ -1,0 +1,40 @@
+{
+  "slug": "verizon-70m",
+  "title": "Verizon $70M",
+  "company": { "name": "Verizon", "logo": "verizon-logo.svg", "logo_height": 50 },
+  "kicker": "is investing",
+  "figure": "$70",
+  "figure_unit": "MILLION",
+  "after_plain": "to make Americans",
+  "after_serif": "AI-ready.",
+  "quote": ["AI isn't coming tomorrow.", "It's already here.", "And it's going to be everywhere."],
+  "quote_highlight": 1,
+  "tiles_label": "Where it's heading",
+  "tiles_title_plain": "AI will be",
+  "tiles_title_serif": "everywhere",
+  "tiles": [
+    { "icon": "jobs", "label": "In your jobs" },
+    { "icon": "education", "label": "In education" },
+    { "icon": "government", "label": "In government" },
+    { "icon": "home", "label": "In your homes" },
+    { "icon": "business", "label": "In how businesses operate" }
+  ],
+  "ladder_label": "The part most people miss",
+  "ladder_title_plain": "There's a lot more to AI than",
+  "ladder_title_serif": "prompting.",
+  "ladder_body": "Knowing how to prompt is step one. The real gains come from what you build on top of it.",
+  "ladder_question_lead": "The question now:",
+  "ladder_question": "how well can you use AI in the work you already do?",
+  "stop_note": "most people stop here",
+  "steps": [
+    { "title": "Prompting", "desc": "Ask and answer" },
+    { "title": "Context", "desc": "Briefs and your own files" },
+    { "title": "Building", "desc": "Docs, decks and tools" },
+    { "title": "Workflows", "desc": "Skills that repeat the job" },
+    { "title": "Agents", "desc": "Hand off whole tasks" }
+  ],
+  "cta_date": "Next cohort starts October 31",
+  "comment_word": "AI",
+  "source": "Verizon $70M AI-readiness investment, via BELatina newswire",
+  "byline": "Keyuri Anand"
+}

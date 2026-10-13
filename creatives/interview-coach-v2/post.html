@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Interview Coach with GrokBot: Practice Out Loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  /* Creative-specific layout only. Tokens come from creative.css; all sizes in em. */
+  .flow { display: grid; grid-template-columns: 1fr 2.4em 0.8fr 2.4em 1fr; align-items: stretch; gap: 0; }
+  .flow__arrow { align-self: center; text-align: center; font-size: 2.4em; color: var(--electric); line-height: 1; }
+  .panel { border: 1px solid var(--rule); border-radius: 1.6em; background: var(--paper-2); padding: 1.8em; display: flex; flex-direction: column; gap: 1em; }
+  .panel--center { background: var(--paper); align-items: center; justify-content: center; text-align: center; gap: 1.2em; }
+  .panel--center svg { width: 8em; height: 8em; color: var(--ink); }
+  .panel__label { font-family: var(--font-display); font-size: 1.1em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+  .panel--center .panel__label { color: var(--electric); font-size: 1.25em; line-height: 1.5; }
+  .row { display: flex; align-items: center; gap: 0.9em; background: var(--paper); border: 1px solid var(--rule); border-radius: 1em; padding: 0.95em 1.1em; font-size: 1.55em; color: var(--ink-2); }
+  .row svg { width: 1.2em; height: 1.2em; flex: none; color: var(--ink-3); }
+  .answer { display: grid; gap: 1em; background: var(--paper); border: 1px solid var(--rule); border-radius: 1em; padding: 1.3em 1.2em; }
+  .answer .chips-lite { display: flex; gap: 0.6em; }
+  .answer .chips-lite i { display: block; width: 4.2em; height: 1.2em; border-radius: 999px; background: var(--electric-tint); }
+  .answer .chips-lite i + i { background: var(--electric); opacity: 0.35; width: 3.4em; }
+  .wave { display: flex; align-items: center; justify-content: space-between; height: 5.6em; }
+  .wave i { display: block; width: 0.55em; border-radius: 999px; background: var(--electric); }
+  .wave i:nth-child(3n) { background: var(--ink); }
+  .wave i:nth-child(5n) { background: var(--lime); }
+  .verdict { display: flex; align-items: center; gap: 0.8em; background: var(--ink); color: var(--paper); border-radius: 1em; padding: 1em 1.1em; font-family: var(--font-display); font-size: 1.4em; font-weight: 500; letter-spacing: -0.01em; }
+  .verdict svg { width: 1.2em; height: 1.2em; color: var(--lime); flex: none; }
+  .when { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 1.9em; border-block: 1px solid var(--rule); }
+  .when > div { display: flex; align-items: center; gap: 1.1em; padding-inline: 1.6em; }
+  .when > div:first-child { padding-left: 0; }
+  .when > div + div { border-left: 1px solid var(--rule); }
+  .when__icon { width: 4.2em; height: 4.2em; border-radius: 1.1em; background: var(--electric-tint); display: grid; place-items: center; flex: none; }
+  .when__icon svg { width: 2.2em; height: 2.2em; color: var(--electric); }
+  .when__big { margin: 0; font-family: var(--font-display); font-size: 2.5em; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .when__small { margin: 0.4em 0 0; font-size: 1.5em; color: var(--ink-3); }
+  .host__name { margin: 0; font-family: var(--font-display); font-size: 2em; font-weight: 600; letter-spacing: -0.02em; }
+  .host__bio { margin: 0.35em 0 0; font-size: 1.4em; color: var(--ink-3); line-height: 1.45; }
+  .bar-cta { display: flex; align-items: center; justify-content: space-between; gap: 2em; background: var(--ink); color: var(--paper); border-radius: 1.6em; padding: 3em 3em; }
+  .bar-cta__title { margin: 0; font-family: var(--font-display); font-size: 3.6em; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .bar-cta__link { margin: 0.5em 0 0; font-family: var(--font-display); font-size: 1.8em; font-weight: 500; color: var(--lime); }
+  .bar-cta__note { margin: 0; text-align: right; font-size: 1.55em; line-height: 1.5; color: var(--on-ink-1); }
+  .with { font-family: var(--font-display); font-size: 1.2em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+  .with b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--li">
+  <article class="canvas">
+    <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+    <div class="canvas__accent" aria-hidden="true"></div>
+
+    <div class="pad" style="padding-block: 5em 5.5em; gap: 3.4em;">
+      <header class="head-row">
+        <span class="lockup">
+          <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+            <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" /><circle class="logo__node" cx="20" cy="26" r="3.6" />
+          </svg>
+          <span class="lockup__text">AI First <span>Academy</span></span>
+        </span>
+        <p class="with">Live with <b>GrokBot</b></p>
+      </header>
+
+      <div class="stack" style="gap:1.3em;">
+        <p class="pill"><span class="pill__dot"></span>Free lightning session</p>
+        <h1 class="head" style="font-size:7em; line-height:1.02;">Practice your answers<br /><span class="editorial hl" style="font-size:1.08em;">out loud.</span></h1>
+        <div>
+          <p class="head head--sm" style="font-size:3em;">Knowing your answer isn't the same as saying it.</p>
+          <p class="sub" style="margin-top:0.4em;">A live mock-interview partner you can talk to, with feedback on how you sound.</p>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="panel">
+          <p class="panel__label">Your prep</p>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Job posting</div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Written answers</div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Session notes</div>
+        </div>
+        <div class="flow__arrow">&rarr;</div>
+        <div class="panel panel--center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" style="width:9em;height:9em;"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg>
+          <p class="panel__label">Mock interview<br />partner</p>
+        </div>
+        <div class="flow__arrow">&rarr;</div>
+        <div class="panel">
+          <p class="panel__label" style="color:var(--electric)">Hear it back</p>
+          <div class="answer">
+            <div class="wave">
+              <i style="height:1.2em"></i><i style="height:2.4em"></i><i style="height:3.8em"></i><i style="height:2.2em"></i><i style="height:4.6em"></i><i style="height:3em"></i><i style="height:5.2em"></i><i style="height:2.8em"></i><i style="height:4em"></i><i style="height:1.8em"></i><i style="height:3.4em"></i><i style="height:2em"></i><i style="height:4.4em"></i><i style="height:2.6em"></i><i style="height:1.4em"></i>
+            </div>
+            <div class="chips-lite"><i></i><i></i></div>
+          </div>
+          <div class="verdict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Feedback on your delivery</div>
+        </div>
+      </div>
+
+      <ul class="arrows" style="gap:0.7em;">
+        <li style="font-size:2em;">Run a realistic mock interview, answering out loud</li>
+        <li style="font-size:2em;">Get feedback on your delivery, not just your content</li>
+        <li style="font-size:2em;">Build a practice loop you can repeat before every interview</li>
+      </ul>
+
+      <div class="when">
+        <div>
+          <span class="when__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+          <div><p class="when__big">Saturday</p><p class="when__small">October 3</p></div>
+        </div>
+        <div>
+          <span class="when__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <div><p class="when__big">9:00 AM PST</p><p class="when__small">Pacific Time</p></div>
+        </div>
+        <div>
+          <span class="when__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg></span>
+          <div><p class="when__big">45 minutes</p><p class="when__small">Free on Zoom</p></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="host__name">Hosted by Keyuri Anand</p>
+        <p class="host__bio">Founder, AI First Academy &amp; Practiko.ai &middot; Ex-Clio, Guidewire, SAP &middot; 2,000+ professionals trained</p>
+      </div>
+
+      <div class="bar-cta">
+        <div>
+          <p class="bar-cta__title">Save your seat</p>
+          <p class="bar-cta__link">Registration link in the post</p>
+        </div>
+        <p class="bar-cta__note">Can't make it live?<br />Register to get the recording.</p>
+      </div>
+    </div>
+  </article>
+</div>
+</body>
+</html>

@@ -1,0 +1,1240 @@
+/* ==========================================================================
+   AI FIRST ACADEMY — SOCIAL CREATIVE SYSTEM
+   The artboard layer. Tokens are lifted verbatim from src/styles/brand.css;
+   everything below them is what a feed graphic needs that a web page does not.
+
+   HOW THE ARTBOARDS SCALE
+   Every canvas is a fixed-ratio box whose own font-size is one percent of its
+   width (1cqw, measured against .stage). So 1em is always 1% of the canvas:
+   the whole layout is written once in em and holds at 1080px, at 1200px, and
+   at 2x export scale. Never write px inside a canvas.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS — identical to brand.css. Do not invent values outside this list.
+   -------------------------------------------------------------------------- */
+
+:root {
+    /* Surfaces */
+    --paper: #ffffff;
+    --paper-2: #fafafa;
+    --paper-3: #f5f5f5;
+
+    /* Ink */
+    --ink: #14151a;
+    --ink-2: #3d4048;
+    --ink-3: #6b6e78;
+    --rule: #e5e5e5;
+
+    /* Accents */
+    --electric: #1f3df5;
+    --electric-dark: #1730c4;
+    --electric-tint: #e6e9ff;
+    --lime: #d8f24b;
+    --amber: #f5b73d;
+
+    /* Type */
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Radii */
+    --radius-sm: 0.75rem;
+    --radius: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-pill: 999px;
+
+    /* On ink, paper at these opacities is the only way to tint text.
+       Never use --ink-2 / --ink-3 on a dark ground. */
+    --on-ink-1: rgba(255, 255, 255, 0.72);
+    --on-ink-2: rgba(255, 255, 255, 0.55);
+    --on-ink-3: rgba(255, 255, 255, 0.14);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper-3);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Export pages carry one artboard and no scroll of their own. */
+body.bare {
+    background: none;
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   2. STAGE + CANVAS
+   Pick one .stage--* size. The stage sets the pixel width and the canvas
+   ratio; the canvas sets the em.
+   -------------------------------------------------------------------------- */
+
+.stage {
+    container-type: inline-size;
+    margin-inline: auto;
+}
+
+/* 1080 × 1080 — Instagram / LinkedIn square. */
+.stage--square {
+    width: 1080px;
+}
+
+.stage--square .canvas {
+    aspect-ratio: 1 / 1;
+}
+
+/* 1080 × 1350 — Instagram 4:5. The default: most feed real estate per post. */
+.stage--portrait {
+    width: 1080px;
+}
+
+.stage--portrait .canvas {
+    aspect-ratio: 1080 / 1350;
+}
+
+/* 1080 × 1920 — Stories, Reels covers. */
+.stage--story {
+    width: 1080px;
+}
+
+.stage--story .canvas {
+    aspect-ratio: 1080 / 1920;
+}
+
+/* 1200 × 630 — OG image, link preview on LinkedIn / X / Facebook. */
+.stage--wide {
+    width: 1200px;
+}
+
+.stage--wide .canvas {
+    aspect-ratio: 1200 / 630;
+}
+
+/* 1200 × 1500 — LinkedIn native portrait. */
+.stage--li {
+    width: 1200px;
+}
+
+.stage--li .canvas {
+    aspect-ratio: 1200 / 1500;
+}
+
+.canvas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    font-size: 1cqw;
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+/* --- Grounds --------------------------------------------------------------
+   Paper is the default and the right choice for most things. Ink is the
+   stop-the-scroll ground — use it for the one post in a set that must land.
+   Electric is for a single number or a single line, never for paragraphs. */
+
+.canvas--paper-2 {
+    background-color: var(--paper-2);
+}
+
+.canvas--ink {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.canvas--electric {
+    background-color: var(--electric);
+    color: var(--paper);
+}
+
+/* --- Texture, seal, accent rule ------------------------------------------ */
+
+/* The drafting-table grid, as on the site's heroes. */
+.canvas__grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    background-size: 2.6em 2.6em;
+}
+
+/* On a dark ground the grid has to be drawn in light, not dark. */
+.canvas--ink .canvas__grid,
+.canvas--electric .canvas__grid {
+    opacity: 0.09;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+}
+
+.canvas__grid--fade {
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+/* The mark blown up as a watermark, cropped off an edge — a graphic, not a
+   logo placement. Put the <svg> mark inside it. */
+.canvas__seal {
+    position: absolute;
+    right: -10em;
+    bottom: -8em;
+    width: 56em;
+    height: 56em;
+    opacity: 0.045;
+    color: currentColor;
+    pointer-events: none;
+}
+
+.canvas__seal--right {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+}
+
+/* Paper swallows the watermark; ink holds it, so it needs pulling back or it
+   starts competing with the copy sitting over it. */
+.canvas--ink .canvas__seal,
+.canvas--electric .canvas__seal {
+    opacity: 0.03;
+}
+
+.canvas__seal svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* At watermark scale the coloured node reads as a stray disc. Flatten it. */
+.canvas__seal .logo__node {
+    fill: currentColor;
+}
+
+/* The brand's signature edge: electric carries, lime punctuates, 2:1. */
+.canvas__accent {
+    flex: none;
+    height: 0.75em;
+    background-image: linear-gradient(to right,
+            var(--electric) 0 66%,
+            var(--lime) 66% 100%);
+}
+
+/* --- Body padding -------------------------------------------------------- */
+
+.pad {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 6.5em;
+}
+
+/* Stories lose the top and bottom to platform UI. */
+.canvas--story .pad,
+.stage--story .pad {
+    padding: 11em 6.5em 13em;
+}
+
+.pad--center {
+    justify-content: center;
+}
+
+.pad--tight {
+    padding: 5em;
+}
+
+/* --------------------------------------------------------------------------
+   3. LOCKUP + FOOT
+   Every creative is signed once, at the top or the bottom, never both.
+   -------------------------------------------------------------------------- */
+
+.lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9em;
+    flex: none;
+    color: inherit;
+    text-decoration: none;
+}
+
+.lockup svg {
+    width: 3.1em;
+    height: 3.1em;
+    flex: none;
+}
+
+.lockup__text {
+    font-family: var(--font-display);
+    font-size: 1.9em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* "AI First Academy" — the second word is always lighter. */
+.lockup__text span {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* On ink the accent node switches to lime: electric all but vanishes there. */
+.canvas--ink .logo__node,
+.canvas--electric .logo__node {
+    fill: var(--lime);
+}
+
+.logo__node {
+    fill: var(--electric);
+}
+
+/* Head row: lockup left, kicker or slide number right. */
+.head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+    flex: none;
+}
+
+/* The closing line. Handle left, philosophy or URL right. */
+.foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2em;
+    flex: none;
+    margin-top: auto;
+    padding-top: 2.2em;
+    border-top: 1px solid var(--rule);
+}
+
+.canvas--ink .foot,
+.canvas--electric .foot {
+    border-top-color: var(--on-ink-3);
+}
+
+.foot__handle {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.foot__meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.3em;
+    color: var(--ink-3);
+}
+
+.canvas--ink .foot__meta,
+.canvas--electric .foot__meta {
+    color: var(--lime);
+}
+
+/* --------------------------------------------------------------------------
+   4. TYPE
+   Space Grotesk carries headlines. Inter carries copy. Instrument Serif is
+   an accent on one clause, never a whole line and never a paragraph.
+   -------------------------------------------------------------------------- */
+
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    margin: 0;
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 1.25em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.kicker::before {
+    content: "";
+    width: 2.6em;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.4;
+    flex: none;
+}
+
+/* Inside a card, four leading dashes read as noise. */
+.kicker--plain::before {
+    display: none;
+}
+
+.kicker--lime {
+    color: var(--lime);
+}
+
+.kicker--electric {
+    color: var(--electric);
+}
+
+.canvas--ink .kicker,
+.canvas--electric .kicker {
+    color: var(--on-ink-2);
+}
+
+/* Both accent kickers resolve to lime on ink — the standing swap, not a
+   collision. Electric on ink is unreadable, so asking for it gets the accent
+   that works rather than silently falling back to grey. */
+.canvas--ink .kicker--lime,
+.canvas--ink .kicker--electric,
+.canvas--electric .kicker--lime {
+    color: var(--lime);
+}
+
+.head {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+.head--xl {
+    font-size: 7.4em;
+    letter-spacing: -0.038em;
+}
+
+.head--lg {
+    font-size: 5.8em;
+}
+
+.head--md {
+    font-size: 4.3em;
+    line-height: 1.1;
+}
+
+.head--sm {
+    font-size: 3.2em;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+/* The restrained editorial accent. One clause per creative, maximum. */
+.editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.sub {
+    margin: 0;
+    font-size: 2.1em;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+}
+
+.copy {
+    margin: 0;
+    font-size: 1.8em;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+}
+
+.meta {
+    margin: 0;
+    font-size: 1.4em;
+    color: var(--ink-3);
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-size: 1.3em;
+    font-variant-numeric: tabular-nums;
+    color: var(--electric);
+}
+
+.canvas--ink .sub,
+.canvas--ink .copy {
+    color: var(--on-ink-1);
+}
+
+.canvas--ink .meta,
+.canvas--electric .meta {
+    color: var(--on-ink-2);
+}
+
+.canvas--electric .sub,
+.canvas--electric .copy {
+    color: var(--on-ink-1);
+}
+
+.canvas--ink .mono {
+    color: var(--lime);
+}
+
+/* Highlight band. Sized in em so it sits in the same place on a 7.4em
+   headline as on body copy. */
+.band-blue,
+.band-lime {
+    background-repeat: no-repeat;
+    background-size: 100% 0.34em;
+    background-position: 0 0.7em;
+}
+
+.band-blue {
+    background-image: linear-gradient(rgba(31, 61, 245, 0.22), rgba(31, 61, 245, 0.22));
+}
+
+.band-lime {
+    background-image: linear-gradient(rgba(216, 242, 75, 0.7), rgba(216, 242, 75, 0.7));
+}
+
+/* On ink the paper-tuned bands vanish, so they are re-mixed, not dropped. */
+.canvas--ink .band-blue {
+    background-image: linear-gradient(rgba(58, 88, 255, 0.55), rgba(58, 88, 255, 0.55));
+}
+
+.canvas--ink .band-lime {
+    background-image: linear-gradient(rgba(216, 242, 75, 0.85), rgba(216, 242, 75, 0.85));
+    color: var(--ink);
+}
+
+/* On ink, lime as text is often better than lime as a band. */
+.hl {
+    color: var(--electric);
+}
+
+.canvas--ink .hl,
+.canvas--electric .hl {
+    color: var(--lime);
+}
+
+/* Vertical rhythm between stacked blocks. */
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6em;
+}
+
+.stack--lg {
+    gap: 2.6em;
+}
+
+.stack--sm {
+    gap: 0.9em;
+}
+
+.mt-1 {
+    margin-top: 1.2em;
+}
+
+.mt-2 {
+    margin-top: 2.2em;
+}
+
+.mt-3 {
+    margin-top: 3.4em;
+}
+
+/* Pin a block to the bottom of the pad. */
+.push {
+    margin-top: auto;
+}
+
+/* Float a block in the space between the header row and the foot. The safest
+   default composition: the eye lands mid-frame, nothing crowds the edges. */
+.center-y {
+    margin-block: auto;
+}
+
+/* .foot also claims the slack with its own auto margin, so a pad holding both
+   would split the free space three ways and the "centred" block would sit
+   high. When something is centred, the foot stops competing for it. */
+.pad:has(.center-y)>.foot {
+    margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. SURFACES
+   -------------------------------------------------------------------------- */
+
+.card {
+    border: 1px solid var(--rule);
+    border-radius: 1.6em;
+    background-color: var(--paper-2);
+    padding: 2.6em;
+}
+
+.card--paper {
+    background-color: var(--paper);
+}
+
+.card--tint {
+    background-color: rgba(230, 233, 255, 0.6);
+    border-color: rgba(31, 61, 245, 0.25);
+}
+
+.card--ink {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+.canvas--ink .card {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: var(--on-ink-3);
+}
+
+.chip {
+    display: inline-block;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    background-color: var(--paper-2);
+    padding: 0.7em 1.4em;
+    font-size: 1.5em;
+    color: var(--ink-2);
+}
+
+.canvas--ink .chip {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--on-ink-3);
+    color: var(--on-ink-1);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The cohort pill: a live dot and a date. The reason to act now. */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8em;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--electric);
+}
+
+.pill__dot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background-color: currentColor;
+    flex: none;
+}
+
+.canvas--ink .pill {
+    color: var(--lime);
+}
+
+/* Hairline grid: a 1px gap over a rule-coloured bed draws every divider, so
+   no cell needs borders of its own. */
+.cells {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 1.4em;
+    background-color: var(--rule);
+}
+
+.cells--2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cells--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cells>li {
+    background-color: var(--paper);
+    padding: 2.2em;
+}
+
+.cells h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.9em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.cells p {
+    margin: 0.5em 0 0;
+    font-size: 1.6em;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+
+.canvas--ink .cells {
+    border-color: var(--on-ink-3);
+    background-color: var(--on-ink-3);
+}
+
+.canvas--ink .cells>li {
+    background-color: var(--ink);
+}
+
+.canvas--ink .cells p {
+    color: var(--on-ink-1);
+}
+
+/* --------------------------------------------------------------------------
+   6. INFOGRAPHIC PARTS
+   -------------------------------------------------------------------------- */
+
+/* --- Arrow list — the site's "what you build" list ---------------------- */
+.arrows {
+    display: grid;
+    gap: 1.1em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.arrows>li {
+    position: relative;
+    padding-left: 2.2em;
+    font-size: 1.9em;
+    line-height: 1.45;
+    color: var(--ink-2);
+}
+
+.arrows>li::before {
+    content: "\2192";
+    position: absolute;
+    left: 0;
+    color: var(--electric);
+}
+
+.canvas--ink .arrows>li {
+    color: var(--on-ink-1);
+}
+
+.canvas--ink .arrows>li::before {
+    color: var(--lime);
+}
+
+/* --- Numbered steps — mono numerals, ruled rows ------------------------- */
+.steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps>li {
+    display: grid;
+    grid-template-columns: 3.2em 1fr;
+    gap: 0 1.6em;
+    align-items: baseline;
+    padding-block: 1.6em;
+    border-top: 1px solid var(--rule);
+}
+
+.steps>li:last-child {
+    border-bottom: 1px solid var(--rule);
+}
+
+.steps__num {
+    font-family: var(--font-mono);
+    font-size: 1.4em;
+    font-variant-numeric: tabular-nums;
+    color: var(--electric);
+}
+
+.steps__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2.1em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.steps__body {
+    grid-column: 2;
+    margin: 0.3em 0 0;
+    font-size: 1.6em;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+
+.canvas--ink .steps>li {
+    border-color: var(--on-ink-3);
+}
+
+.canvas--ink .steps__num {
+    color: var(--lime);
+}
+
+.canvas--ink .steps__body {
+    color: var(--on-ink-1);
+}
+
+/* --- Stat row — equal columns, hairline dividers ------------------------ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding-top: 2.2em;
+    border-top: 1px solid var(--rule);
+}
+
+.stats--2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.stats>div {
+    padding-inline: 1.6em;
+}
+
+.stats>div:first-child {
+    padding-left: 0;
+}
+
+.stats>div+div {
+    border-left: 1px solid var(--rule);
+}
+
+/* A stat row under a list that already closes with a rule would draw two
+   hairlines a stack-gap apart. The list's own rule is the divider. */
+.steps+.stats,
+.cells+.stats {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.stats dt {
+    font-family: var(--font-display);
+    font-size: 1.15em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.stats dd {
+    margin: 0.6em 0 0;
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.canvas--ink .stats,
+.canvas--ink .stats>div+div {
+    border-color: var(--on-ink-3);
+}
+
+.canvas--ink .stats dt {
+    color: var(--on-ink-2);
+}
+
+/* --- The one big number ------------------------------------------------- */
+.bignum {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 13em;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+}
+
+/* --- Compare: what it is / what it isn't -------------------------------- */
+.compare {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3em;
+}
+
+.compare__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.compare__list>li {
+    display: flex;
+    gap: 0.8em;
+    padding-top: 1.1em;
+    margin-top: 1.1em;
+    border-top: 1px solid var(--rule);
+    font-size: 1.7em;
+    line-height: 1.45;
+    color: var(--ink-2);
+}
+
+.compare__list--yes>li::before {
+    content: "\2192";
+    color: var(--electric);
+    flex: none;
+}
+
+.compare__list--no>li::before {
+    content: "\2715";
+    color: var(--ink-3);
+    flex: none;
+}
+
+.canvas--ink .compare__list>li {
+    border-color: var(--on-ink-3);
+    color: var(--on-ink-1);
+}
+
+.canvas--ink .compare__list--yes>li::before {
+    color: var(--lime);
+}
+
+.canvas--ink .compare__list--no>li::before {
+    color: var(--on-ink-2);
+}
+
+/* --- Bars — a proportion, not a chart ----------------------------------- */
+.bars {
+    display: grid;
+    gap: 1.6em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bars__label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.6em;
+    font-family: var(--font-display);
+    font-size: 1.7em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.bars__track {
+    margin-top: 0.7em;
+    height: 1.1em;
+    border-radius: var(--radius-pill);
+    background-color: var(--rule);
+    overflow: hidden;
+}
+
+.bars__fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background-color: var(--electric);
+}
+
+/* Series order, when more than one is genuinely needed. */
+.bars__fill--2 {
+    background-color: var(--ink);
+}
+
+.bars__fill--3 {
+    background-color: var(--amber);
+}
+
+.canvas--ink .bars__track {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.canvas--ink .bars__fill {
+    background-color: var(--lime);
+}
+
+.canvas--ink .bars__fill--2 {
+    background-color: var(--paper);
+}
+
+/* --- The node motif ----------------------------------------------------
+   YOU ├── THINK ├── RESEARCH ├── CREATE ├── AUTOMATE └── BUILD
+   The brand's own diagram: AI isn't one tool, it's a system around you.
+   Reach for this before inventing a new diagram. */
+
+.motif__root {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.7em 1.4em;
+    border-radius: var(--radius-pill);
+    background-color: var(--ink);
+}
+
+.canvas--ink .motif__root {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.motif__dot {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background-color: var(--lime);
+}
+
+.motif__root-label {
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--paper);
+}
+
+.motif__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.motif__list li {
+    display: grid;
+    grid-template-columns: 2.6em 1fr;
+}
+
+.motif__tick {
+    position: relative;
+}
+
+.motif__tick::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 1em;
+    width: 1.5em;
+    height: 1px;
+    background-color: var(--rule);
+}
+
+.motif__tick::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1em;
+    width: 1px;
+    background-color: var(--rule);
+}
+
+.motif__list li:first-child .motif__tick::after {
+    top: -0.8em;
+}
+
+.motif__list li:last-child .motif__tick::after {
+    bottom: 50%;
+}
+
+.canvas--ink .motif__tick::before,
+.canvas--ink .motif__tick::after {
+    background-color: var(--on-ink-3);
+}
+
+.motif__row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2em 1.1em;
+    flex-wrap: wrap;
+    padding-block: 1.1em;
+}
+
+.motif__label {
+    font-family: var(--font-display);
+    font-size: 1.7em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.motif__note {
+    font-size: 1.5em;
+    color: var(--ink-3);
+}
+
+.canvas--ink .motif__note {
+    color: var(--on-ink-2);
+}
+
+/* --- Quote — the serif carries it, attribution under a rule ------------- */
+.quote {
+    margin: 0;
+}
+
+.quote__text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 3.6em;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+}
+
+.quote__attr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    margin: 2.4em 0 0;
+    padding-top: 1.6em;
+    border-top: 1px solid var(--rule);
+}
+
+.quote__name {
+    font-family: var(--font-display);
+    font-size: 1.7em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.quote__role {
+    font-size: 1.5em;
+    color: var(--ink-3);
+}
+
+.canvas--ink .quote__attr {
+    border-color: var(--on-ink-3);
+}
+
+.canvas--ink .quote__role {
+    color: var(--on-ink-2);
+}
+
+/* --- Carousel slide number --------------------------------------------- */
+.slideno {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.4em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+}
+
+.canvas--ink .slideno {
+    color: var(--on-ink-2);
+}
+
+/* "Swipe" cue on every slide but the last. */
+.swipe {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--electric);
+}
+
+.canvas--ink .swipe {
+    color: var(--lime);
+}
+
+/* --- CTA button — flat, no shadow, no gradient -------------------------- */
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 1.2em 2.2em;
+    border-radius: var(--radius-pill);
+    background-color: var(--electric);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.7em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+.cta--ink {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.cta--inverse {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+.cta--lime {
+    background-color: var(--lime);
+    color: var(--ink);
+}
+
+/* --- Portrait / photo frame -------------------------------------------- */
+.shot {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 1.6em;
+    background-color: var(--paper-2);
+}
+
+.shot--4x5 {
+    aspect-ratio: 4 / 5;
+}
+
+.shot--1x1 {
+    aspect-ratio: 1 / 1;
+}
+
+.shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.canvas--ink .shot {
+    border-color: var(--on-ink-3);
+}
+
+/* --- Split layouts ----------------------------------------------------- */
+.split {
+    display: grid;
+    gap: 3.4em;
+    flex: 1;
+    align-items: center;
+}
+
+.split--even {
+    grid-template-columns: 1fr 1fr;
+}
+
+.split--copy {
+    grid-template-columns: 1.15fr 0.85fr;
+}
+
+.split--shot {
+    grid-template-columns: 0.85fr 1.15fr;
+}

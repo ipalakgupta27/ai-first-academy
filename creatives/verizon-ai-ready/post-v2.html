@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Verizon $70M AI-Ready (Dark, Landscape)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="assets/nation.js"></script>
+<style>
+  :root {
+    --bg: #04090a;
+    --green: #3df58a;
+    --green-2: #19c76a;
+    --text: #f4f7f5;
+    --text-2: rgba(244, 247, 245, 0.74);
+    --line: rgba(61, 245, 138, 0.28);
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: none; overflow: hidden; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .stage { container-type: inline-size; width: 1200px; }
+  .canvas { position: relative; width: 100%; aspect-ratio: 100 / 92; overflow: hidden; font-size: 1cqw; color: var(--text); background:
+      radial-gradient(60em 40em at 78% 28%, rgba(25, 199, 106, 0.22), transparent 70%),
+      radial-gradient(50em 30em at 10% 100%, rgba(25, 199, 106, 0.08), transparent 70%),
+      var(--bg); }
+  .canvas::before { content: ""; position: absolute; inset: 0; opacity: 0.5; pointer-events: none;
+      background-image: linear-gradient(to right, rgba(61,245,138,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(61,245,138,0.05) 1px, transparent 1px);
+      background-size: 2.6em 2.6em; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 100%); mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 100%); }
+
+  .hero-art { position: absolute; right: -2em; top: 1em; width: 62em; height: 52em; }
+  .hero-art svg { width: 100%; height: 100%; overflow: visible; }
+
+  .col { position: absolute; left: 5em; top: 4.4em; width: 56em; }
+  .logo { display: block; height: 5.6em; width: auto; }
+  .h1 { margin: 1.1em 0 0; font-family: var(--font-display); font-weight: 600; font-size: 4.6em; line-height: 1.08; letter-spacing: -0.03em; }
+  .h1 .num { color: var(--green); background: linear-gradient(90deg, #4dff8f, #1fd070); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.2em; font-weight: 700; }
+  .lede { margin: 0.9em 0 0; font-size: 2.1em; line-height: 1.4; color: var(--text-2); }
+  .rule { width: 6em; height: 0.25em; border-radius: 99px; background: var(--green); margin: 1.5em 0 0; }
+  .everywhere { position: absolute; left: calc(5em / 2.35); top: calc(48em / 2.35); width: calc(60em / 2.35); text-shadow: 0 0 1em #04090a, 0 0 0.6em #04090a; margin: 0; font-family: var(--font-display); font-size: 2.35em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+
+  .icons { position: absolute; left: 5em; top: 54.6em; width: 62em; display: grid; grid-template-columns: repeat(5, auto); align-items: start; }
+  .icons > div { padding: 0 1.4em; text-align: center; border-left: 1px solid var(--line); }
+  .icons > div:first-child { border-left: 0; padding-left: 0; text-align: left; }
+  .icons svg { width: 4.6em; height: 4.6em; color: var(--green); display: block; margin-bottom: 0.7em; }
+  .icons > div:first-child svg { margin-left: 0; }
+  .icons > div:not(:first-child) svg { margin-inline: auto; }
+  .icons span { font-size: 1.6em; line-height: 1.35; display: block; color: var(--text); }
+
+  .note { position: absolute; left: 5em; top: 66.5em; width: 62.4em; height: 9.5em; display: flex; align-items: center; gap: 2em; padding: 0 2.4em; border: 1px solid var(--line); border-radius: 1.2em; background: linear-gradient(90deg, rgba(25,199,106,0.16), rgba(25,199,106,0.04)); }
+  .note svg { width: 6em; height: 6em; color: var(--green); flex: none; }
+  .note b { display: block; font-family: var(--font-display); font-size: 2.1em; font-weight: 600; letter-spacing: -0.02em; }
+  .note p { margin: 0.25em 0 0; font-size: 1.6em; line-height: 1.35; color: var(--text-2); }
+
+  .cohort { position: absolute; left: 71.6em; top: 54.2em; width: 25.4em; border-left: 1px solid var(--line); padding-left: 2.2em; }
+  .cohort .small { margin: 0; font-size: 1.55em; color: var(--text-2); }
+  .cohort h2 { margin: 0.15em 0 0.5em; font-family: var(--font-display); font-size: 2.2em; line-height: 1.05; white-space: nowrap; font-weight: 700; letter-spacing: -0.03em; color: var(--green); }
+  .cohort p.body { margin: 0; font-size: 1.4em; line-height: 1.45; color: var(--text); }
+  .cohort p.body b { color: var(--green); font-weight: 600; }
+
+  .foot { position: absolute; left: 5em; right: 4em; top: 80.6em; }
+  .foot__row { display: grid; grid-template-columns: 0.95fr 1.7fr 1fr; align-items: center; border-top: 1px solid var(--line); padding-top: 1.2em; }
+  .foot__row > div { display: flex; align-items: center; gap: 1em; padding-inline: 1.4em; font-size: 1.5em; }
+  .foot__row > div:first-child { padding-left: 0; }
+  .foot__row > div + div { border-left: 1px solid var(--line); }
+  .foot__row svg { width: 2.4em; height: 2.4em; color: var(--green); flex: none; }
+  .foot__row b { color: var(--green); font-weight: 600; }
+  .foot__row .tags { font-size: 1.25em; line-height: 1.5; color: var(--text-2); }
+  .src { position: absolute; left: 5em; bottom: 2.3em; margin: 0; font-size: 1.15em; color: var(--text-2); opacity: 0.8; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="canvas">
+
+    <div class="hero-art" aria-hidden="true">
+      <svg id="art" viewBox="0 0 620 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <filter id="glowBig" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" /></filter>
+          <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="0.35" stop-color="#fff" stop-opacity="1" /><stop offset="1" stop-color="#fff" stop-opacity="1" /></linearGradient>
+          <mask id="skyMask"><rect x="0" y="0" width="620" height="520" fill="url(#skyFade)" /></mask>
+          <linearGradient id="mapFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a1c" /><stop offset="1" stop-color="#051610" /></linearGradient>
+        </defs>
+        <g id="sky" opacity="0.8" mask="url(#skyMask)"></g>
+        <g transform="translate(20 20)">
+          <path id="mapGlow" fill="none" stroke="#3df58a" stroke-width="6" opacity="0.55" filter="url(#glowBig)" />
+          <path id="map" fill="url(#mapFill)" stroke="#3df58a" stroke-width="1.6" filter="url(#glow)" />
+          <g id="net"></g>
+          <g id="core" transform="translate(300 150)">
+            <circle r="86" fill="none" stroke="#3df58a" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle r="70" fill="none" stroke="#3df58a" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="3 6" />
+            <circle r="56" fill="rgba(4,20,12,0.7)" stroke="#3df58a" stroke-width="2" filter="url(#glow)" />
+            <text y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="#7dffb2" filter="url(#glow)">AI</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="col">
+      <img class="logo" src="assets/verizon-white.svg" alt="Verizon" />
+      <h1 class="h1">Verizon is spending<br /><span class="num">$70M</span> to make<br />Americans AI-ready.</h1>
+      <p class="lede">This isn't just another headline.<br />It tells you where AI is heading.</p>
+      <div class="rule"></div>
+    </div>
+
+    <p class="everywhere">AI is already here. And it's going to be everywhere.</p>
+
+    <div class="icons">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M11 13v2h2v-2"/></svg><span>In your<br />jobs</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5M22 9v6"/></svg><span>In education</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span>In government</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg><span>In your<br />homes</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 10h3a1 1 0 0 1 1 1v10M3 21h18M8.5 8h3M8.5 12h3M8.5 16h3"/></svg><span>In how businesses<br />operate</span></div>
+    </div>
+
+    <div class="note">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="10"/><path d="M24 13v22M24 18c-4-4-9-2-9 2 0 2 1 3 2 4-2 1-3 3-2 5 1 3 5 4 9 1M24 18c4-4 9-2 9 2 0 2-1 3-2 4 2 1 3 3 2 5-1 3-5 4-9 1M17 24h7M31 24h-7"/></svg>
+      <div><b>It's not just about prompting.</b><p>There is a lot more to learn. The real question is how well you can use AI in the work you already do.</p></div>
+    </div>
+
+    <div class="cohort">
+      <p class="small">That's exactly what we're working on in</p>
+      <h2>AI SuperPractitioner.</h2>
+      <p class="body">We're not giving you templates and sending you on your way. We show you how to <b>build things live</b>, right in front of you, so you can see how AI actually fits into real work.</p>
+    </div>
+
+    <div class="foot">
+      <div class="foot__row">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg><span>Next cohort starts <b>October 31.</b></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg><span style="font-size:0.8em;line-height:1.35;">Want to become an AI leader?<br />Comment <b>&ldquo;AI&rdquo;</b> and we'll send you the details.</span></div>
+        <div class="tags">#AI &nbsp;#Claude &nbsp;#Productivity<br />#KnowledgeManagement &nbsp;#AITools</div>
+      </div>
+    </div>
+    <p class="src">Source - belatina.com/noticias-newswire &middot; Verizon announces $70M investment</p>
+  </article>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // --- US map from us-atlas, fit to 580 x 330 ---
+  var nation = topojson.feature(NATION, NATION.objects.nation); if (nation.type === "FeatureCollection") nation = nation.features[0]; nation = {type:"Feature", geometry: nation.geometry};
+  var g = nation.geometry; nation = {type:"Feature", geometry:{type:"MultiPolygon", coordinates: g.coordinates.filter(function(p){var c=p[0][0]; return c[0] > -128 && c[1] < 50 && c[1] > 24;})}};
+  var proj = d3.geoAlbers().fitSize([580, 330], nation);
+  var d = d3.geoPath(proj)(nation);
+  var map = document.getElementById("map"); map.setAttribute("d", d);
+  document.getElementById("mapGlow").setAttribute("d", d);
+
+  // --- network nodes inside the outline ---
+  var pts = [], tries = 0;
+  while (pts.length < 95 && tries++ < 4000) {
+    var x = rnd() * 580, y = rnd() * 330, p = new DOMPoint(x, y);
+    if (map.isPointInFill(p)) {
+      var cx = x - 280, cy = y - 130; // keep clear of the AI core
+      if (cx * cx + cy * cy > 90 * 90 && pts.every(function (q) { return Math.hypot(q[0] - x, q[1] - y) > 20; })) pts.push([x, y]);
+    }
+  }
+  var net = document.getElementById("net");
+  pts.forEach(function (a, i) {
+    pts.map(function (b, j) { return [j, Math.hypot(a[0] - b[0], a[1] - b[1])]; })
+      .filter(function (o) { return o[0] > i && o[1] < 70; })
+      .sort(function (u, v) { return u[1] - v[1]; }).slice(0, 2)
+      .forEach(function (o) { var b = pts[o[0]]; el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#3df58a", "stroke-opacity": 0.45, "stroke-width": 0.9 }, net); });
+  });
+  pts.forEach(function (a) {
+    var big = rnd() > 0.78;
+    el("circle", { cx: a[0], cy: a[1], r: big ? 3.4 : 2, fill: big ? "#b9ffd5" : "#3df58a", filter: "url(#glow)" }, net);
+  });
+  // a few long-range arcs into the core
+  [[150, 190], [440, 220], [250, 60], [470, 90]].forEach(function (a) {
+    el("line", { x1: a[0], y1: a[1], x2: 300, y2: 150, stroke: "#3df58a", "stroke-opacity": 0.35, "stroke-width": 1 }, net);
+  });
+
+  // --- skyline ---
+  var sky = document.getElementById("sky"), x0 = 0;
+  while (x0 < 620) {
+    var w = 18 + rnd() * 30, h = 50 + Math.pow(rnd(), 1.6) * 190, y = 520 - h;
+    el("rect", { x: x0, y: y, width: w, height: h, fill: "#06140f", stroke: "#2fd884", "stroke-opacity": 0.35, "stroke-width": 0.8 }, sky);
+    for (var wy = y + 8; wy < 515; wy += 9) for (var wx = x0 + 4; wx < x0 + w - 4; wx += 7) {
+      if (rnd() > 0.6) el("rect", { x: wx, y: wy, width: 3, height: 4, fill: rnd() > 0.85 ? "#e8fff2" : "#3df58a", opacity: 0.35 + rnd() * 0.5 }, sky);
+    }
+    x0 += w + 2 + rnd() * 6;
+  }
+})();
+</script>
+</body>
+</html>

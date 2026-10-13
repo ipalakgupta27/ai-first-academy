@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AI First Academy — Claude for Dummies: Build an AI Team That Runs Your Week (email)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  /* Layout-only additions: brand tokens and em only. 1em = 1% of 1200px = 12px. */
+  .ic { width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .top-tag { margin:0; display:flex; align-items:center; gap:0.9em; font-family:var(--font-display); font-size:1.15em; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-3); }
+  .top-tag b { color:var(--ink); font-weight:700; }
+  .top-icon { width:2.8em; height:2.8em; flex:none; }
+  .pill-row { display:inline-flex; align-self:flex-start; align-items:center; padding:0.7em 1.5em; border:1px solid var(--rule); border-radius:var(--radius-pill); background:var(--paper); }
+  .pill-row .pill { font-size:1.1em; }
+  .left { position:relative; z-index:2; width:56em; display:flex; flex-direction:column; flex:1; }
+  .when { display:flex; align-items:center; gap:2.2em; margin:0; }
+  .when span { display:inline-flex; align-items:center; gap:0.6em; font-family:var(--font-display); font-size:1.65em; font-weight:600; letter-spacing:-0.01em; }
+  .when .ic { font-size:1em; color:var(--electric); stroke-width:1.9; }
+  .cta-row { display:flex; align-items:center; gap:3em; margin-top:auto; }
+  .cta-btn { display:flex; align-items:center; justify-content:space-between; gap:3em; background:var(--ink); color:var(--paper); border-radius:1.4em; padding:1.5em 1.5em 1.5em 2.2em; }
+  .cta-btn__title { margin:0; font-family:var(--font-display); font-size:2.1em; font-weight:600; letter-spacing:-0.02em; }
+  .cta-btn__sub { margin:0.25em 0 0; font-size:1.35em; color:var(--lime); }
+  .cta-btn__arrow { width:3.8em; height:3.8em; border-radius:1em; background:var(--lime); color:var(--ink); display:grid; place-items:center; }
+  .cta-btn__arrow .ic { width:1.8em; height:1.8em; stroke-width:2.2; }
+  .host { margin:0; font-size:1.45em; line-height:1.5; color:var(--ink-2); }
+  .host b { display:block; font-family:var(--font-display); font-weight:600; color:var(--ink); }
+  /* right-hand cluster of tilted cards */
+  .cluster { position:absolute; right:4.2em; top:10.6em; width:38em; height:36em; z-index:1; }
+  .card-e { position:absolute; border:1px solid var(--rule); border-radius:1.4em; background:var(--paper); padding:1.5em; display:flex; flex-direction:column; gap:0.7em; }
+  .card-e .kicker { font-size:0.95em; }
+  .card-e--mat { top:0; left:0; width:21.5em; transform:rotate(-3deg); background:var(--paper-2); }
+  .card-e--core { top:21.5em; left:1em; width:17em; align-items:center; text-align:center; gap:0.9em; padding:1.6em 1em; transform:rotate(1deg); }
+  .card-e--core svg.logo { width:5.4em; height:5.4em; }
+  .card-e--core .core-big { margin:0; font-family:var(--font-display); font-size:2.7em; font-weight:600; letter-spacing:-0.035em; line-height:1.05; color:var(--ink); }
+  .card-e--core .kicker { justify-content:center; color:var(--electric); letter-spacing:0.14em; font-size:0.9em; }
+  .card-e--ask { top:12em; left:18.5em; width:21.5em; transform:rotate(3deg); background:var(--paper-2); }
+  .item-e { display:flex; align-items:center; gap:0.7em; padding:0.7em 0.9em; border:1px solid var(--rule); border-radius:0.9em; background:var(--paper); font-size:1.3em; color:var(--ink-2); }
+  .item-e .ic { color:var(--ink-3); font-size:1.1em; }
+  .search-e { display:flex; align-items:center; gap:0.7em; padding:0.75em 0.9em; border:1px solid var(--rule); border-radius:0.9em; background:var(--paper); color:var(--electric); font-size:1.3em; }
+  .search-e i { flex:1; height:0.45em; border-radius:99px; background:var(--rule); }
+  .answer-e { padding:0.9em; border:1px solid var(--rule); border-radius:0.9em; background:var(--paper); display:flex; flex-direction:column; gap:0.6em; }
+  .answer-e i { display:block; height:0.45em; border-radius:99px; background:var(--rule); }
+  .answer-e .tags { display:flex; gap:0.5em; margin-top:0.2em; }
+  .answer-e .tags i { width:3em; height:1.1em; background:var(--electric-tint); }
+  .answer-e .tags i + i { background:rgba(31,61,245,0.28); }
+  .proof-e { display:flex; align-items:center; gap:0.6em; border-radius:0.9em; background:var(--ink); color:var(--paper); padding:0.85em 1em; font-family:var(--font-display); font-weight:500; font-size:1.08em; white-space:nowrap; }
+  .proof-e .ic { color:var(--lime); }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--wide">
+<article class="canvas">
+  <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+  <div class="canvas__accent" aria-hidden="true"></div>
+
+  <div class="pad" style="padding:3.6em 4.2em 4em;">
+    <div class="head-row" style="position:relative;z-index:2;">
+      <span class="lockup">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+          <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" />
+          <circle class="logo__node" cx="20" cy="26" r="3.6" />
+        </svg>
+        <span class="lockup__text">AI First <span>Academy</span></span>
+      </span>
+      <p class="top-tag"><svg class="top-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g stroke="#D97757" stroke-width="3.4" stroke-linecap="round"><path d="M20 20 L37.33 22.44" /><path d="M20 20 L30.64 28.31" /><path d="M20 20 L26.18 35.30" /><path d="M20 20 L18.26 32.38" /><path d="M20 20 L9.23 33.79" /><path d="M20 20 L7.95 24.87" /><path d="M20 20 L4.16 17.77" /><path d="M20 20 L10.15 12.30" /><path d="M20 20 L13.44 3.77" /><path d="M20 20 L21.88 6.63" /><path d="M20 20 L30.16 7.00" /><path d="M20 20 L31.59 15.32" /></g></svg><span>Hands-on with <b>Claude</b></span></p>
+    </div>
+
+    <div class="left">
+      <div class="pill-row" style="margin-top:2.4em;"><p class="pill"><span class="pill__dot"></span>Claude for Dummies · Free</p></div>
+
+      <h1 class="head" style="font-size:5.4em;margin-top:0.5em;letter-spacing:-0.04em;line-height:1.02;">
+        Build an AI team<br /><span class="editorial hl" style="font-size:1.04em;">that runs your week.</span>
+      </h1>
+
+      <div class="stack" style="gap:0.35em;margin-top:0.9em;">
+        <p class="head" style="font-size:2.1em;font-weight:600;letter-spacing:-0.02em;">Having an AI assistant isn’t the same as having a team.</p>
+        <p class="sub" style="font-size:1.6em;">Most people still work solo: one chat, one task at a time.</p>
+      </div>
+
+      <p class="when" style="margin-top:1.8em;">
+        <span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Fri, Oct 30</span>
+        <span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>9:00 AM PST</span>
+        <span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/></svg>45 min, free on Zoom</span>
+      </p>
+
+      <div class="cta-row">
+        <div class="cta-btn">
+          <div><p class="cta-btn__title">Save your seat</p><p class="cta-btn__sub">Register free</p></div>
+          <span class="cta-btn__arrow"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <p class="host"><b>with Keyuri Anand</b>Founder, AI First Academy</p>
+      </div>
+    </div>
+
+    <div class="cluster" aria-hidden="true">
+      <div class="card-e card-e--mat">
+        <p class="kicker kicker--plain">Your week</p>
+        <div class="item-e"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Research</div>
+        <div class="item-e"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Drafts &amp; docs</div>
+        <div class="item-e"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Follow-ups</div>
+      </div>
+      <div class="card-e card-e--ask">
+        <p class="kicker kicker--plain kicker--electric">Hand it off</p>
+        <div class="search-e"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><i></i></div>
+        <div class="answer-e"><i style="width:100%"></i><i style="width:72%"></i><div class="tags"><i></i><i></i></div></div>
+        <div class="proof-e"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Work that comes back done</div>
+      </div>
+      <div class="card-e card-e--core">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="9" cy="18" r="4.2" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="M2.5 29.5a6.5 6.5 0 0 1 13 0" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="31" cy="18" r="4.2" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="M24.5 29.5a6.5 6.5 0 0 1 13 0" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 31a8.5 8.5 0 0 1 17 0" fill="#fff" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="16.2" r="5.2" fill="#1f3df5" stroke="currentColor" stroke-width="2.4"/><circle cx="24.8" cy="11.5" r="1.9" fill="#d8f24b" stroke="currentColor" stroke-width="1.2"/></svg>
+        <p class="kicker kicker--plain">Your AI team</p>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Verizon $70M AI-Ready: There Is A Lot More Than Prompting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  .news { display: flex; align-items: center; justify-content: space-between; gap: 2em; border: 1px solid var(--rule); border-radius: 1.6em; background: var(--paper-2); padding: 3em 2.8em; }
+  .news__logo { height: 4.2em; width: auto; }
+  .news__big { margin: 0; font-family: var(--font-display); font-size: 9em; font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; color: var(--electric); }
+  .news__cap { margin: 0.35em 0 0; font-size: 1.6em; color: var(--ink-3); text-align: right; line-height: 1.3; }
+  .everywhere { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1em; }
+  .everywhere > div { border: 1px solid var(--rule); border-radius: 1.3em; background: var(--paper); padding: 2em 0.6em 1.8em; text-align: center; display: grid; justify-items: center; gap: 0.9em; }
+  .everywhere .ic { width: 4.4em; height: 4.4em; border-radius: 1.1em; background: var(--electric-tint); display: grid; place-items: center; }
+  .everywhere svg { width: 2.4em; height: 2.4em; color: var(--electric); }
+  .everywhere span { font-family: var(--font-display); font-size: 1.55em; font-weight: 600; letter-spacing: -0.01em; }
+  .vs { display: grid; grid-template-columns: 0.8fr 2.2em 1.2fr; align-items: stretch; }
+  .vs__arrow { align-self: center; text-align: center; font-size: 2.4em; color: var(--electric); }
+  .vs__box { border: 1px solid var(--rule); border-radius: 1.6em; padding: 2.4em 2.2em; background: var(--paper-2); }
+  .vs__box--big { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .vs__label { margin: 0 0 0.8em; font-family: var(--font-display); font-size: 1.15em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+  .vs__box--big .vs__label { color: var(--lime); }
+  .vs__title { margin: 0; font-family: var(--font-display); font-size: 2.6em; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .vs__chips { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: 1em; }
+  .vs__chips i { font-style: normal; font-size: 1.45em; padding: 0.35em 0.9em; border-radius: 999px; border: 1px solid var(--on-ink-3); color: var(--on-ink-1); }
+  .vs__box p.small { margin: 0.6em 0 0; font-size: 1.5em; color: var(--ink-3); }
+  .bar-cta { display: flex; align-items: center; justify-content: space-between; gap: 2em; background: var(--ink); color: var(--paper); border-radius: 1.6em; padding: 3.2em 3em; }
+  .bar-cta__title { margin: 0; font-family: var(--font-display); font-size: 3.4em; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .bar-cta__link { margin: 0.5em 0 0; font-family: var(--font-display); font-size: 1.7em; font-weight: 500; color: var(--lime); }
+  .bar-cta__note { margin: 0; text-align: right; font-size: 1.5em; line-height: 1.5; color: var(--on-ink-1); }
+  .src { margin: auto 0 0; font-family: var(--font-mono); font-size: 1.1em; color: var(--ink-3); }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--li">
+  <article class="canvas">
+    <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+    <div class="canvas__accent" aria-hidden="true"></div>
+
+    <div class="pad" style="padding-block: 4.6em 4.2em; gap: 4.3em;">
+      <header class="head-row">
+        <span class="lockup">
+          <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+            <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" /><circle class="logo__node" cx="20" cy="26" r="3.6" />
+          </svg>
+          <span class="lockup__text">AI First <span>Academy</span></span>
+        </span>
+        <p class="pill"><span class="pill__dot"></span>AI news</p>
+      </header>
+
+      <div class="news">
+        <div>
+          <img class="news__logo" src="assets/verizon.svg" alt="Verizon" style="height:4.2em;margin-bottom:0.9em;" />
+          <p class="kicker kicker--plain" style="color:var(--ink-3);">Investing to make Americans</p>
+          <p class="head" style="font-size:3.6em;margin-top:0.1em;">AI-ready.</p>
+        </div>
+        <div>
+          <p class="news__big">$70M</p>
+          <p class="news__cap">This is not a random initiative.<br />It tells you where AI is heading.</p>
+        </div>
+      </div>
+
+      <div class="stack" style="gap:1em;">
+        <h1 class="head" style="font-size:6.6em; line-height:1.03;">AI isn't coming.<br /><span class="editorial hl" style="font-size:1.08em;">It's already here.</span></h1>
+        <p class="sub" style="font-size:2em;">And it's going to be everywhere:</p>
+      </div>
+
+      <div class="everywhere">
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span>Your jobs</span></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/></svg></span><span>Education</span></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span>Government</span></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span>Your home</span></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l6 3V8l6 3V4h4v16z"/></svg></span><span>Business</span></div>
+      </div>
+
+      <div class="vs">
+        <div class="vs__box">
+          <p class="vs__label">What most people know</p>
+          <p class="vs__title">Prompting</p>
+          <p class="small">The tip of the iceberg.</p>
+        </div>
+        <div class="vs__arrow">&rarr;</div>
+        <div class="vs__box vs__box--big">
+          <p class="vs__label">What there is to learn</p>
+          <p class="vs__title">A LOT more than prompting.</p>
+          <div class="vs__chips"><i>Build live</i><i>Real work</i><i>Not templates</i></div>
+        </div>
+      </div>
+
+      <div class="bar-cta">
+        <div>
+          <p class="bar-cta__title">AI SuperPractitioner</p>
+          <p class="bar-cta__link">Next cohort starts October 31</p>
+        </div>
+        <p class="bar-cta__note">Comment <b style="color:var(--lime)">&ldquo;AI&rdquo;</b><br />and we'll send you the details.</p>
+      </div>
+      <p class="src">Source: belatina.com &middot; Verizon announces $70M investment</p>
+    </div>
+  </article>
+</div>
+</body>
+</html>

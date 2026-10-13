@@ -76,6 +76,15 @@ HERO = {  # middle-card illustrations: flat, ink strokes, one electric accent, o
         '<circle cx="8.5" cy="9" r="3.6" fill="#fff" stroke="currentColor" stroke-width="2.2"/><circle cx="31.5" cy="9" r="3.6" fill="#fff" stroke="currentColor" stroke-width="2.2"/>'
         '<circle cx="8.5" cy="31" r="3.6" fill="#fff" stroke="currentColor" stroke-width="2.2"/><circle cx="31.5" cy="31" r="3.6" fill="#d8f24b" stroke="currentColor" stroke-width="2.2"/>'
         '<circle cx="20" cy="20" r="5.6" fill="#1f3df5" stroke="currentColor" stroke-width="2.4"/>'),
+    "team": _svg(  # three teammates, the lead one yours. Back two first; the
+        # front figure's white fill is what occludes them, so order matters.
+        '<circle cx="9" cy="18" r="4.2" fill="#fff" stroke="currentColor" stroke-width="2.2"/>'
+        '<path d="M2.5 29.5a6.5 6.5 0 0 1 13 0" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+        '<circle cx="31" cy="18" r="4.2" fill="#fff" stroke="currentColor" stroke-width="2.2"/>'
+        '<path d="M24.5 29.5a6.5 6.5 0 0 1 13 0" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+        '<path d="M11.5 31a8.5 8.5 0 0 1 17 0" fill="#fff" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
+        '<circle cx="20" cy="16.2" r="5.2" fill="#1f3df5" stroke="currentColor" stroke-width="2.4"/>'
+        '<circle cx="24.8" cy="11.5" r="1.9" fill="#d8f24b" stroke="currentColor" stroke-width="1.2"/>'),
     "badge": _svg(
         '<path d="M14 25L11.5 36l6.5-3.6M26 25l2.5 11-6.5-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
         '<circle cx="20" cy="16" r="11.5" fill="#fff" stroke="currentColor" stroke-width="2.4"/>'

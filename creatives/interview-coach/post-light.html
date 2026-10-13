@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Interview Coach with GrokBot: Practice Out Loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="creative.css" />
+<style>
+  /* Layout for this creative only. Tokens come from creative.css; sizes in em. */
+  .session { margin: 0; font-family: var(--font-display); font-size: 2.6em; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-2); }
+  .session b { color: var(--ink); font-weight: 600; }
+  .detail { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 2.2em; border-block: 1px solid var(--rule); }
+  .detail > div { padding-inline: 2em; }
+  .detail > div:first-child { padding-left: 0; }
+  .detail > div + div { border-left: 1px solid var(--rule); }
+  .detail dt { font-family: var(--font-display); font-size: 1.15em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+  .detail dd { margin: 0.6em 0 0; font-family: var(--font-display); font-size: 2.9em; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .detail dd small { display: block; margin-top: 0.4em; font-family: var(--font-sans); font-size: 0.5em; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+  .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 2em; }
+  .cta-row .cta { font-size: 2.1em; padding: 1.1em 2.2em; }
+  .cta-row p { margin: 0; text-align: right; font-size: 1.6em; line-height: 1.5; color: var(--ink-2); }
+  .wave { display: flex; align-items: center; gap: 0.55em; height: 6em; }
+  .wave i { display: block; width: 0.5em; border-radius: 999px; background: var(--lime); }
+  .wave i:nth-child(even) { background: var(--rule); }
+</style>
+</head>
+<body class="bare">
+<div class="stage stage--li">
+  <article class="canvas">
+    <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+    <div class="canvas__seal" aria-hidden="true">
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+        <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+        <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" /><circle class="logo__node" cx="20" cy="26" r="3.6" />
+      </svg>
+    </div>
+    <div class="canvas__accent" aria-hidden="true"></div>
+
+    <div class="pad" style="padding-block: 5em 5.5em;">
+      <header class="head-row">
+        <span class="lockup">
+          <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33" /><path d="M20 7 L32 33" /><path d="M11.23 26 H28.77" /></g>
+            <circle cx="20" cy="7" r="3.6" fill="currentColor" /><circle cx="8" cy="33" r="3.6" fill="currentColor" /><circle cx="32" cy="33" r="3.6" fill="currentColor" /><circle class="logo__node" cx="20" cy="26" r="3.6" />
+          </svg>
+          <span class="lockup__text">AI First <span>Academy</span></span>
+        </span>
+        <p class="pill"><span class="pill__dot"></span>Free lightning session</p>
+      </header>
+
+      <div class="stack stack--lg center-y">
+        <h1 class="head" style="font-size:8em; line-height:1.03;">
+          Knowing your answer isn't the same as
+          <span class="editorial hl" style="font-size:1.08em;">saying it out loud.</span>
+        </h1>
+        <p class="session"><b>Interview Coach with GrokBot:</b> Practice Out Loud</p>
+        <ul class="arrows" style="gap:0.8em;">
+          <li style="font-size:2.3em;">Run a realistic mock interview, answering out loud</li>
+          <li style="font-size:2.3em;">Get feedback on your delivery, not just your content</li>
+          <li style="font-size:2.3em;">Build a practice loop you can repeat before every interview</li>
+        </ul>
+      </div>
+
+      <dl class="detail" style="margin:0 0 3em;">
+        <div><dt>When</dt><dd>Sat, Oct 3<small>Saturday</small></dd></div>
+        <div><dt>Time</dt><dd>9:00 AM PST<small>Pacific Time</small></dd></div>
+        <div><dt>Length</dt><dd>45 min<small>Free on Zoom</small></dd></div>
+      </dl>
+
+      <div class="cta-row">
+        <span class="cta">Save your seat &rarr;</span>
+        <p>Can't make it live?<br />Register to get the recording.</p>
+      </div>
+    </div>
+  </article>
+</div>
+</body>
+</html>

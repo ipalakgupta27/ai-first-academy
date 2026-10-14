@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><title>Go-To AI Leader — ai-leadership-skill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="creative.css"/><style>
+.stage--yt { width: 1280px; }
+.stage--yt .canvas { aspect-ratio: 16 / 9; }
+.yt-dots { position: absolute; top: 0; right: 0; width: 16em; height: 13em; color: #fff; opacity: .22; }
+.yt-circle { position: absolute; right: 2.2em; top: 3.2em; width: 44em; height: 44em; border-radius: 50%; background: var(--electric); overflow: hidden; }
+.yt-circle img { position: absolute; left: 4em; top: -2.2em; width: 36em; height: auto; }
+.yt-node { position: absolute; left: 58em; top: 7.4em; width: 3.2em; height: 3.2em; border-radius: 50%; background: var(--lime); }
+.yt-left { position: absolute; left: 4em; top: 3.6em; bottom: 4.6em; width: 58em; display: flex; flex-direction: column; }
+.yt-lockup { font-size: 1.32em; color: var(--paper); }
+.yt-label { align-self: flex-start; display: inline-flex; align-items: center; gap: .5em; margin: 1.5em 0 0; padding: .3em .85em; border-radius: .9rem; background: var(--electric); color: #fff;
+  font-family: var(--font-display); font-weight: 600; font-size: 2.3em; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; }
+.yt-label svg { width: .9em; height: .9em; color: var(--lime); }
+.yt-head { font-size: 1em; margin: .35em 0 0; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: 1.04; letter-spacing: -.02em; white-space: nowrap; color: var(--paper); }
+.yt-head span { display: block; }
+.yt-head span:nth-child(even) { color: var(--lime); }
+.yt-head--topic { font-size: 1em; }
+.yt-head--topic span { font-size: 4.85em; }
+.yt-head--lightning span { font-size: 5.1em; }
+.yt-pill { margin-top: auto; display: flex; align-items: center; gap: 1.8em; padding: 1.2em 2.4em 1.2em 1.2em; border-radius: 99em; background: var(--electric); color: var(--paper); width: 56em; }
+.yt-icon { flex: none; width: 7.2em; height: 7.2em; border-radius: 50%; background: var(--paper); display: grid; place-items: center; }
+.yt-icon svg { width: 5.6em; height: 5.6em; }
+.yt-pill h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 2.3em; letter-spacing: .02em; text-transform: uppercase; color: var(--lime); line-height: 1.2; }
+.yt-pill p { margin: .35em 0 0; font-size: 1.95em; line-height: 1.35; color: rgba(255,255,255,.9); text-wrap: balance; }
+.yt-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: .9em; margin-top: .6em; padding: .4em 1.2em .4em 1em; border-radius: 99em; border: 1px solid var(--on-ink-3); background: rgba(255,255,255,.06); }
+.yt-chip span { font-family: var(--font-display); font-weight: 700; font-size: 3.8em; text-transform: uppercase; letter-spacing: -.01em; color: var(--paper); line-height: 1; }
+.yt-chip svg { width: 4em; height: 4em; }
+.yt-tiles { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3em; width: 55em; }
+.yt-tile { display: flex; flex-direction: column; align-items: center; gap: .6em; padding: 1em .8em .9em; border-radius: 1.6em; border: 1px solid var(--on-ink-3); background: rgba(255,255,255,.05); text-align: center; }
+.yt-tile .yt-icon { width: 5.2em; height: 5.2em; }
+.yt-tile .yt-icon svg { width: 3.8em; height: 3.8em; }
+.yt-tile p { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.85em; text-transform: uppercase; letter-spacing: .03em; line-height: 1.2; color: var(--paper); }
+.yt-tagwrap { position: absolute; left: 41em; top: 2.6em; width: 15em; }
+.yt-tag { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 3.1em; line-height: 1.1; color: var(--paper); }
+.yt-tag::after { content: ""; display: block; margin-top: .22em; height: .1em; width: 100%; background-image: linear-gradient(to right, var(--electric) 0 66%, var(--lime) 66% 100%); }
+.yt-badge { position: absolute; right: 2.2em; bottom: 4.6em; padding: 1.1em 1.6em; border-radius: 1.4em; background: var(--lime); color: var(--ink); }
+.yt-badge b { display: block; font-family: var(--font-display); font-size: 2.6em; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; }
+.yt-badge small { display: block; margin-top: .3em; font-family: var(--font-display); font-weight: 600; font-size: 1.35em; text-transform: uppercase; letter-spacing: .02em; line-height: 1.35; }
+</style></head>
+<body class="bare"><div class="stage stage--yt">
+<article class="canvas canvas--ink">
+  <div class="canvas__grid canvas__grid--fade" aria-hidden="true"></div>
+  <svg class="yt-dots" aria-hidden="true" viewBox="0 0 160 130"><defs><pattern id="d" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.1" fill="currentColor"/></pattern></defs><rect width="160" height="130" fill="url(#d)"/></svg>
+  <div class="yt-circle" aria-hidden="true"><img src="headshot-cutout.png" alt=""/></div>
+  <div class="yt-node" aria-hidden="true"></div>
+  <div class="yt-left"><span class="lockup yt-lockup"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 7 L8 33"/><path d="M20 7 L32 33"/><path d="M11.23 26 H28.77"/></g>
+<circle cx="20" cy="7" r="3.6" fill="currentColor"/><circle cx="8" cy="33" r="3.6" fill="currentColor"/><circle cx="32" cy="33" r="3.6" fill="currentColor"/><circle class="logo__node" cx="20" cy="26" r="3.6"/></svg><span class="lockup__text">AI First <span>Academy</span></span></span><p class="yt-label">Go-to AI leader series</p><h1 class="yt-head yt-head--topic"><span>The AI</span><span>leadership</span><span>skill that</span><span>changes careers</span></h1><div class="yt-pill"><div class="yt-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#1f3df5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="22" r="4.4" fill="#1f3df5" stroke="none"/><path d="M5 42c0-7 3.6-10.5 8-10.5s8 3.5 8 10.5" fill="#1f3df5" stroke="none"/><path d="M21 33l10-10"/><path d="M26 22h5v5"/><path d="M36 5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L36 18.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#d8f24b"/></svg></div><div><h2>Lead with AI. Change careers.</h2><p>Build the skill that makes you the go-to leader.</p></div></div></div>
+  <div class="yt-tagwrap"><p class="yt-tag">Learn it.<br/>Try it.<br/>Build with it.</p></div>
+  
+  <div class="canvas__accent" style="position:absolute;left:0;right:0;bottom:0" aria-hidden="true"></div>
+</article></div></body></html>

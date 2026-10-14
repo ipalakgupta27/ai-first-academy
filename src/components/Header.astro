@@ -35,10 +35,6 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
       <div class="header__actions">
         <a
           class="header__text-link"
-          href="/resources"
-          aria-current={isCurrent("/resources") ? "page" : undefined}>Free Resources</a>
-        <a
-          class="header__text-link"
           href="/about"
           aria-current={isCurrent("/about") ? "page" : undefined}>About</a>
         <a
@@ -46,6 +42,10 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
           href={links.slack}
           target="_blank"
           rel="noopener noreferrer">Join the Community</a>
+        <a
+          class="header__text-link"
+          href="/resources"
+          aria-current={isCurrent("/resources") ? "page" : undefined}>Free Resources</a>
         <Button href="/join" variant="ink" size="sm" arrow>Start Learning</Button>
       </div>
 

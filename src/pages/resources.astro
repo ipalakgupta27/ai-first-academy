@@ -2,17 +2,20 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import FinalCta from "../components/FinalCta.astro";
-import { links } from "../data/links";
 import Button from "../components/Button.astro";
+import { links } from "../data/links";
 import { lessons, topics, mavenProfile, claudeForWork, type Lesson } from "../data/lessons";
 
 /**
  * FREE RESOURCES
  *
- * The Lightning Lessons, live first and then the library, and the free
- * channels underneath. The split is made at build time and corrected in the
- * browser, so a lesson that went live since the last deploy still files
- * itself under recordings.
+ * The Lightning Lessons, live first and then the library, the written
+ * course, and the free channels underneath.
+ *
+ * Every lesson is rendered into the library; the ones still to come are held
+ * back with data-pending and shown in the live band instead. The browser
+ * re-checks the clock, so a lesson that has aired since the last deploy
+ * leaves the live band and appears in the library without a rebuild.
  */
 const now = Date.now();
 const isUpcoming = (l: Lesson) => !!l.start && Date.parse(l.start) > now;
@@ -20,71 +23,118 @@ const isUpcoming = (l: Lesson) => !!l.start && Date.parse(l.start) > now;
 const upcoming = lessons
   .filter(isUpcoming)
   .sort((a, b) => Date.parse(a.start!) - Date.parse(b.start!));
-const library = lessons.filter((l) => !isUpcoming(l));
+const recordedCount = lessons.length - upcoming.length;
 
 const topicLabel = Object.fromEntries(topics.map((t) => [t.id, t.label]));
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const datePart = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(iso).toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+
+const jumps = [
+  { value: String(upcoming.length), label: "Live sessions coming up", href: "#live", show: upcoming.length > 0 },
+  { value: String(claudeForWork.lessons.length), label: "Lessons in Claude for Work", href: "#claude-for-work", show: true },
+  { value: String(recordedCount), label: "Recorded lessons to watch", href: "#library", show: true },
+  { value: "Weekly", label: "New videos and posts", href: "#channels", show: true },
+].filter((j) => j.show);
 
 const channels = [
-  { kind: "YouTube", title: "Walkthroughs and the prompts I use every week", meta: "Watch free", href: links.youtube },
-  { kind: "Newsletter", title: "One practical AI idea, straight to your inbox", meta: "Read on Substack", href: links.substack },
-  { kind: "Community", title: "Ask questions and share what you're building", meta: "Join on Slack", href: links.slack },
-  { kind: "Live sessions", title: "Get invited to the next free live session", meta: "Request an invite", href: links.liveSessions },
+  { kind: "YouTube", icon: "play", title: "Walkthroughs and the prompts I use every week", meta: "Watch free", href: links.youtube },
+  { kind: "Newsletter", icon: "mail", title: "One practical AI idea, straight to your inbox", meta: "Read on Substack", href: links.substack },
+  { kind: "Community", icon: "chat", title: "Ask questions and share what you're building", meta: "Join on Slack", href: links.slack },
+  { kind: "Live sessions", icon: "calendar", title: "Get invited to the next free live session", meta: "Request an invite", href: links.liveSessions },
 ];
+
+const icons: Record<string, string> = {
+  play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  chat: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+};
 ---
 
 <BaseLayout
   title="Free Resources · AI First Academy"
-  description="Free Lightning Lessons on Claude, AI leadership and your career, plus the channels where new material lands every week."
+  description="Free Lightning Lessons on Claude, AI leadership and your career, an eight-part Claude course, and the channels where new material lands every week."
 >
   <Header />
 
   <main id="main">
-    <section class="section">
+    <!-- hero -->
+    <section class="res-hero">
+      <div class="res-hero__texture paper-grid paper-grid--fade" aria-hidden="true"></div>
+
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Free resources</p>
-          <h1 class="display display-xl">
-            Free lessons. <span class="editorial">45 minutes each.</span>
+        <div class="res-hero__inner">
+          <p class="eyebrow eyebrow--center">Free resources</p>
+          <h1 class="display display-xl res-hero__title">
+            Learn AI for free,<br />
+            <span class="editorial">at your own pace.</span>
           </h1>
-          <p class="lede section__lede">
-            Interactive Lightning Lessons on Claude, leading with AI and building your
-            career, plus an eight-part written course, for people who don't write code.
-            Join live, watch the recordings, or read along.
+          <p class="lede res-hero__lede">
+            Live Lightning Lessons, a library of recordings and an eight-part Claude
+            course. Built for people who don't write code, and free, all of it.
           </p>
         </div>
+
+        <ul class="jumps">
+          {
+            jumps.map((j) => (
+              <li class="reveal" style={`--i:${jumps.indexOf(j)}`}>
+                <a class="jump" href={j.href}>
+                  <span class="jump__value">{j.value}</span>
+                  <span class="jump__label">{j.label}</span>
+                  <span class="jump__arrow" aria-hidden="true">&darr;</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
+    <!-- live -->
     {
       upcoming.length > 0 && (
-        <section class="section section--paper-2 section--rule-t" id="live">
+        <section class="section section--ink" id="live">
+          <div class="section__texture paper-grid paper-grid--fade" aria-hidden="true" />
+
           <div class="container">
             <div class="section__head">
-              <p class="eyebrow">Coming up</p>
-              <h2 class="display display-lg">Join live.</h2>
+              <p class="eyebrow eyebrow--lime">Coming up</p>
+              <h2 class="display display-lg">
+                Join live. <span class="editorial live__aside">Free, 45 minutes, bring questions.</span>
+              </h2>
             </div>
 
-            <ul class="lessons" data-lessons="upcoming">
-              {upcoming.map((lesson) => (
-                <li data-start={lesson.start} data-topic={lesson.topic}>
+            <ul class="live" data-lessons="upcoming">
+              {upcoming.map((lesson, i) => (
+                <li class="reveal" style={`--i:${i}`} data-start={lesson.start}>
                   <a
-                    class="card card--paper card--link lesson"
+                    class="live__card"
                     href={lesson.href ?? mavenProfile}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span class="eyebrow eyebrow--plain">{topicLabel[lesson.topic]}</span>
-                    <h3 class="lesson__title">{lesson.title}</h3>
-                    <span class="lesson__meta">
-                      <span class="badge badge--live">Live</span>
-                      <span class="lesson__when">{formatDate(lesson.start!)}</span>
-                      <span>· {lesson.minutes} minutes</span>
+                    <span class="live__top">
+                      <span class="live__date">
+                        <span class="live__day">{datePart(lesson.start!, { day: "numeric" })}</span>
+                        <span class="live__month">
+                          {datePart(lesson.start!, { month: "short" })}
+                          <br />
+                          {datePart(lesson.start!, { weekday: "short" })}
+                        </span>
+                      </span>
+                      <span class="badge badge--live">{i === 0 ? "Next up" : "Live"}</span>
                     </span>
-                    <span class="lesson__cta">
-                      Save your seat <span aria-hidden="true">&rarr;</span>
+
+                    <span class="live__topic">{topicLabel[lesson.topic]}</span>
+                    <h3 class="live__title">{lesson.title}</h3>
+
+                    <span class="live__foot">
+                      <span>{lesson.minutes} min · on Maven</span>
+                      <span class="live__cta">
+                        Save your seat <span aria-hidden="true">&rarr;</span>
+                      </span>
                     </span>
                   </a>
                 </li>
@@ -95,29 +145,34 @@ const channels = [
       )
     }
 
-    <section class="section section--rule-t" id="claude-for-work">
+    <!-- written course -->
+    <section class="section" id="claude-for-work">
       <div class="container">
         <div class="course">
-          <div class="course__intro">
-            <div class="section__head">
-              <p class="eyebrow">Free course · Substack</p>
-              <h2 class="display display-lg">{claudeForWork.title}.</h2>
-              <p class="lede section__lede">{claudeForWork.blurb}</p>
+          <div class="course__intro reveal reveal--left">
+            <div class="course__panel">
+              <div class="course__panel-texture paper-grid" aria-hidden="true"></div>
+              <p class="eyebrow eyebrow--electric">Free course · Substack</p>
+              <h2 class="display display-lg course__heading">{claudeForWork.title}.</h2>
+              <p class="course__tagline editorial">From chatbox to coworker.</p>
+              <p class="course__blurb">{claudeForWork.blurb}</p>
+
+              <dl class="course__facts">
+                <div><dt>Lessons</dt><dd>8</dd></div>
+                <div><dt>Each</dt><dd>20–30 min</dd></div>
+                <div><dt>Cost</dt><dd>Free</dd></div>
+              </dl>
+
+              <Button href={claudeForWork.href} variant="ink" arrow>Start the course</Button>
             </div>
-            <p class="course__facts">
-              <span class="badge">8 lessons</span>
-              <span class="badge">20–30 min each</span>
-              <span class="badge">Free</span>
-            </p>
-            <Button href={claudeForWork.href} variant="ink" arrow>Start the course</Button>
           </div>
 
-          <ol class="course__list">
+          <ol class="course__list" data-course>
             {
               claudeForWork.lessons.map((lesson, i) => (
-                <li>
+                <li class="reveal reveal--right" style={`--i:${i}`}>
                   <a class="course__lesson" href={lesson.href} target="_blank" rel="noopener noreferrer">
-                    <span class="mono course__num">Lesson {String(i + 1).padStart(2, "0")}</span>
+                    <span class="course__num">{String(i + 1).padStart(2, "0")}</span>
                     <span class="course__text">
                       <span class="course__title">{lesson.title}</span>
                       <span class="course__body">{lesson.body}</span>
@@ -132,6 +187,7 @@ const channels = [
       </div>
     </section>
 
+    <!-- library -->
     <section class="section section--paper-2 section--rule-t" id="library">
       <div class="container">
         <div class="section__header-row">
@@ -152,21 +208,35 @@ const channels = [
           </div>
         </div>
 
-        <ul class="lessons" data-lessons="library">
+        <ul class="tiles" data-lessons="library">
           {
-            library.map((lesson) => (
-              <li data-topic={lesson.topic}>
+            lessons.map((lesson, i) => (
+              <li
+                class="reveal"
+                style={`--i:${i % 3}`}
+                data-topic={lesson.topic}
+                data-start={lesson.start}
+                data-pending={isUpcoming(lesson) ? "" : undefined}
+              >
                 <a
-                  class="card card--paper card--link lesson"
+                  class="tile"
                   href={lesson.href ?? mavenProfile}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span class="eyebrow eyebrow--plain">{topicLabel[lesson.topic]}</span>
-                  <h3 class="lesson__title">{lesson.title}</h3>
-                  <span class="lesson__meta">
-                    <span class="badge">&#9656; Watch</span>
-                    <span>· {lesson.minutes} minutes</span>
+                  <span class={`tile__thumb tile__thumb--${lesson.topic}`}>
+                    <span class="tile__grid paper-grid" aria-hidden="true" />
+                    <span class="tile__chip">{topicLabel[lesson.topic]}</span>
+                    <span class="tile__play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10-6.5z" fill="currentColor" /></svg>
+                    </span>
+                    <span class="tile__time">{lesson.minutes}:00</span>
+                  </span>
+                  <span class="tile__body">
+                    <h3 class="tile__title">{lesson.title}</h3>
+                    <span class="tile__meta">
+                      Watch the recording <span aria-hidden="true">&rarr;</span>
+                    </span>
                   </span>
                 </a>
               </li>
@@ -176,6 +246,7 @@ const channels = [
       </div>
     </section>
 
+    <!-- channels -->
     <section class="section section--rule-t" id="channels">
       <div class="container">
         <div class="section__head">
@@ -186,16 +257,21 @@ const channels = [
         <ul class="latest">
           {
             channels.map((item) => (
-              <li>
+              <li class="reveal" style={`--i:${channels.indexOf(item)}`}>
                 <a
-                  class="card card--paper card--link"
+                  class="card card--paper card--link channel"
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span class="eyebrow eyebrow--plain">{item.kind}</span>
+                  <span class="channel__icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icons[item.icon]} />
+                  </span>
+                  <span class="eyebrow eyebrow--plain channel__kind">{item.kind}</span>
                   <h3 class="latest__title">{item.title}</h3>
-                  <span class="latest__meta">{item.meta} &rarr;</span>
+                  <span class="latest__meta channel__meta">
+                    {item.meta} <span aria-hidden="true">&rarr;</span>
+                  </span>
                 </a>
               </li>
             ))
@@ -212,20 +288,63 @@ const channels = [
 </BaseLayout>
 
 <script>
-  // A live lesson whose start has passed since the build becomes a recording.
-  const library = document.querySelector<HTMLUListElement>('[data-lessons="library"]')!;
+  // Re-check the clock: a lesson that has aired since the build leaves the
+  // live band and takes its place in the library.
+  const now = Date.now();
   const upcoming = document.querySelector<HTMLUListElement>('[data-lessons="upcoming"]');
+  const library = document.querySelector<HTMLUListElement>('[data-lessons="library"]')!;
 
   upcoming?.querySelectorAll<HTMLLIElement>("li[data-start]").forEach((li) => {
-    if (Date.parse(li.dataset.start!) > Date.now()) return;
-    const badge = li.querySelector(".badge")!;
-    badge.className = "badge";
-    badge.textContent = "▸ Watch";
-    li.querySelector(".lesson__when")?.remove();
-    li.querySelector(".lesson__cta")?.remove();
-    library.prepend(li);
+    if (Date.parse(li.dataset.start!) <= now) li.remove();
   });
   if (upcoming && !upcoming.children.length) upcoming.closest("section")!.remove();
+
+  library.querySelectorAll<HTMLLIElement>("li[data-pending]").forEach((li) => {
+    if (Date.parse(li.dataset.start!) <= now) delete li.dataset.pending;
+  });
+
+  // Reveal on scroll. Content is only hidden once this has run, so the page
+  // still reads in full without JavaScript.
+  document.documentElement.classList.add("reveal-ready");
+  const revealer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealer.unobserve(entry.target);
+      }),
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+  );
+  document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+  // Course path: the line fills as you read down the lessons, and each number
+  // lights up once the reading line has passed it.
+  const course = document.querySelector<HTMLOListElement>("[data-course]");
+  if (course) {
+    const steps = [...course.querySelectorAll<HTMLElement>(".course__num")];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.6;
+      const first = steps[0].getBoundingClientRect();
+      const last = steps[steps.length - 1].getBoundingClientRect();
+      const start = first.top + first.height / 2;
+      const end = last.top + last.height / 2;
+      const p = Math.min(1, Math.max(0, (line - start) / (end - start)));
+      course.style.setProperty("--progress", String(p));
+      steps.forEach((step) => {
+        const r = step.getBoundingClientRect();
+        step.classList.toggle("is-done", r.top + r.height / 2 <= line);
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) requestAnimationFrame(update);
+      ticking = true;
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  }
 
   // Topic filter.
   const buttons = document.querySelectorAll<HTMLButtonElement>(".filter");
@@ -241,66 +360,174 @@ const channels = [
 </script>
 
 <style>
-  .lessons {
-    display: grid;
-    gap: 1.25rem;
-    margin: 3rem 0 0;
-    padding: 0;
-    list-style: none;
+  /* --- reveal ------------------------------------------------------- */
+
+  :global(html.reveal-ready) .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.8s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  :global(html.reveal-ready) .reveal--left {
+    transform: translateX(-28px);
+  }
+
+  :global(html.reveal-ready) .reveal--right {
+    transform: translateX(28px);
+  }
+
+  :global(html.reveal-ready) .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.reveal-ready) .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* --- hero ----------------------------------------------------------- */
+
+  .res-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: 2rem 3.5rem;
   }
 
   @media (min-width: 640px) {
-    .lessons {
-      grid-template-columns: repeat(2, 1fr);
+    .res-hero {
+      padding-block: 3rem 4.5rem;
+    }
+  }
+
+  /* The site-wide section rhythm is built for long-form pages; this one is a
+     catalogue, so it runs tighter. */
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section {
+      padding-block: 4.5rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .lessons {
-      grid-template-columns: repeat(3, 1fr);
+    .section {
+      padding-block: 5.5rem;
     }
   }
 
-  .lesson__title {
-    flex: 1;
-    margin: 1rem 0 0;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+  .res-hero__texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+    pointer-events: none;
   }
 
-  .lesson__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
+  .res-hero__inner {
+    position: relative;
+    max-width: 52rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .res-hero__title {
     margin-top: 1.5rem;
+  }
+
+  .res-hero__lede {
+    max-width: 38rem;
+    margin: 1.75rem auto 0;
+    color: var(--ink-2);
+  }
+
+  .jumps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    max-width: 60rem;
+    margin: 2.5rem auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .jumps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .jump {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 1.25rem 1.25rem 1.125rem;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+
+  .jump:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .jump__value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .jump__label {
+    padding-right: 1.25rem;
     font-size: 0.875rem;
+    line-height: 1.35;
     color: var(--ink-3);
   }
 
-  .lesson__cta {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9375rem;
-    font-weight: 500;
+  .jump__arrow {
+    position: absolute;
+    right: 1.125rem;
+    bottom: 1rem;
+    color: var(--ink-3);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .jump:hover .jump__arrow {
+    transform: translateY(3px);
     color: var(--electric);
   }
+
+  /* --- badge ---------------------------------------------------------- */
 
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.4rem;
     border-radius: var(--radius-pill);
     background-color: var(--paper-3);
-    padding: 0.25rem 0.625rem;
+    padding: 0.3rem 0.7rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink);
   }
@@ -311,117 +538,378 @@ const channels = [
 
   .badge--live::before {
     content: "";
-    width: 0.375rem;
-    height: 0.375rem;
+    width: 0.4rem;
+    height: 0.4rem;
     border-radius: 50%;
     background-color: currentColor;
+    animation: pulse 1.6s ease-in-out infinite;
   }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  /* --- live band ------------------------------------------------------ */
+
+  .live__aside {
+    display: block;
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .live {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .live {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .live__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-lg);
+    background-color: rgba(255, 255, 255, 0.04);
+    padding: 1.75rem;
+    text-decoration: none;
+    color: var(--paper);
+    transition:
+      background-color 0.3s var(--ease),
+      border-color 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+
+  .live__card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(216, 242, 75, 0.55);
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .live__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .live__date {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .live__day {
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+
+  .live__month {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .live__topic {
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+
+  .live__title {
+    flex: 1;
+    margin: 0.625rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .live__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .live__cta {
+    font-weight: 500;
+    color: var(--lime);
+  }
+
+  .live__cta span {
+    display: inline-block;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .live__card:hover .live__cta span {
+    transform: translateX(4px);
+  }
+
+  /* --- written course ------------------------------------------------- */
 
   .course {
     display: grid;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 
   @media (min-width: 1024px) {
     .course {
       grid-template-columns: 5fr 7fr;
-      gap: 5rem;
+      gap: 4rem;
       align-items: start;
     }
 
     .course__intro {
       position: sticky;
-      top: 7rem;
+      top: 6.5rem;
     }
   }
 
+  .course__panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(31, 61, 245, 0.2);
+    border-radius: var(--radius-lg);
+    background-color: var(--electric-tint);
+    padding: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .course__panel {
+      padding: 2.5rem;
+    }
+  }
+
+  .course__panel > :not(.course__panel-texture) {
+    position: relative;
+  }
+
+  .course__panel-texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom left, #000, transparent 60%);
+    mask-image: linear-gradient(to bottom left, #000, transparent 60%);
+  }
+
+  .course__heading {
+    margin-top: 1.25rem;
+  }
+
+  .course__tagline {
+    margin: 0.25rem 0 0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--electric);
+  }
+
+  .course__blurb {
+    margin: 1.25rem 0 0;
+    color: var(--ink-2);
+  }
+
   .course__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     margin: 2rem 0;
+    border-block: 1px solid rgba(31, 61, 245, 0.2);
+  }
+
+  .course__facts div {
+    padding: 1rem 0;
+  }
+
+  .course__facts div + div {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(31, 61, 245, 0.2);
+  }
+
+  .course__facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .course__facts dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   .course__list {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--rule);
+  }
+
+  /* The path between the lesson numbers, and its fill. Centred on the
+     circles: row padding plus half the circle. */
+  .course__list::before,
+  .course__list::after {
+    content: "";
+    position: absolute;
+    top: 2.5rem;
+    bottom: 2.5rem;
+    left: calc(1.25rem + 1.375rem - 1px);
+    width: 2px;
+    border-radius: 2px;
+    background-color: var(--rule);
+  }
+
+  .course__list::after {
+    background-color: var(--electric);
+    transform: scaleY(var(--progress, 0));
+    transform-origin: top;
+    transition: transform 0.15s linear;
+  }
+
+  /* Rows sit above the path (::after would otherwise paint over them); they
+     are transparent, so the line still shows between the circles. */
+  .course__list li {
+    position: relative;
+    z-index: 1;
   }
 
   .course__lesson {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 1.125rem 1.25rem;
     text-decoration: none;
     color: inherit;
+    transition:
+      background-color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
   }
 
-  @media (min-width: 640px) {
-    .course__lesson {
-      grid-template-columns: 6.5rem 1fr auto;
-      align-items: baseline;
-    }
+  .course__list li + li .course__lesson {
+    position: relative;
+  }
+
+  .course__list li + li .course__lesson::before {
+    content: "";
+    position: absolute;
+    top: -0.3rem;
+    left: 5.25rem;
+    right: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .course__lesson:hover {
+    border-color: var(--rule);
+    background-color: rgba(250, 250, 250, 0.7);
+  }
+
+  .course__list li:hover + li .course__lesson::before,
+  .course__list li:hover .course__lesson::before {
+    opacity: 0;
   }
 
   .course__num {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--electric-tint);
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    color: var(--electric);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+
+  .course__num.is-done,
+  .course__lesson:hover .course__num {
+    background-color: var(--electric);
+    color: #fff;
+  }
+
+  .course__num.is-done {
+    animation: pop 0.4s var(--ease);
+  }
+
+  @keyframes pop {
+    50% {
+      transform: scale(1.15);
+    }
   }
 
   .course__text {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    grid-column: 1;
-  }
-
-  @media (min-width: 640px) {
-    .course__text {
-      grid-column: 2;
-    }
+    gap: 0.2rem;
   }
 
   .course__title {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-    transition: color 0.2s var(--ease);
   }
 
   .course__body {
     font-size: 0.9375rem;
-    color: var(--ink-2);
+    line-height: 1.5;
+    color: var(--ink-3);
   }
 
   .course__arrow {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    align-self: center;
     color: var(--ink-3);
     transition:
-      transform 0.3s var(--ease),
-      color 0.3s var(--ease);
-  }
-
-  @media (min-width: 640px) {
-    .course__arrow {
-      grid-row: 1;
-      grid-column: 3;
-    }
-  }
-
-  .course__lesson:hover .course__title,
-  .course__lesson:hover .course__arrow {
-    color: var(--electric);
+      transform 0.25s var(--ease),
+      color 0.25s var(--ease);
   }
 
   .course__lesson:hover .course__arrow {
     transform: translateX(4px);
+    color: var(--electric);
   }
+
+  /* --- library -------------------------------------------------------- */
 
   .filters {
     display: flex;
@@ -452,5 +940,194 @@ const channels = [
     border-color: var(--ink);
     background-color: var(--ink);
     color: var(--paper);
+  }
+
+  .tiles {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .tiles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tiles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .tiles [data-pending] {
+    display: none;
+  }
+
+  .tile {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background-color: var(--paper);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform 0.3s var(--ease),
+      border-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+
+  .tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(31, 61, 245, 0.4);
+    box-shadow: 0 16px 40px -22px rgba(20, 21, 26, 0.45);
+  }
+
+  .tile__thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 9.5rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tile__thumb--claude {
+    background-color: var(--electric-tint);
+  }
+
+  .tile__thumb--leadership {
+    background-color: #f1f9cc;
+  }
+
+  .tile__thumb--career {
+    background-color: #fdf0d6;
+  }
+
+  .tile__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+  }
+
+  .tile__chip {
+    position: absolute;
+    top: 0.875rem;
+    left: 0.875rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .tile__play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding-left: 3px;
+    border-radius: 50%;
+    background-color: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 8px 24px -10px rgba(20, 21, 26, 0.6);
+    transition:
+      transform 0.3s var(--ease),
+      background-color 0.3s var(--ease);
+  }
+
+  .tile:hover .tile__play {
+    transform: scale(1.1);
+    background-color: var(--electric);
+  }
+
+  .tile__time {
+    position: absolute;
+    right: 0.875rem;
+    bottom: 0.875rem;
+    border-radius: 0.375rem;
+    background-color: var(--ink);
+    padding: 0.15rem 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--paper);
+  }
+
+  .tile__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.375rem 1.5rem 1.5rem;
+  }
+
+  .tile__title {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .tile__meta {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    transition: color 0.25s var(--ease);
+  }
+
+  .tile:hover .tile__meta {
+    color: var(--electric);
+  }
+
+  /* --- channels ------------------------------------------------------- */
+
+  .channel__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--ink);
+    color: var(--paper);
+    transition: background-color 0.25s var(--ease);
+  }
+
+  .channel:hover .channel__icon {
+    background-color: var(--electric);
+  }
+
+  .channel__kind {
+    margin-top: 1.5rem;
+  }
+
+  .channel .latest__title {
+    margin-top: 0.75rem;
+  }
+
+  .channel__meta {
+    font-weight: 500;
+  }
+
+  .channel:hover .channel__meta {
+    color: var(--electric);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge--live::before {
+      animation: none;
+    }
   }
 </style>

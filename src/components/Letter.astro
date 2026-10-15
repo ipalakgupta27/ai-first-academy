@@ -1,0 +1,53 @@
+---
+/**
+ * SECTION — FOUNDER'S LETTER
+ *
+ * The founder's story as a letter rather than a profile: a single narrow
+ * column on a sheet of paper, set in the serif so it reads as written to one
+ * person. It replaces the Founder profile block on the home page, which told
+ * the same story in less space — the Founder component is kept for reuse.
+ *
+ * Paragraphs are the founder's own words, in her order. Edit them here; don't
+ * paraphrase.
+ */
+const paragraphs = [
+  "I’m on a mission to help 100,000 non-technical professionals become confident with AI and use it to create a real advantage in their work.",
+  "I’m doing this because I know what it feels like to start from zero. I’m not an engineer either. I learned AI by figuring out how to use it in my own work, making mistakes, trying different things, and learning what actually works.",
+  "And along the way, I realised there are so many people like me who are trying to figure out AI on their own. They know they need to learn it, but don’t always know where to start, what to focus on, or how to turn AI into something they can actually use at work.",
+  "That’s why I created this course.",
+  "I want to teach you what I’ve learned over the years, so you don’t have to spend years figuring it all out yourself. You’ll get the frameworks, systems, and practical knowledge I wish I had when I was starting out.",
+  "Today, I’m the Director of AI Products at Applied Systems, building multi-agent AI products. I’m also a Board Director at PDMA and the founder of SAP Product Management Academy.",
+  "Also, over the last 5 years, I’ve taught 20,000+ professionals and leaders how to upskill and apply AI through my lectures at UT Austin and Johns Hopkins University.",
+  "All because I’ve learned what works, what’s overhyped, and where people usually get stuck.",
+  "Now, I want to pass on that same knowledge to you, so you don’t have to figure it all out alone. My goal is to help you go from wondering what AI can do to knowing exactly how to make it work for you.",
+];
+---
+
+<section class="section section--paper-2 section--rule-t" id="letter">
+  <div class="container">
+    <article class="letter">
+      <header class="letter__head">
+        <img
+          class="letter__photo"
+          src="/keyuri-portrait.jpg"
+          alt="Keyuri Anand, founder of AI First Academy"
+          width="176"
+          height="176"
+        />
+        <div>
+          <p class="eyebrow eyebrow--plain">A letter from the founder</p>
+          <h2 class="display display-lg letter__greeting">Hi, I&rsquo;m Keyuri.</h2>
+        </div>
+      </header>
+
+      <div class="letter__body">
+        {paragraphs.map((text) => <p>{text}</p>)}
+      </div>
+
+      <footer class="letter__sign">
+        <p class="letter__signature editorial">Keyuri</p>
+        <p class="letter__title">Keyuri Anand &middot; Founder, AI First Academy</p>
+      </footer>
+    </article>
+  </div>
+</section>

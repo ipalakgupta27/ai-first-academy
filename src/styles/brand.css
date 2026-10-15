@@ -65,6 +65,8 @@
 html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Anchor jumps (the navbar's Program link) land below the sticky header. */
+    scroll-padding-top: 5rem;
     color-scheme: light;
 }
 
@@ -529,11 +531,10 @@ img {
 
 @media (min-width: 1024px) {
     .header__bar {
-        /* The nav sits beside the wordmark rather than centred on the bar:
-           centring only reads as deliberate with a full row of links, and
-           leaves a single link stranded in the middle of the header. */
+        /* Equal outer columns keep the nav centred on the page, not just in
+           the space left between the wordmark and the button. */
         display: grid;
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: 1fr auto 1fr;
         height: 5rem;
     }
 
@@ -542,8 +543,7 @@ img {
     }
 
     .header__bar .nav {
-        justify-self: start;
-        margin-left: 1.25rem;
+        justify-self: center;
     }
 
     .header__bar .header__actions {
@@ -732,19 +732,19 @@ img {
     position: relative;
     max-width: 56rem;
     margin-inline: auto;
-    padding-block: 2.5rem 5rem;
+    padding-block: 2.5rem 3rem;
     text-align: center;
 }
 
 @media (min-width: 640px) {
     .hero__inner {
-        padding-block: 3.5rem 7rem;
+        padding-block: 3.5rem 4rem;
     }
 }
 
 @media (min-width: 1024px) {
     .hero__inner {
-        padding-block: 4rem 9rem;
+        padding-block: 4rem 5rem;
     }
 }
 
@@ -785,13 +785,13 @@ img {
    that marks the bottom. */
 .proof-bar {
     background-color: var(--page);
-    padding-block: 2.5rem;
+    padding-block: 2rem 2.5rem;
     text-align: center;
 }
 
 @media (min-width: 640px) {
     .proof-bar {
-        padding-block: 3rem;
+        padding-block: 2rem 3rem;
     }
 }
 

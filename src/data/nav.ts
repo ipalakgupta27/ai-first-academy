@@ -11,9 +11,9 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
+  { label: "About", href: "/about", blurb: "Why the Academy exists" },
   { label: "Program", href: "/#flagship", blurb: "AI SuperPractitioner, the four-week cohort" },
   { label: "Free Resources", href: "/resources", blurb: "Free lessons, live and recorded" },
-  { label: "About", href: "/about", blurb: "Why the Academy exists" },
 ];
 
 /**

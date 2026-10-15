@@ -1,0 +1,42 @@
+---
+/**
+ * SECTION — FOUNDER'S LETTER
+ *
+ * The founder's story as a letter rather than a profile: a single narrow
+ * column on a sheet of paper, set in the serif so it reads as written to one
+ * person. It replaces the Founder profile block on the home page, which told
+ * the same story in less space — the Founder component is kept for reuse.
+ *
+ * The paragraphs live in data/founderLetter.ts, shared with the About page.
+ */
+import { founderLetter as paragraphs } from "../data/founderLetter";
+---
+
+<section class="section section--paper-2 section--rule-t" id="letter">
+  <div class="container">
+    <article class="letter">
+      <header class="letter__head">
+        <img
+          class="letter__photo"
+          src="/keyuri-portrait.jpg"
+          alt="Keyuri Anand, founder of AI First Academy"
+          width="176"
+          height="176"
+        />
+        <div>
+          <p class="eyebrow eyebrow--plain">A letter from the founder</p>
+          <h2 class="display display-lg letter__greeting">Hi, I&rsquo;m Keyuri.</h2>
+        </div>
+      </header>
+
+      <div class="letter__body">
+        {paragraphs.map((text) => <p>{text}</p>)}
+      </div>
+
+      <footer class="letter__sign">
+        <p class="letter__signature editorial">Keyuri</p>
+        <p class="letter__title">Keyuri Anand &middot; Founder, AI First Academy</p>
+      </footer>
+    </article>
+  </div>
+</section>

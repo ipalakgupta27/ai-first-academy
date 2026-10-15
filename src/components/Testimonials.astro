@@ -3,10 +3,13 @@
  * SECTION — LEARNER STORIES
  *
  * Real alumni reviews from the Maven listing, quoted and attributed as they
- * appear there. Quotes are trimmed, never reworded. Add a new one by copying
+ * appear there. Quotes are trimmed at a sentence break, never reworded. Add a new one by copying
  * the review across verbatim rather than paraphrasing it.
  *
  * Source: maven.com/keyuri-anand/ai-powered-leaders, July 2026 live cohort.
+ *
+ * Cards: stars, italic quote, then avatar beside name and role. Photos are
+ * cropped from the Maven reviews; a learner without one gets an initial.
  *
  * The row scrolls. Three cards are narrower than the track, so the list is
  * rendered twice and the animation moves by half the track.
@@ -16,21 +19,42 @@ const COPIES = 2;
 const testimonials = [
   {
     quote:
-      "You can walk in knowing nothing about building agents and walk out having built three of your own.",
+      "Keyuri offers a structured, proven approach that makes it possible for non-technical people to build Claude agents. Each class covers key Claude concepts and always ends with hands-on training, so you can walk in knowing nothing about building agents and walk out having built three of your own.",
     name: "Kryste",
     role: "Senior Data Governance Consultant",
+    rating: 5,
   },
   {
     quote:
-      "This hands-on class was helpful from A-Z: how to identify the best use cases, creating skills, agents, and connected workflows.",
+      "This hands-on class was helpful from A-Z: how to identify the best use cases, creating skills, agents, and connected workflows. Then learning how to build a portfolio page to share and communicate AI project ROI was a great way to end.",
     name: "Lisa",
     role: "Director, Product Marketing",
+    photo: "/testimonials/lisa.jpg",
+    rating: 5,
   },
   {
     quote:
-      "The course's value is in the presentation style, which is designed for individuals without technical backgrounds or expertise.",
+      "Very useful course to kick off if you're hesitant where to start with. A lot of practical knowledge and finally a demo which you can work on and show the learned materials.",
+    name: "Hayk",
+    role: "Risk Manager, UBS",
+    photo: "/testimonials/hayk.jpg",
+    rating: 5,
+  },
+  {
+    quote:
+      "The course's value is in the presentation style which is designed for individuals without technical backgrounds or expertise.",
     name: "Millicent",
     role: "Founder & President, Integrative Eye & Wellness Center",
+    photo: "/testimonials/millicent.jpg",
+    rating: 5,
+  },
+  {
+    quote:
+      "Extremely practical course. If you need to jumpstart your use of LLMs in your work, this is a great way to accelerate your journey. Keyuri is a thoughtful and approachable instructor, and the work will be hands on from class one. Would absolutely recommend!",
+    name: "Tabitha",
+    role: "General Manager, Noodle",
+    photo: "/testimonials/tabitha.jpg",
+    rating: 4,
   },
 ];
 ---
@@ -39,7 +63,7 @@ const testimonials = [
   <div class="container">
     <div class="section__head">
       <p class="eyebrow">Learner stories</p>
-      <h2 class="display display-lg">Real professionals. Real builds.</h2>
+      <h2 class="display display-lg">Hear From Our Students</h2>
     </div>
 
     <!-- Same marquee as the proof bar: the list is repeated so the track is
@@ -53,13 +77,23 @@ const testimonials = [
           Array.from({ length: COPIES }, (_, copy) => (
             <ul class="stories" aria-hidden={copy > 0 ? "true" : undefined}>
               {testimonials.map((t) => (
-                <li class="card card--paper story">
+                <li class="story">
+                  <p class="story__stars" role="img" aria-label={`${t.rating} out of 5 stars`}>
+                    {"★".repeat(t.rating)}
+                    <span class="story__star--off">{"★".repeat(5 - t.rating)}</span>
+                  </p>
                   <blockquote class="story__quote">{t.quote}</blockquote>
                   <figcaption class="story__who">
-                    <span class="story__name">{t.name}</span>
-                    <span class="story__role">{t.role}</span>
-                    <span class="story__cohort">
-                      AI SuperPractitioner &middot; Jul 2026 cohort
+                    {t.photo ? (
+                      <img class="story__avatar" src={t.photo} alt="" width="44" height="44" loading="lazy" />
+                    ) : (
+                      <span class="story__avatar" aria-hidden="true">
+                        {t.name[0]}
+                      </span>
+                    )}
+                    <span class="story__meta">
+                      <span class="story__name">{t.name}</span>
+                      <span class="story__role">{t.role}</span>
                     </span>
                   </figcaption>
                 </li>

@@ -6,61 +6,64 @@
  * isn't that AI is hard; it's that there's no shortage of AI content and
  * no sense of sequence.
  */
-/* Written as thoughts the reader has already had, in their words rather
-   than ours — the card titles are quotes for that reason. */
+/* Four situations the reader recognises themselves in, each stated in the
+   second person so the card reads as "this is you". */
 const problems = [
   {
-    title: "“I use ChatGPT… but am I actually using it well?”",
-    body: "You ask, you rewrite, you brainstorm. There's probably far more in there.",
+    title: "You\u2019re tired of using AI just for prompts.",
+    body: "You\u2019ve tried ChatGPT and other AI tools, but you want to go beyond asking questions and actually build AI workflows that do useful work for you.",
   },
   {
-    title: "“I keep learning about AI. I just don't use it enough.”",
-    body: "You watch, save, try. Then Monday comes and the old way wins.",
+    title: "You want to become an AI leader.",
+    body: "You don\u2019t want to be the person who simply uses AI. You want to understand where AI can create value, lead AI adoption, and become the person others come to for AI.",
   },
   {
-    title: "“I don't know what I should learn next.”",
-    body: "Too many tools, too many opinions. You need a path, not another list.",
+    title: "You know the workflows, but don\u2019t know the right implementation.",
+    body: "Knowing that AI can automate a task is one thing. Knowing how to turn that idea into a working workflow is another. Learn how to take an AI idea from \u201cthis could work\u201d to \u201cthis actually works.\u201d",
+  },
+  {
+    title: "You want to learn AI, but you\u2019re not technical.",
+    body: "You don\u2019t need a technical background to build with AI. Learn how to create practical AI workflows without becoming a programmer first.",
   },
 ];
 ---
 
 <section class="section section--paper-2 section--rule-t problem" id="problem">
   <div class="container">
-    <div class="section__split">
-      <div class="section__head problem__head">
+    <!-- Two columns on desktop: the framing stays pinned on the left while the
+         four situations stack on the right as a checklist. -->
+    <div class="problem__layout">
+      <div class="problem__intro">
         <p class="eyebrow">AI is everywhere. But most of us are still figuring it out.</p>
         <!-- Text and the serif phrase stay on one line: Astro trims the
              whitespace around a line break, which would glue "just" to the span. -->
-        <h2 class="display display-lg">
+        <h2 class="display display-lg problem__heading">
           You don't need to know everything about AI, just <span class="editorial">how to make it work for you.</span>
         </h2>
-      </div>
-
-      <div class="section__copy problem__copy">
-        <p class="body">
+        <p class="body problem__lede">
           New tools every week, new models every few months. It's easy to feel behind.
         </p>
-        <p class="body body--ink">
+        <p class="body body--ink problem__lede">
           We help you go from &ldquo;I've heard about it&rdquo; to &ldquo;I actually use
           it.&rdquo;
         </p>
       </div>
-    </div>
 
-    <ul class="problem__cards">
-      {
-        problems.map((problem, i) => (
-          <li class="card card--paper">
-            <span class="mono">0{i + 1}</span>
-            <h3 class="problem__title">{problem.title}</h3>
-            <p class="problem__body">{problem.body}</p>
-          </li>
-        ))
-      }
-    </ul>
+      <ul class="problem__cards">
+        {
+          problems.map((problem, i) => (
+            <li class="card card--paper problem__card">
+              <span class="problem__num" aria-hidden="true">0{i + 1}</span>
+              <h3 class="problem__title">{problem.title}</h3>
+              <p class="problem__body">{problem.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <!-- The close is the line on its own: the sentence that used to sit under
          it repeated the supporting copy two blocks above. -->
-    <p class="problem__close">Less keeping up. More putting AI to work.</p>
+    <p class="problem__close">Imagine having a team of super-smart AI coworkers that work 24/7.</p>
   </div>
 </section>

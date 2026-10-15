@@ -5,6 +5,7 @@ import FinalCta from "../components/FinalCta.astro";
 import NodeMotif from "../components/NodeMotif.astro";
 import Portrait from "../components/Portrait.astro";
 import { links } from "../data/links";
+import { founderLetter } from "../data/founderLetter";
 
 /**
  * ABOUT
@@ -36,11 +37,12 @@ const beliefs = [
 ];
 
 
+/* Taken from the letter, so the facts on the page match her own words. */
 const credentials = [
-  "AI Product Leader",
-  "AI Educator",
-  "Builder",
-  "Product & AI practitioner",
+  { role: "Director of AI Products", org: "Applied Systems" },
+  { role: "Board Director", org: "PDMA" },
+  { role: "Founder", org: "SAP Product Management Academy" },
+  { role: "Lecturer", org: "UT Austin & Johns Hopkins University" },
 ];
 
 const whosHere = [
@@ -78,7 +80,7 @@ const contact = [
     <section class="section">
       <div class="container">
         <div class="about__story">
-          <div>
+          <div class="about__aside">
             <Portrait
               name="Keyuri"
               role="Founder, AI First Academy"
@@ -105,22 +107,28 @@ const contact = [
           </div>
 
           <div>
-            <h1 class="display display-lg" style="margin-top: 1.25rem">Hi, I'm Keyuri.</h1>
+            <p class="eyebrow">A letter from the founder</p>
+            <h1 class="display display-lg about__title">Hi, I&rsquo;m Keyuri.</h1>
 
             <div class="about__copy">
-              <p class="about__lead">
-                Keyuri is Director of Product Management at Applied Systems, where she is driving the company's AI-native transformation.
-              </p>
-              <p>
-                She previously led AI product strategy at Clio, spearheading its shift to an AI-native model. With more than 13 years of product management experience across Clio, Guidewire and SAP, she serves on the PDMA Board of Directors and as Co-Chair of the PDMA Body of Knowledge Editorial Board.
-              </p>
-              <p>
-                Keyuri teaches AI product leadership at Johns Hopkins University and the University of Texas at Austin. She also advises start-up founders and keynotes in the product development space, making AI accessible to professionals globally. She co-authored this book with the intention of giving practical, hands-on ways to learn and adopt AI in product development processes.
-              </p>
+              {
+                founderLetter.map((text, i) => (
+                  <p class={i === 0 ? "about__lead" : undefined}>{text}</p>
+                ))
+              }
             </div>
 
-            <ul class="about__tags">
-              {credentials.map((credential) => <li class="chip">{credential}</li>)}
+            <p class="about__signature editorial">Keyuri</p>
+
+            <ul class="about__creds">
+              {
+                credentials.map((c) => (
+                  <li>
+                    <span class="about__cred-role">{c.role}</span>
+                    <span class="about__cred-org">{c.org}</span>
+                  </li>
+                ))
+              }
             </ul>
           </div>
         </div>

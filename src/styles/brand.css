@@ -11,16 +11,19 @@
    -------------------------------------------------------------------------- */
 
 :root {
-    /* Surfaces — white and neutral grays */
+    /* Surfaces — the page and every light section are white; sections are
+       separated by hairline rules. --paper-2/3 stay as faint blue tints for
+       small surfaces such as default cards. */
+    --page: #ffffff;
     --paper: #ffffff;
-    --paper-2: #fafafa;
-    --paper-3: #f5f5f5;
+    --paper-2: #eef2ff;
+    --paper-3: #e7ecff;
 
     /* Ink — deep near-black */
-    --ink: #14151a;
-    --ink-2: #3d4048;
-    --ink-3: #6b6e78;
-    --rule: #e5e5e5;
+    --ink: #10121a;
+    --ink-2: #383b48;
+    --ink-3: #686b79;
+    --rule: #dfe4f3;
 
     /* Accents */
     --electric: #1f3df5;
@@ -42,7 +45,7 @@
     /* Radii */
     --radius-sm: 0.75rem;
     --radius: 1rem;
-    --radius-lg: 1.5rem;
+    --radius-lg: 1.75rem;
     --radius-pill: 999px;
 
     /* Motion */
@@ -62,12 +65,14 @@
 html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Anchor jumps (the navbar's Program link) land below the sticky header. */
+    scroll-padding-top: 5rem;
     color-scheme: light;
 }
 
 body {
     margin: 0;
-    background-color: var(--paper);
+    background-color: var(--page);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -277,7 +282,7 @@ img {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.875rem 1.5rem;
+    padding: 1rem 1.75rem;
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
     font-family: var(--font-display);
@@ -306,12 +311,13 @@ img {
 .btn--primary {
     background-color: var(--electric);
     color: #fff;
-    box-shadow: 0 1px 2px rgba(20, 21, 26, 0.18);
+    box-shadow: 0 1px 2px rgba(16, 18, 26, 0.18), 0 10px 24px -10px rgba(31, 61, 245, 0.7);
 }
 
 .btn--primary:hover {
     background-color: var(--electric-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 1px 2px rgba(16, 18, 26, 0.18), 0 14px 28px -10px rgba(31, 61, 245, 0.8);
 }
 
 .btn--secondary {
@@ -371,6 +377,7 @@ img {
     border-radius: var(--radius-lg);
     background-color: var(--paper-2);
     padding: 1.75rem;
+    box-shadow: 0 1px 2px rgba(16, 18, 26, 0.04), 0 12px 28px -16px rgba(16, 18, 26, 0.14);
 }
 
 @media (min-width: 640px) {
@@ -384,6 +391,7 @@ img {
 }
 
 .card--ink {
+    box-shadow: none;
     background-color: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
@@ -395,6 +403,7 @@ img {
 }
 
 .card--dashed {
+    box-shadow: none;
     border-style: dashed;
     background-color: transparent;
 }
@@ -502,13 +511,13 @@ img {
     position: sticky;
     top: 0;
     z-index: 50;
-    background-color: var(--paper);
+    background-color: var(--page);
     border-bottom: 1px solid transparent;
     transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .header[data-scrolled="true"] {
-    background-color: var(--paper);
+    background-color: var(--page);
     border-bottom-color: var(--rule);
 }
 
@@ -522,11 +531,10 @@ img {
 
 @media (min-width: 1024px) {
     .header__bar {
-        /* The nav sits beside the wordmark rather than centred on the bar:
-           centring only reads as deliberate with a full row of links, and
-           leaves a single link stranded in the middle of the header. */
+        /* Equal outer columns keep the nav centred on the page, not just in
+           the space left between the wordmark and the button. */
         display: grid;
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: 1fr auto 1fr;
         height: 5rem;
     }
 
@@ -535,36 +543,11 @@ img {
     }
 
     .header__bar .nav {
-        justify-self: start;
-        margin-left: 1.25rem;
+        justify-self: center;
     }
 
     .header__bar .header__actions {
         justify-self: end;
-    }
-}
-
-/* Between the desktop breakpoint and a comfortable laptop width the full row
-   (wordmark + five links + two actions) is wider than the gutters allow. Tighten
-   the spacing and drop the secondary text link — it still lives in the mobile
-   sheet — rather than let anything wrap or clip. */
-@media (min-width: 1024px) and (max-width: 1199.98px) {
-    .header__bar {
-        gap: 0.75rem;
-    }
-
-    .header .container {
-        padding-inline: 1.5rem;
-    }
-
-    .nav__link {
-        padding-inline: 0.625rem;
-    }
-
-    /* Only the long secondary link goes — it still lives in the mobile sheet.
-       About stays: it is the bar's one navigation link. */
-    .header__text-link--community {
-        display: none;
     }
 }
 
@@ -667,7 +650,7 @@ img {
 /* Mobile sheet */
 .sheet {
     border-top: 1px solid var(--rule);
-    background-color: var(--paper);
+    background-color: var(--page);
     padding-block: 1.25rem;
 }
 
@@ -733,6 +716,9 @@ img {
 .hero {
     position: relative;
     overflow: hidden;
+    background-image:
+        radial-gradient(60% 55% at 50% 0%, rgba(31, 61, 245, 0.11), transparent 70%),
+        radial-gradient(35% 40% at 88% 18%, rgba(216, 242, 75, 0.22), transparent 70%);
 }
 
 .hero__texture {
@@ -746,19 +732,19 @@ img {
     position: relative;
     max-width: 56rem;
     margin-inline: auto;
-    padding-block: 2.5rem 5rem;
+    padding-block: 2.5rem 3rem;
     text-align: center;
 }
 
 @media (min-width: 640px) {
     .hero__inner {
-        padding-block: 3.5rem 7rem;
+        padding-block: 3.5rem 4rem;
     }
 }
 
 @media (min-width: 1024px) {
     .hero__inner {
-        padding-block: 4rem 9rem;
+        padding-block: 4rem 5rem;
     }
 }
 
@@ -798,14 +784,14 @@ img {
    own: the tone step marks the top, and the next section brings the rule
    that marks the bottom. */
 .proof-bar {
-    background-color: var(--paper-3);
-    padding-block: 2.5rem;
+    background-color: var(--page);
+    padding-block: 2rem 2.5rem;
     text-align: center;
 }
 
 @media (min-width: 640px) {
     .proof-bar {
-        padding-block: 3rem;
+        padding-block: 2rem 3rem;
     }
 }
 
@@ -977,23 +963,23 @@ img {
      -------------------------------------------------------------------------- */
 
 .section {
-    padding-block: 5rem;
+    padding-block: 3.5rem;
 }
 
 @media (min-width: 640px) {
     .section {
-        padding-block: 7rem;
+        padding-block: 4.5rem;
     }
 }
 
 @media (min-width: 1024px) {
     .section {
-        padding-block: 9rem;
+        padding-block: 6rem;
     }
 }
 
 .section--paper-2 {
-    background-color: var(--paper-2);
+    background-color: var(--page);
 }
 
 .section--rule-t {
@@ -1038,57 +1024,90 @@ img {
 /* The headline here is two whole sentences rather than a phrase, so it is set
    a step below display-lg: at the larger size it ran to five lines in a
    half-width column and swamped everything under it. */
-.problem__head .display {
+.problem__layout {
+    display: grid;
+    gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+    .problem__layout {
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    /* The framing stays in view while the reader runs down the list. */
+    .problem__intro {
+        position: sticky;
+        top: 6.5rem;
+    }
+}
+
+.problem__heading {
+    margin-top: 1.25rem;
     font-size: clamp(1.75rem, 1.15rem + 2.1vw, 2.5rem);
     line-height: 1.12;
 }
 
-@media (min-width: 1024px) {
-    /* The headline earns the wider column; the copy sits on its last line
-       rather than floating halfway up a column of its own. */
-    .problem .section__split {
-        grid-template-columns: 1.1fr 0.9fr;
-        align-items: end;
-    }
+.problem__lede {
+    margin-top: 1.25rem;
+}
 
-    .problem__copy {
-        justify-content: flex-end;
-        padding-bottom: 0.4rem;
-    }
+.problem__lede + .problem__lede {
+    margin-top: 0.75rem;
 }
 
 .problem__cards {
     display: grid;
-    gap: 1.25rem;
-    margin: 3rem 0 0;
+    gap: 0.625rem;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-@media (min-width: 640px) {
-    .problem__cards {
-        grid-template-columns: repeat(3, 1fr);
-        margin-top: 3.5rem;
-    }
+/* Number in a tinted badge beside the text, same shape as the community
+   tiles, so the four read as a scannable checklist rather than four essays. */
+.problem__card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.875rem;
+    align-items: start;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+}
+
+.problem__num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.625rem;
+    background-color: var(--electric-tint);
+    color: var(--electric);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
 }
 
 .problem__title {
-    margin: 1rem 0 0;
+    margin: 0.125rem 0 0;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     font-weight: 600;
+    line-height: 1.3;
     letter-spacing: -0.02em;
 }
 
 .problem__body {
-    margin: 0.625rem 0 0;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
     color: var(--ink-2);
 }
 
 .problem__close {
-    margin: 3.5rem 0 0;
+    margin: 3rem 0 0;
     text-align: center;
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
@@ -1464,7 +1483,8 @@ img {
      under a rule, so the card reads as evidence rather than a card of copy. */
 
 .stories__marquee {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem 0 3rem;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg,
             transparent,
@@ -1509,16 +1529,31 @@ img {
     flex-direction: column;
     width: 23rem;
     flex: none;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    background-color: var(--paper);
+    box-shadow: 0 2px 6px rgba(20, 21, 26, 0.04), 0 12px 32px rgba(20, 21, 26, 0.08);
+}
+
+.story__stars {
+    margin: 0;
+    font-size: 1.125rem;
+    letter-spacing: 0.15em;
+    line-height: 1;
+    color: #f5b81c;
+}
+
+.story__star--off {
+    color: rgba(20, 21, 26, 0.14);
 }
 
 .story__quote {
     flex: 1;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -0.02em;
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink-2);
     text-wrap: pretty;
 }
 
@@ -1531,11 +1566,30 @@ img {
 }
 
 .story__who {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 1.75rem;
+}
+
+.story__avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: rgba(230, 233, 255, 0.9);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--electric);
+    object-fit: cover;
+}
+
+.story__meta {
     display: grid;
     gap: 0.125rem;
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
 }
 
 .story__name {
@@ -1549,13 +1603,6 @@ img {
     font-size: 0.875rem;
     line-height: 1.4;
     color: var(--ink-2);
-}
-
-.story__cohort {
-    margin-top: 0.375rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--electric);
 }
 
 /* Must sit after the rules above: the marquee's own declarations come later
@@ -2030,6 +2077,16 @@ img {
     max-width: 24rem;
 }
 
+/* The letter is long; on desktop the portrait and numbers stay in view
+   beside it. */
+@media (min-width: 1024px) {
+    .about__aside {
+        position: sticky;
+        top: 6.5rem;
+        align-self: start;
+    }
+}
+
 .about__stats {
     margin: 2rem 0 0;
     display: grid;
@@ -2042,6 +2099,10 @@ img {
 
 .about__stats .stat__value {
     font-size: 1.875rem;
+}
+
+.about__title {
+    margin-top: 1.25rem;
 }
 
 .about__copy {
@@ -2063,13 +2124,49 @@ img {
     color: var(--ink);
 }
 
-.about__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
+.about__signature {
     margin: 2.25rem 0 0;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--ink);
+}
+
+/* Roles as a two-up list under a rule, rather than generic chips. */
+.about__creds {
+    display: grid;
+    gap: 1px;
+    margin: 2.5rem 0 0;
     padding: 0;
     list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background-color: var(--rule);
+}
+
+@media (min-width: 640px) {
+    .about__creds {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.about__creds li {
+    display: grid;
+    gap: 0.125rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--paper);
+}
+
+.about__cred-role {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.about__cred-org {
+    font-size: 0.875rem;
+    color: var(--ink-3);
 }
 
 .about__beliefs {
@@ -2237,10 +2334,24 @@ img {
 }
 
 /* "Why a community" — the argument for the product in one card. */
+/* The reason, set as a tinted panel so it reads as the answer to the pitch
+   beside it rather than another white card. */
+.whycard {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--electric-tint);
+}
+
+@media (min-width: 640px) {
+    .whycard {
+        padding: 2.5rem;
+    }
+}
+
 .whycard__claim {
     margin: 1.25rem 0 0;
     font-family: var(--font-display);
-    font-size: 1.625rem;
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.03em;
@@ -2254,28 +2365,70 @@ img {
     color: var(--ink-2);
 }
 
-/* Same hairline-bed trick as .pillars: a 1px gap draws every divider. */
-.wordgrid {
+/* The four things members do. Stacked on phones, two up on tablets, four
+   across on desktop. */
+.whytiles {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    margin: 1.75rem 0 0;
+    gap: 0.75rem;
+    margin: 2.5rem 0 0;
     padding: 0;
     list-style: none;
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-sm);
-    background-color: var(--rule);
 }
 
-.wordgrid li {
-    background-color: var(--paper);
-    padding: 0.875rem 1rem;
+@media (min-width: 560px) {
+    .whytiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .whytiles {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-top: 3rem;
+    }
+}
+
+/* Compact: icon beside the text rather than above it. */
+.whytile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.875rem;
+    align-items: start;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius);
+}
+
+.whytile__icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    background-color: var(--electric-tint);
+    color: var(--electric);
+}
+
+.whytile__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.whytile__title {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: 0.875rem;
+    font-size: 1.0625rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.whytile__body {
+    margin: 0.125rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink-2);
 }
 
 /* Inside the membership — nine cards, three up. */
@@ -2653,17 +2806,6 @@ img {
     }
 }
 
-/* Learn it. Try it. Build with it. */
-.finalcta__path {
-    margin: 2.5rem 0 0;
-    text-align: center;
-    font-family: var(--font-display);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: rgba(247, 244, 238, 0.55);
-}
-
 .finalcta__ctas {
     display: flex;
     flex-direction: column;
@@ -2734,7 +2876,7 @@ img {
 .footer__path {
     margin: 1.25rem 0 0;
     font-size: 0.875rem;
-    color: rgba(247, 244, 238, 0.5);
+    color: rgba(247, 244, 238, 0.62);
 }
 
 .footer__nav {
@@ -2757,7 +2899,7 @@ img {
 /* The eyebrow's leading rule is drawn in currentColor, so tinting the text
    tints the rule with it. */
 .eyebrow--paper {
-    color: rgba(247, 244, 238, 0.45);
+    color: rgba(247, 244, 238, 0.62);
 }
 
 .footer__list {
@@ -2799,7 +2941,7 @@ img {
 .footer__legal {
     margin: 0;
     font-size: 0.875rem;
-    color: rgba(247, 244, 238, 0.45);
+    color: rgba(247, 244, 238, 0.62);
 }
 
 .footer__bottom-list {
@@ -2813,7 +2955,7 @@ img {
 
 .footer__bottom-link {
     font-size: 0.875rem;
-    color: rgba(247, 244, 238, 0.45);
+    color: rgba(247, 244, 238, 0.62);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -2858,4 +3000,96 @@ img {
         opacity: 1 !important;
         transform: none !important;
     }
+}
+
+/* --- Founder's letter -----------------------------------------------------
+     One column on a sheet of paper, set in the same type as the About page
+     letter, with the first paragraph larger as the opening. */
+
+.letter {
+    max-width: 56rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background-color: var(--paper);
+    box-shadow: 0 2px 6px rgba(20, 21, 26, 0.04), 0 16px 40px rgba(20, 21, 26, 0.07);
+}
+
+@media (min-width: 640px) {
+    .letter {
+        padding: 3.5rem 4rem;
+    }
+}
+
+.letter__head {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .letter__head {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 2.25rem;
+    }
+}
+
+.letter__photo {
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    background-color: var(--paper-3);
+}
+
+@media (min-width: 640px) {
+    .letter__photo {
+        width: 11rem;
+        height: 11rem;
+    }
+}
+
+.letter__greeting {
+    margin: 0.75rem 0 0;
+}
+
+/* Same type as the About page letter: Inter, with the opening line set
+   larger as the lead. */
+.letter__body {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+
+.letter__body p {
+    margin: 0;
+}
+
+.letter__body p:first-child {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--ink);
+}
+
+.letter__sign {
+    margin-top: 2.25rem;
+}
+
+.letter__signature {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--ink);
+}
+
+.letter__title {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-2);
 }

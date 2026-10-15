@@ -5,11 +5,34 @@ import { links } from "../data/links";
 /**
  * SECTION — WHY A COMMUNITY
  *
- * The community page's opening block, brought onto the home page in place of
- * "What we are". Same copy and same card, set as a section rather than a page
- * hero: the home page already has its h1, so this leads with an h2 and takes
- * the standard section rhythm.
+ * The pitch and the button on the left, the reason on the right, then the
+ * four things members do as a row of tiles. The tile lines are taken from the
+ * old Community section's pillar copy, split one per verb.
+ *
+ * Icons are inline strokes on a 24px grid so they inherit the tile colour.
  */
+const pillars = [
+  {
+    title: "Learn",
+    body: "Weekly lessons and discussions.",
+    icon: "M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z",
+  },
+  {
+    title: "Build",
+    body: "Hands-on AI challenges.",
+    icon: "M14.5 5.5l4 4M4 20l5.5-1.5L19 9a2.1 2.1 0 0 0-3-3l-9.5 9.5z",
+  },
+  {
+    title: "Share",
+    body: "Show your workflows and experiments.",
+    icon: "M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13",
+  },
+  {
+    title: "Connect",
+    body: "Meet other AI-first professionals.",
+    icon: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6",
+  },
+];
 ---
 
 <section class="section section--paper-2 section--rule-t whyintro" id="community-intro">
@@ -28,22 +51,37 @@ import { links } from "../data/links";
         </p>
 
         <div class="whyintro__ctas">
-          <Button href={links.slack} arrow>Join the AI First Community</Button>
+          <Button href={links.slack} variant="primary" arrow>Join the AI First Community</Button>
         </div>
       </div>
 
-      <div class="card card--paper whycard">
-        <p class="eyebrow eyebrow--plain">Why a community?</p>
+      <div class="whycard">
+        <p class="eyebrow eyebrow--plain eyebrow--electric">Why a community?</p>
         <p class="whycard__claim">Because it&rsquo;s too boring to figure everything out alone.</p>
         <p class="whycard__body">You need people who are on the same page to:</p>
-
-        <ul class="wordgrid">
-          <li>Learn</li>
-          <li>Build</li>
-          <li>Share</li>
-          <li>Connect</li>
-        </ul>
       </div>
     </div>
+
+    <ul class="whytiles">
+      {
+        pillars.map((pillar) => (
+          <li class="card card--paper whytile">
+            <span class="whytile__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d={pillar.icon}
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <h3 class="whytile__title">{pillar.title}</h3>
+            <p class="whytile__body">{pillar.body}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

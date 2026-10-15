@@ -46,7 +46,6 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
           class="header__text-link"
           href="/resources"
           aria-current={isCurrent("/resources") ? "page" : undefined}>Free Resources</a>
-        <Button href="/join" variant="ink" size="sm" arrow>Start Learning</Button>
       </div>
 
       <button
@@ -98,7 +97,6 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
       </ul>
 
       <div class="sheet__actions">
-        <Button href="/join" variant="primary" arrow>Start Learning Free</Button>
         <Button href={links.slack} variant="secondary">Join the Community</Button>
       </div>
     </div>

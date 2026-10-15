@@ -5,6 +5,7 @@ import FinalCta from "../components/FinalCta.astro";
 import NodeMotif from "../components/NodeMotif.astro";
 import Portrait from "../components/Portrait.astro";
 import { links } from "../data/links";
+import { founderLetter } from "../data/founderLetter";
 
 /**
  * ABOUT
@@ -108,15 +109,11 @@ const contact = [
             <h1 class="display display-lg" style="margin-top: 1.25rem">Hi, I'm Keyuri.</h1>
 
             <div class="about__copy">
-              <p class="about__lead">
-                Keyuri is Director of Product Management at Applied Systems, where she is driving the company's AI-native transformation.
-              </p>
-              <p>
-                She previously led AI product strategy at Clio, spearheading its shift to an AI-native model. With more than 13 years of product management experience across Clio, Guidewire and SAP, she serves on the PDMA Board of Directors and as Co-Chair of the PDMA Body of Knowledge Editorial Board.
-              </p>
-              <p>
-                Keyuri teaches AI product leadership at Johns Hopkins University and the University of Texas at Austin. She also advises start-up founders and keynotes in the product development space, making AI accessible to professionals globally. She co-authored this book with the intention of giving practical, hands-on ways to learn and adopt AI in product development processes.
-              </p>
+              {
+                founderLetter.map((text, i) => (
+                  <p class={i === 0 ? "about__lead" : undefined}>{text}</p>
+                ))
+              }
             </div>
 
             <ul class="about__tags">

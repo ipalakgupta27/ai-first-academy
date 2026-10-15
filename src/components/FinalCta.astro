@@ -1,6 +1,5 @@
 ---
 import Button from "./Button.astro";
-import { philosophyLine } from "../data/brand";
 import { links } from "../data/links";
 
 /**
@@ -32,8 +31,6 @@ const {
     <div class="finalcta__inner">
       <h2 class="display display-xl finalcta__title">{headline}</h2>
       <p class="finalcta__body">{body}</p>
-
-      <p class="finalcta__path">{philosophyLine.toUpperCase()}</p>
 
       <div class="finalcta__ctas">
         <Button href={primaryCta.href} variant="inverse">{primaryCta.label}</Button>

@@ -33,19 +33,7 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
       }
 
       <div class="header__actions">
-        <a
-          class="header__text-link"
-          href="/about"
-          aria-current={isCurrent("/about") ? "page" : undefined}>About</a>
-        <a
-          class="header__text-link header__text-link--community"
-          href={links.slack}
-          target="_blank"
-          rel="noopener noreferrer">Join the Community</a>
-        <a
-          class="header__text-link"
-          href="/resources"
-          aria-current={isCurrent("/resources") ? "page" : undefined}>Free Resources</a>
+        <Button href={links.slack} variant="secondary" size="sm" arrow>Join the Community</Button>
       </div>
 
       <button
@@ -75,29 +63,21 @@ const isCurrent = (href: string) => href !== "#" && href.replace(/\/+$/, "") ===
         {
           navItems.map((item) => (
             <li class="sheet__item">
-              <a class="sheet__link" href={item.href}>
+              <a
+                class="sheet__link"
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+              >
                 <span class="sheet__label">{item.label}</span>
                 <span class="sheet__blurb">{item.blurb}</span>
               </a>
             </li>
           ))
         }
-        <li class="sheet__item">
-          <a class="sheet__link" href="/resources">
-            <span class="sheet__label">Free Resources</span>
-            <span class="sheet__blurb">Free lessons, live and recorded</span>
-          </a>
-        </li>
-        <li class="sheet__item">
-          <a class="sheet__link" href="/about">
-            <span class="sheet__label">About</span>
-            <span class="sheet__blurb">Why the Academy exists</span>
-          </a>
-        </li>
       </ul>
 
       <div class="sheet__actions">
-        <Button href={links.slack} variant="secondary">Join the Community</Button>
+        <Button href={links.slack} variant="primary" arrow>Join the Community</Button>
       </div>
     </div>
   </div>

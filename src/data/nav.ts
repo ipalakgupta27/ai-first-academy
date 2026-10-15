@@ -11,11 +11,9 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  // { label: "Learn", href: "#", blurb: "Find where you are, and what's next" },
-  // { label: "Community", href: "/community", blurb: "Don't learn AI alone" },
-  // { label: "Programs", href: "#", blurb: "Build your AI workforce" },
-  // { label: "Resources", href: "#", blurb: "Guides, templates & videos" },
-  // About now sits with the actions on the right of the bar, not in the nav.
+  { label: "Program", href: "/#flagship", blurb: "AI SuperPractitioner, the four-week cohort" },
+  { label: "Free Resources", href: "/resources", blurb: "Free lessons, live and recorded" },
+  { label: "About", href: "/about", blurb: "Why the Academy exists" },
 ];
 
 /**
@@ -49,7 +47,6 @@ export const footerNav: { title: string; items: { label: string; href: string }[
       { label: "YouTube", href: links.youtube },
       { label: "Newsletter", href: links.substack },
       { label: "LinkedIn", href: links.linkedin },
-      { label: "Slack", href: links.slack },
     ],
   },
 

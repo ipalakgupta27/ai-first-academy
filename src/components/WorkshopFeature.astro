@@ -1,0 +1,71 @@
+---
+import Button from "./Button.astro";
+
+/**
+ * SECTION — WORKSHOP FEATURE
+ *
+ * A short pointer to the Job Search OS workshop, sitting under the flagship
+ * program. Details live on /workshops/job-search-os; registration is on the workshop page.
+ */
+const agents = [
+  "Find and shortlist roles that actually fit you, every morning",
+  "Tailor your resume to any job description in minutes",
+  "Apply faster and track every application in one place",
+  "Walk into every interview prepared for that specific role",
+];
+---
+
+<section class="section section--paper-2 section--rule-t workshop" id="workshop">
+  <div class="container">
+    <div class="workshop__split">
+      <div>
+        <p class="eyebrow">Live workshop</p>
+        <h2 class="display display-lg workshop__title">
+          Build your AI <span class="editorial">Job Search OS.</span>
+        </h2>
+        <p class="lede workshop__lede">
+          Build 5 AI agents in 3 hours and prove you're the AI-Native candidate they hire.
+          Hiring season opens in January. Use this time to get ready!
+        </p>
+        <div class="workshop__ctas">
+          <Button href="/workshops/job-search-os" arrow>See the workshop</Button>
+          <Button href="/workshops/job-search-os#register" variant="secondary">Reserve your seat</Button>
+        </div>
+      </div>
+
+      <ul class="workshop__list">
+        {agents.map((a, i) => (
+          <li>
+            <span class="workshop__num">{String(i + 1).padStart(2, "0")}</span>
+            {a}
+          </li>
+        ))}
+        <li class="workshop__meta">3-hour hands-on workshop · No code</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .workshop__split { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) {
+    .workshop__split { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: center; }
+  }
+  .workshop__title { margin-top: 1.25rem; }
+  .workshop__lede { margin-top: 1.25rem; max-width: 36rem; color: var(--ink-2); }
+  .workshop__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .workshop__list {
+    margin: 0; padding: 0.5rem 1.5rem; list-style: none;
+    border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--paper);
+  }
+  .workshop__list li {
+    display: flex; align-items: center; gap: 1rem; padding-block: 1rem;
+    font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .workshop__list li + li { border-top: 1px solid var(--rule); }
+  .workshop__num { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; color: var(--electric); }
+  .workshop__list .workshop__meta {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+</style>

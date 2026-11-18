@@ -13,6 +13,7 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { label: "About", href: "/about", blurb: "Why the Academy exists" },
   { label: "Program", href: "/#flagship", blurb: "AI SuperPractitioner, the four-week cohort" },
+  { label: "Workshop", href: "/workshops/job-search-os", blurb: "Build your AI Job Search OS, live" },
   { label: "Free Resources", href: "/resources", blurb: "Free lessons, live and recorded" },
 ];
 
@@ -25,7 +26,10 @@ export const navItems: NavItem[] = [
 export const footerNav: { title: string; items: { label: string; href: string }[] }[] = [
   {
     title: "Program",
-    items: [{ label: "AI SuperPractitioner", href: links.maven }],
+    items: [
+      { label: "AI SuperPractitioner", href: links.maven },
+      { label: "AI Job Search OS Workshop", href: "/workshops/job-search-os" },
+    ],
   },
   {
     title: "Community",

@@ -294,6 +294,8 @@ const faqs = [
 </BaseLayout>
 
 <script>
+  import { workshopPaymentLink } from "../../data/links";
+
   const form = document.getElementById("ws-form") as HTMLFormElement | null;
   const success = document.getElementById("ws-success");
   const errorEl = document.getElementById("ws-error");
@@ -325,7 +327,7 @@ const faqs = [
       }
       // Registration is saved; now take them to Stripe to pay. The Payment
       // Link is created in the Stripe dashboard and set via env.
-      const pay = import.meta.env.PUBLIC_STRIPE_WORKSHOP_LINK;
+      const pay = import.meta.env.PUBLIC_STRIPE_WORKSHOP_LINK || workshopPaymentLink;
       if (pay) {
         const next = new URL(pay);
         next.searchParams.set("prefilled_email", data.email);
@@ -333,7 +335,6 @@ const faqs = [
         window.location.href = next.toString();
         return;
       }
-      console.warn("No Stripe link configured. Add PUBLIC_STRIPE_WORKSHOP_LINK to your .env file.");
       form.hidden = true;
       if (success) success.hidden = false;
     } catch (err) {

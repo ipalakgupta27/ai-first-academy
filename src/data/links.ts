@@ -18,3 +18,6 @@ export const links = {
 
 /** True for anything that leaves the site, so links can be opened in a new tab. */
 export const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+/** Stripe Payment Link the workshop registration form redirects to. */
+export const workshopPaymentLink = "https://buy.stripe.com/8x2cN5fvHaEved2ak4bAs03";

@@ -53,7 +53,7 @@ export interface Credential {
  */
 export const issuer = {
   name: "AI First Academy",
-  signatory: "Keyuri",
+  signatory: "Keyuri Anand",
   signatoryRole: "Founder, AI First Academy",
   domain: "aifirstacademy.com",
   verifyBase: "https://aifirstacademy.com/verify",

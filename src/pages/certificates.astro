@@ -1,0 +1,233 @@
+---
+/**
+ * Certificate generator for the team, at /certificates. Self-contained: the
+ * certificate is drawn on a canvas and turned into PDFs in the browser, so no
+ * student name leaves the device. Password protected by middleware.js.
+ */
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate generator · AI First Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style is:inline>
+:root{--ink:#10121a;--grey:#5b5e6b;--rule:#dfe4f3;--blue:#1f3df5;--tint:#f4f6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tint);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 20px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+header{width:100%}
+h1{margin:0;font:600 28px/1.2 "Space Grotesk",system-ui,sans-serif}
+header p{margin:6px 0 0;color:var(--grey)}
+.panel{flex:1 1 300px;max-width:380px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.view{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+input,textarea{width:100%;font:400 14px Inter,system-ui,sans-serif;padding:9px 10px;border:1px solid #c9d0e6;border-radius:8px;color:var(--ink);background:#fff}
+textarea{min-height:150px;resize:vertical}
+details summary{cursor:pointer;font-weight:600;font-size:13px}
+details>div{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+canvas{width:100%;height:auto;display:block;background:#fff;border-radius:6px;box-shadow:0 18px 44px -26px rgba(16,18,26,.45)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+button.primary{background:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+#count{font-weight:600;min-width:90px;text-align:center}
+#status{margin:0;color:var(--ink);font-weight:600;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Certificate generator</h1>
+    <p>Paste your students' names, check the preview, then download.</p>
+  </header>
+  <form class="panel" id="form">
+    <label>Student names (one per line)<textarea id="names" placeholder="Paste names here, spelled as they should be printed"></textarea></label>
+    <label>Cohort<input id="cohort" value="Cohort 2"></label>
+    <label>Issue date<input id="issued" value="12 December 2026"></label>
+    <details>
+      <summary>Course details</summary>
+      <div>
+        <label>Course<input id="course" value="AI SuperPractitioner"></label>
+        <label>Length<input id="length" value="4 weeks"></label>
+        <label>Description<input id="note" value="Four weeks building an AI blueprint, AI assistants and a complete workflow."></label>
+        <label>Signature<input id="signer" value="Keyuri"></label>
+        <label>Signer's title<input id="role" value="Founder, AI First Academy"></label>
+      </div>
+    </details>
+  </form>
+  <section class="view">
+    <canvas id="cert" role="img" aria-label="Certificate preview"></canvas>
+    <div class="row">
+      <button type="button" id="prev">Previous</button>
+      <span id="count"></span>
+      <button type="button" id="next">Next</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" class="primary" id="all">Download all (ZIP)</button>
+      <button type="button" id="one">Download this one (PDF)</button>
+    </div>
+  </section>
+</main>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script is:inline>
+const W = 1122, H = 794, SCALE = 3;
+const INK = '#10121a', GREY = '#686b79', BLUE = '#1f3df5';
+const DISPLAY = '"Space Grotesk", sans-serif', SANS = 'Inter, sans-serif', SERIF = '"Instrument Serif", serif';
+const $ = id => document.getElementById(id);
+const FIELDS = ['names','cohort','issued','course','length','note','signer','role'];
+const KEY = 'afa-certificates-v1';
+let index = 0, downloads, busy = false; // downloads: undefined while connecting
+
+const names = () => $('names').value.split('\n').map(s => s.split('\t')[0].trim()).filter(Boolean);
+const val = id => $(id).value.trim();
+
+function draw(canvas, name) {
+  canvas.width = W * SCALE; canvas.height = H * SCALE;
+  const c = canvas.getContext('2d');
+  c.scale(SCALE, SCALE);
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.textBaseline = 'middle';
+  const line = (x1, y, x2, color) => { c.fillStyle = color; c.fillRect(x1, y, x2 - x1, 1); };
+  // Sets the font, shrinking until the text fits max.
+  const fit = (s, size, make, max) => { do { c.font = make(size); } while (c.measureText(s).width > max && --size > 9); };
+  const text = (s, x, y, size, make, color, align = 'center', max = 900, spacing = 0) => {
+    if ('letterSpacing' in c) c.letterSpacing = spacing + 'px';
+    fit(s, size, make, max);
+    c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y);
+    const w = c.measureText(s).width;
+    if ('letterSpacing' in c) c.letterSpacing = '0px';
+    return w;
+  };
+  const display = w => s => `${w} ${s}px ${DISPLAY}`;
+  const sans = s => `400 ${s}px ${SANS}`;
+  const serif = s => `italic 400 ${s}px ${SERIF}`;
+
+  c.strokeStyle = INK;
+  c.lineWidth = 2; c.strokeRect(29, 29, 1064, 736);
+  c.lineWidth = 1; c.strokeRect(38.5, 38.5, 1045, 717);
+
+  // Logo lockup, centred.
+  c.font = display(600)(19);
+  const brand = 'AI First Academy', left = (W - (34 + 12 + c.measureText(brand).width)) / 2;
+  c.save(); c.translate(left, 76); c.scale(.85, .85);
+  c.strokeStyle = INK; c.lineWidth = 2.8; c.lineCap = 'round';
+  c.stroke(new Path2D('M20 7L8 33M20 7L32 33M11.23 26H28.77'));
+  [[20,7,INK],[8,33,INK],[32,33,INK],[20,26,BLUE]].forEach(([x,y,f]) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fill(); });
+  c.restore();
+  text(brand, left + 46, 93, 19, display(600), INK, 'left');
+
+  const mid = W / 2;
+  text('Certificate of Completion', mid, 219, 54, serif, INK);
+  text('THIS CERTIFIES THAT', mid, 284, 12, display(600), GREY, 'center', 900, 2.16);
+  text(name, mid, 356, 88, serif, BLUE, 'center', 880);
+  line(mid - 210, 417, mid + 210, INK);
+  text('has successfully completed the program', mid, 445, 16, sans, GREY);
+  text(val('course'), mid, 490, 32, display(600), INK);
+  text(val('note'), mid, 535, 15, sans, '#383b48');
+
+  line(96, 627, 1026, INK);
+  let x = 96;
+  [['ISSUED', val('issued')], ['LENGTH', val('length')], ['COHORT', val('cohort')]].forEach(([k, v]) => {
+    const a = text(k, x, 683, 12, display(600), GREY, 'left', 200, 2.16);
+    const b = text(v, x, 708, 16, display(500), INK, 'left', 200);
+    x += Math.max(a, b) + 56;
+  });
+  text(val('signer'), 1026, 674, 34, serif, INK, 'right', 260);
+  line(826, 696, 1026, GREY);
+  text(val('role'), 1026, 711, 12, sans, GREY, 'right', 260);
+}
+
+function render() {
+  const list = names();
+  index = Math.min(index, Math.max(list.length - 1, 0));
+  draw($('cert'), list[index] || 'Student Name');
+  $('count').textContent = list.length ? `${index + 1} of ${list.length}` : 'Sample';
+  $('prev').disabled = index <= 0;
+  $('next').disabled = index >= list.length - 1;
+  $('one').disabled = $('all').disabled = busy;
+}
+
+function pdfFor(name) {
+  const canvas = document.createElement('canvas');
+  draw(canvas, name);
+  const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+  pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 210);
+  return pdf.output('arraybuffer');
+}
+const safe = s => s.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+// Every click says something: a button that stays silent looks broken.
+function blocked() {
+  if (!names().length) { $('names').focus(); return 'Paste at least one student name first.'; }
+  if (downloads === undefined) return 'Still connecting. Try again in a few seconds.';
+  if (!downloads) return 'Downloads are not available in this view. Open the page on claude.ai in a browser, signed in.';
+  if (!window.jspdf || !window.JSZip) return 'The PDF tools did not load. Refresh the page and try again.';
+  return '';
+}
+
+async function save(build) {
+  const why = blocked();
+  if (why) { $('status').textContent = why; return; }
+  $('status').textContent = 'Preparing your download…';
+  busy = true; render();
+  try {
+    const file = await build();
+    await downloads.save(file);
+    $('status').textContent = `Saved ${file.filename}.`;
+  } catch (e) {
+    $('status').textContent = e && e.code === 'declined' ? 'Download cancelled.' : `The download did not work (${(e && (e.code || e.message)) || 'unknown error'}).`;
+  }
+  busy = false; render();
+}
+
+$('one').onclick = () => save(async () => {
+  const name = names()[index];
+  return { filename: `Certificate - ${safe(name)}.pdf`, data: pdfFor(name) };
+});
+$('all').onclick = () => save(async () => {
+  const zip = new JSZip(), used = {}, list = names();
+  for (let i = 0; i < list.length; i++) {
+    $('status').textContent = `Making certificate ${i + 1} of ${list.length}…`;
+    await new Promise(r => setTimeout(r));
+    const base = `Certificate - ${safe(list[i])}`;
+    used[base] = (used[base] || 0) + 1;
+    zip.file(used[base] > 1 ? `${base} (${used[base]}).pdf` : `${base}.pdf`, pdfFor(list[i]));
+  }
+  return { filename: `Certificates - ${safe(val('cohort'))}.zip`, data: await zip.generateAsync({ type: 'blob' }) };
+});
+$('prev').onclick = () => { index--; render(); };
+$('next').onclick = () => { index++; render(); };
+$('form').onsubmit = e => e.preventDefault();
+$('form').oninput = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).value])))); } catch (e) {}
+  render();
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved) FIELDS.forEach(f => { if (typeof saved[f] === 'string') $(f).value = saved[f]; });
+} catch (e) {}
+render();
+Promise.all([`600 20px ${DISPLAY}`, `500 20px ${DISPLAY}`, `400 20px ${SANS}`, `italic 400 20px ${SERIF}`].map(f => document.fonts.load(f))).then(render, render);
+// Opened as an ordinary file, outside Claude: the browser downloads directly.
+const direct = { save: async ({ filename, data }) => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data]));
+  a.download = filename;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+} };
+(async () => {
+  try { downloads = window.claude ? await window.claude.use('downloads') : direct; } catch (e) { downloads = null; }
+  if (!downloads) $('status').textContent = 'Downloads are not available in this view. Open the page signed in to Claude.';
+  render();
+})();
+</script>
+</body>
+</html>

@@ -108,6 +108,19 @@ function draw(canvas, name) {
   const sans = s => `400 ${s}px ${SANS}`;
   const serif = s => `italic 400 ${s}px ${SERIF}`;
 
+  // Monogram watermark. Painted solid on its own layer, then faded as one, so
+  // the places where strokes and dots overlap do not show darker.
+  const layer = document.createElement('canvas');
+  layer.width = layer.height = 40 * 11 * SCALE;
+  const m = layer.getContext('2d');
+  m.scale(11 * SCALE, 11 * SCALE);
+  m.strokeStyle = m.fillStyle = INK; m.lineWidth = 2.8; m.lineCap = 'round';
+  m.stroke(new Path2D('M20 7L8 33M20 7L32 33M11.23 26H28.77'));
+  [[20,7],[8,33],[32,33],[20,26]].forEach(([x,y]) => { m.beginPath(); m.arc(x, y, 3.6, 0, 7); m.fill(); });
+  c.globalAlpha = 0.045;
+  c.drawImage(layer, W / 2 - 220, 200, 440, 440);
+  c.globalAlpha = 1;
+
   c.strokeStyle = INK;
   c.lineWidth = 2; c.strokeRect(29, 29, 1064, 736);
   c.lineWidth = 1; c.strokeRect(38.5, 38.5, 1045, 717);

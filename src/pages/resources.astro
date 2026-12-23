@@ -71,12 +71,14 @@ const icons: Record<string, string> = {
             <span class="editorial">at your own pace.</span>
           </h1>
           <p class="lede res-hero__lede">
-            Live Lightning Lessons, a library of recordings and an eight-part Claude
-            course. Built for people who don't write code, and free, all of it.
+            {upcoming.length > 0
+              ? "Live Lightning Lessons, a library of recordings and an eight-part Claude course."
+              : "Lightning Lessons, a library of recordings and an eight-part Claude course."}{" "}
+            Built for people who don't write code, and free, all of it.
           </p>
         </div>
 
-        <ul class="jumps">
+        <ul class="jumps" data-count={jumps.length}>
           {
             jumps.map((j) => (
               <li class="reveal" style={`--i:${jumps.indexOf(j)}`}>
@@ -313,7 +315,7 @@ const icons: Record<string, string> = {
         entry.target.classList.add("is-in");
         revealer.unobserve(entry.target);
       }),
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+    { rootMargin: "0px 0px -4% 0px", threshold: 0 },
   );
   document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
 
@@ -353,7 +355,12 @@ const icons: Record<string, string> = {
       const topic = button.dataset.filter;
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
       library.querySelectorAll<HTMLLIElement>("li").forEach((li) => {
-        li.hidden = topic !== "all" && li.dataset.topic !== topic;
+        const hidden = topic !== "all" && li.dataset.topic !== topic;
+        li.hidden = hidden;
+        if (!hidden) {
+          li.classList.add("is-in");
+          revealer.unobserve(li);
+        }
       });
     }),
   );
@@ -459,9 +466,24 @@ const icons: Record<string, string> = {
     list-style: none;
   }
 
+  .jumps[data-count="3"] {
+    grid-template-columns: 1fr;
+    max-width: 48rem;
+  }
+
+  @media (min-width: 640px) {
+    .jumps[data-count="3"] {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
   @media (min-width: 900px) {
     .jumps {
       grid-template-columns: repeat(4, 1fr);
+    }
+
+    .jumps[data-count="3"] {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
@@ -962,7 +984,8 @@ const icons: Record<string, string> = {
     }
   }
 
-  .tiles [data-pending] {
+  .tiles [data-pending],
+  .tiles li[hidden] {
     display: none;
   }
 

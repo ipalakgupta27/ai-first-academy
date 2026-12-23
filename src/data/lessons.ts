@@ -17,6 +17,8 @@ export interface Lesson {
   /** ISO start time. Present for scheduled sessions; omitted for recordings. */
   start?: string;
   href?: string;
+  /** YouTube video ID used for thumbnail (and fallback link when no Maven URL). */
+  youtubeId?: string;
 }
 
 export const topics: { id: LessonTopic; label: string }[] = [
@@ -34,6 +36,7 @@ export const lessons: Lesson[] = [
     minutes: 45,
     start: "2026-10-17T16:00:00Z",
     href: p("9dc943/claude-for-dummies-build-interactive-decks-in-45-mins"),
+    youtubeId: "0yhR7YMWjfU",
   },
   {
     title: "Claude for Dummies: Skills That Put You in the Top 1%",
@@ -41,6 +44,7 @@ export const lessons: Lesson[] = [
     minutes: 45,
     start: "2026-10-24T16:00:00Z",
     href: p("a90df2/claude-for-dummies-skills-that-put-you-in-the-top-1"),
+    youtubeId: "RuiIW_0dzfc",
   },
   {
     title: "Claude for Dummies: Build an AI Team That Runs Your Week",
@@ -48,33 +52,37 @@ export const lessons: Lesson[] = [
     minutes: 45,
     start: "2026-10-30T16:00:00Z",
     href: p("d5528c/claude-for-dummies-build-an-ai-team-that-runs-your-week"),
+    youtubeId: "M9ZHgjlD-qA",
   },
   {
     title: "Claude for Dummies: Build Your AI Second Brain in 45 Mins",
     topic: "claude",
     minutes: 45,
     href: p("ddd57c/claude-for-dummies-build-your-ai-second-brain-in-45-mins"),
+    youtubeId: "e66thPScHn8",
   },
-  { title: "Stop Prompting. Build Your First AI Team Member in 45 min.", topic: "claude", minutes: 45 },
-  { title: "How to Pitch AI Projects That Win Leadership Buy-In", topic: "leadership", minutes: 45 },
-  { title: "The AI Portfolio: Turning Your Builds Into Proof", topic: "career", minutes: 45 },
-  { title: "How to Build Claude SuperAgent to become 10x Leader: No Code", topic: "leadership", minutes: 45 },
-  { title: "How to Future-Proof Your Career with AI", topic: "career", minutes: 45 },
-  { title: "Claude for Dummies: The New Career Advantage in the AI Era", topic: "claude", minutes: 45 },
-  { title: "Claude for Dummies: Build Your AI Team Without Coding", topic: "claude", minutes: 45 },
-  { title: "Claude for Dummies: Becoming 10X at Thinking & Execution", topic: "claude", minutes: 45 },
-  { title: "How to Create your AI Tool Stack as a Leader (No Code)", topic: "leadership", minutes: 60 },
+  { title: "Stop Prompting. Build Your First AI Team Member in 45 min.", topic: "claude", minutes: 45, youtubeId: "USAjUQgEskY" },
+  { title: "How to Pitch AI Projects That Win Leadership Buy-In", topic: "leadership", minutes: 45, youtubeId: "JdciICY6k5k" },
+  { title: "The AI Portfolio: Turning Your Builds Into Proof", topic: "career", minutes: 45, youtubeId: "PUVmONHYX_Q" },
+  { title: "How to Build Claude SuperAgent to become 10x Leader: No Code", topic: "leadership", minutes: 45, youtubeId: "vGZJOcV93GE" },
+  { title: "How to Future-Proof Your Career with AI", topic: "career", minutes: 45, youtubeId: "N9wTB3yd4ZU" },
+  { title: "Claude for Dummies: The New Career Advantage in the AI Era", topic: "claude", minutes: 45, youtubeId: "HR5wGmgHo_s" },
+  { title: "Claude for Dummies: Build Your AI Team Without Coding", topic: "claude", minutes: 45, youtubeId: "Hlzbxf8ttuk" },
+  { title: "Claude for Dummies: Becoming 10X at Thinking & Execution", topic: "claude", minutes: 45, youtubeId: "wZ1b5V4nUPw" },
+  { title: "How to Create your AI Tool Stack as a Leader (No Code)", topic: "leadership", minutes: 60, youtubeId: "ybK7nFs_DVo" },
   {
     title: "Interview Coach with GrokBot: Practice Out Loud",
     topic: "career",
     minutes: 45,
     href: p("6253c7/interview-coach-with-grok-bot-practice-out-loud"),
+    youtubeId: "D4H9uTPMbmI",
   },
   {
     title: "Interview Prep with Copilot: Grounded in the Posting",
     topic: "career",
     minutes: 45,
     href: p("9f54d1/interview-prep-with-copilot-grounded-in-the-posting"),
+    youtubeId: "CEQuyL8vpTQ",
   },
 ];
 
